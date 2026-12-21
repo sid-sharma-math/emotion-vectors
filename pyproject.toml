@@ -1,0 +1,15 @@
+[project]
+name = "emovec"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "transformers>=4.44",
+  "accelerate>=0.30",
+  "numpy",
+  "matplotlib",
+  "tqdm",
+]
+
+[tool.setuptools]
+packages = ["emovec"]

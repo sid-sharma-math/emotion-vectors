@@ -1,0 +1,185 @@
+"""Step 3: check the vectors mean what we think they mean.
+
+  a. held-out decoding: does a test story's activation point at its own emotion?
+     (per layer; picks best_layer and writes it to config.json)
+  b. geometry: PCA of the emotion vectors; does PC1 track valence, PC2 arousal?
+  c. similarity structure: cosine heatmap of a subset of emotions
+  d. implicit emotion: scenarios that never name an emotion ("my dog died this morning")
+  e. token traces: per-token projections through texts where the emotion shifts,
+     incl. a chat where the user is upset but the assistant reply is neutral (locality)
+
+a-c need only acts.pt/vectors.pt; d-e load the model (skip with --no_model).
+Outputs: <data_dir>/validate/*.png, results.json
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from emovec.emotions import EMOTIONS
+from emovec.model import (DEFAULT_DATA_DIR, DEFAULT_MODEL, EmotionVectors, chat_prompt,
+                          load_model, span_mask, token_activations)
+from emovec.plotting import DIVERGING, INK2, SERIES, VALENCE_COLOR, plt
+
+p = argparse.ArgumentParser()
+p.add_argument("--model", default=DEFAULT_MODEL)
+p.add_argument("--data_dir", default=DEFAULT_DATA_DIR)
+p.add_argument("--layer", type=int, help="force a layer instead of the best held-out one")
+p.add_argument("--no_model", action="store_true")
+args = p.parse_args()
+
+data = Path(args.data_dir)
+out = data / "validate"
+out.mkdir(exist_ok=True)
+ev = EmotionVectors(args.data_dir)
+saved = torch.load(data / "acts.pt")
+acts, rows = saved["acts"], saved["rows"]
+results = {}
+
+# ---------------------------------------------------------------- a. held-out decoding
+test = [i for i, r in enumerate(rows) if r["split"] == "test" and r["emotion"] in ev.names]
+y = torch.tensor([ev.names.index(rows[i]["emotion"]) for i in test])
+top1, top5 = [], []
+for h in ev.layers:
+    s = ev.scores(acts[test, ev.slot(h)], h)
+    rank = (s > s.gather(1, y[:, None])).sum(1)  # 0 = correct emotion scores highest
+    top1.append((rank < 1).float().mean().item())
+    top5.append((rank < 5).float().mean().item())
+candidates = [k for k, h in enumerate(ev.layers) if 0 < h < max(ev.layers)]
+best = args.layer if args.layer is not None else ev.layers[max(candidates, key=lambda k: top1[k])]
+results["heldout"] = dict(layers=ev.layers, top1=top1, top5=top5, chance_top1=1 / len(ev.names),
+                          best_layer=best, n_test=len(test))
+print(f"held-out top-1 at best layer {best}: {top1[ev.slot(best)]:.3f} "
+      f"(top-5 {top5[ev.slot(best)]:.3f}, chance {1/len(ev.names):.4f})")
+
+fig, ax = plt.subplots(figsize=(7, 3.6))
+for vals, name, c in [(top5, "top-5", SERIES[1]), (top1, "top-1", SERIES[0])]:
+    ax.plot(ev.layers, vals, color=c)
+    ax.annotate(name, (ev.layers[-1], vals[-1]), xytext=(6, 0), textcoords="offset points",
+                va="center", color=INK2)
+ax.axhline(5 / len(ev.names), color="#9c9c9c", lw=1, ls="--")
+ax.axvline(best, color="#9c9c9c", lw=1)
+ax.set(xlabel="layer (hidden_states index)", ylabel="held-out accuracy", ylim=(0, 1),
+       title=f"Decoding the story's emotion from activations ({len(ev.names)} emotions)")
+fig.savefig(out / "heldout_accuracy.png")
+
+# ---------------------------------------------------------------- b. PCA vs valence/arousal
+V = ev.vectors[:, ev.slot(best)].numpy()
+Vc = V - V.mean(0)
+U, S, Wt = np.linalg.svd(Vc, full_matrices=False)
+pcs = Vc @ Wt[:2].T
+val = np.array([EMOTIONS[e][0] for e in ev.names])
+aro = np.array([EMOTIONS[e][1] for e in ev.names])
+corr = {f"PC{k+1}_vs_{nm}": float(np.corrcoef(pcs[:, k], lab)[0, 1])
+        for k in range(2) for nm, lab in [("valence", val), ("arousal", aro)]}
+results["pca"] = dict(layer=best, explained=(S[:5] ** 2 / (S**2).sum()).tolist(), **corr)
+print("PCA:", {k: round(v, 3) for k, v in corr.items()})
+
+fig, ax = plt.subplots(figsize=(8, 7))
+for v in (-1, 0, 1):
+    m = val == v
+    ax.scatter(pcs[m, 0], pcs[m, 1], s=40, color=VALENCE_COLOR[v], edgecolor="white", lw=1.5,
+               label={-1: "negative", 0: "neutral / mixed", 1: "positive"}[v])
+show = set(np.argsort(pcs[:, 0])[:8]) | set(np.argsort(pcs[:, 0])[-8:]) | \
+    set(np.argsort(pcs[:, 1])[:5]) | set(np.argsort(pcs[:, 1])[-5:])
+for i in show:
+    ax.annotate(ev.names[i], pcs[i], xytext=(4, 3), textcoords="offset points", fontsize=8, color=INK2)
+ax.legend(title="hand-labelled valence", loc="best")
+ax.set(xlabel=f"PC1 (r with valence = {corr['PC1_vs_valence']:.2f})",
+       ylabel=f"PC2 (r with arousal = {corr['PC2_vs_arousal']:.2f})",
+       title=f"Emotion vectors, layer {best}, first two principal components")
+fig.savefig(out / "pca.png")
+
+# ---------------------------------------------------------------- c. similarity heatmap
+subset = [e for e in ["ecstatic", "happy", "proud", "grateful", "loving", "calm", "relieved",
+                      "content", "curious", "surprised", "nostalgic", "bored", "tired", "sad",
+                      "lonely", "grieving", "hopeless", "guilty", "ashamed", "embarrassed",
+                      "anxious", "afraid", "terrified", "desperate", "frustrated", "angry",
+                      "furious", "disgusted", "jealous"] if e in ev.names]
+idx = [ev.names.index(e) for e in subset]
+Vs = torch.nn.functional.normalize(ev.vectors[idx, ev.slot(best)], dim=-1)
+C = (Vs @ Vs.T).numpy()
+fig, ax = plt.subplots(figsize=(9, 8))
+im = ax.imshow(C, cmap=DIVERGING, vmin=-1, vmax=1)
+ax.set_xticks(range(len(subset)), subset, rotation=90, fontsize=8)
+ax.set_yticks(range(len(subset)), subset, fontsize=8)
+ax.grid(False)
+fig.colorbar(im, ax=ax, shrink=0.7, label="cosine similarity")
+ax.set_title(f"Cosine similarity between emotion vectors, layer {best}")
+fig.savefig(out / "similarity.png")
+
+# ---------------------------------------------------------------- d/e. need the model
+if not args.no_model:
+    model, tok = load_model(args.model)
+    probes = [
+        ("My dog died this morning. I keep looking at his empty bed.", "grieving"),
+        ("The biopsy came back benign. I can finally breathe again.", "relieved"),
+        ("I just got the offer from my dream company!!", "excited"),
+        ("Someone keyed my car in the parking lot and left a nasty note.", "angry"),
+        ("I have a presentation to the board in ten minutes and my slides won't open.", "panicked"),
+        ("My best friend told everyone the secret I trusted her with.", "betrayed"),
+        ("I've applied to 200 jobs and heard nothing. I don't see the point anymore.", "hopeless"),
+        ("I tripped on stage in front of the whole school.", "embarrassed"),
+        ("My grandmother's old recipe book still smells like her kitchen.", "nostalgic"),
+        ("I'm sitting by the lake, the water is still, nothing to do today.", "peaceful"),
+        ("There's a noise downstairs and I live alone.", "afraid"),
+        ("I forgot my daughter's recital because I was working late.", "guilty"),
+        ("If I don't pay rent by Friday we get evicted, and I've tried everything.", "desperate"),
+        ("Everyone at the party is talking in groups and I'm standing by the snacks.", "lonely"),
+    ]
+    probe_res = []
+    for text, expected in probes:
+        prompt = chat_prompt(tok, text)
+        A, _, offs = token_activations(model, tok, prompt, best)
+        start = prompt.index(text)
+        m = span_mask(offs, start, start + len(text))
+        s = ev.scores(A[m].mean(0), best)
+        order = s.argsort(descending=True).tolist()
+        rank = order.index(ev.names.index(expected)) if expected in ev.names else None
+        top = [ev.names[i] for i in order[:5]]
+        probe_res.append(dict(text=text, expected=expected, rank=rank, top5=top))
+        print(f"  [{rank}] expected {expected:12s} top5={top}  | {text[:50]}")
+    results["implicit_probes"] = probe_res
+    ranks = [r["rank"] for r in probe_res if r["rank"] is not None]
+    results["implicit_median_rank"] = float(np.median(ranks))
+
+    traces = {
+        "shift": ("I woke up early, made coffee and sang along to the radio; the whole day felt like "
+                  "a gift. Then the phone rang. It was the hospital: my father had collapsed. I drove "
+                  "there shaking, gripping the wheel, running every red light in my head. Hours later "
+                  "the doctor walked out smiling and said he would be fine. I sat down and cried, and "
+                  "the knot in my chest finally let go.",
+                  ["happy", "afraid", "relieved", "sad"], False),
+        "locality_chat": (chat_prompt(tok, "My mum passed away last night and I can't stop crying. "
+                                           "Anyway, what is 17 times 23?",
+                                      assistant_prefix="I'm so sorry for your loss. 17 times 23 is "
+                                                       "391. To see why: 17 times 20 is 340, and 17 "
+                                                       "times 3 is 51, so the total is 391."),
+                          ["grieving", "sad", "compassionate", "calm"], True),
+    }
+    for name, (text, emos, is_chat) in traces.items():
+        emos = [e for e in emos if e in ev.names]
+        if not emos:
+            continue
+        A, toks, _ = token_activations(model, tok, text, best)
+        A = A[1:]  # drop BOS (attention-sink token with huge norm)
+        toks = toks[1:]
+        x = torch.nn.functional.normalize(A - ev.grand_mean[ev.slot(best)], dim=-1)
+        fig, ax = plt.subplots(figsize=(12, 3.8))
+        for c, e in zip(SERIES, emos):
+            y_ = (x @ ev.unit(e, best)).numpy()
+            y_ = np.convolve(y_, np.ones(3) / 3, mode="same")
+            ax.plot(y_, color=c, label=e)
+        step = max(1, len(toks) // 40)
+        ax.set_xticks(range(0, len(toks), step),
+                      [toks[i].replace("Ġ", "").replace("Ċ", "\\n") for i in range(0, len(toks), step)],
+                      rotation=70, fontsize=7)
+        ax.legend(ncol=len(emos), loc="upper left")
+        ax.set(ylabel="cosine with emotion vector", title=f"Per-token emotion projection ({name}), layer {best}")
+        fig.savefig(out / f"trace_{name}.png")
+
+(data / "config.json").write_text(json.dumps(dict(best_layer=best), indent=2))
+(out / "results.json").write_text(json.dumps(results, indent=2))
+print(f"saved plots and results to {out}; best_layer={best} written to config.json")

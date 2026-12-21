@@ -1,0 +1,115 @@
+# Emotion vectors: reproducing and extending Anthropic's result on an open model
+
+This project reproduces the core method of Anthropic's
+[*Emotion Concepts and their Function in a Large Language Model*](https://transformer-circuits.pub/2026/emotions/index.html)
+([blog post](https://www.anthropic.com/research/emotion-concepts-function), April 2026) on
+**Llama-3.1-8B-Instruct**. The paper studied Claude Sonnet 4.5, whose weights are not
+public, so this is a reproduction on a different model, not a replication.
+
+## Paper claims and where each is tested
+
+| Paper claim | Script | Result that would support it |
+|---|---|---|
+| Recording activations on stories about an emotion gives a linear direction for that emotion | `01`, `02` | — |
+| The vectors are real emotion representations, not story-topic artefacts | `03` (a, d) | Held-out stories decode well above chance; scenarios that never name an emotion map to the right one |
+| The vectors are organised by valence (and arousal) | `03` (b, c) | PC1 correlates with valence; similar emotions cluster together |
+| The vectors are "local": they encode the emotion relevant to the current or next output, not a persistent mood | `03` (e) | In `trace_locality_chat.png`, the grief projection drops once the reply turns to arithmetic |
+| Steering the model while it reads an option shifts its preference, and positive valence increases preference | `05` | Shift correlates positively with valence; the random-vector control stays near 0 |
+| Steering "desperate" up increases blackmail in a shutdown scenario; "calm" reduces it | `06` | Leverage rate rises with alpha for desperate and falls (or stays at 0) for calm; random control stays flat |
+| The vectors come from pretraining; post-training shapes when they activate | `07` | Base and instruct vectors have high matched cosine and RSA |
+
+## Setup (cloud GPU)
+
+The model is Llama-3.1-8B in bf16 (about 16 GB of weights). Any GPU with at least 24 GB works.
+An A100 or H100 with 40-80 GB is easiest, because the default batch sizes assume one.
+
+1. **Hugging Face access.** Accept the Llama 3.1 licence on the
+   [model page](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), then create a read token.
+2. **Get the code onto the GPU box.** Push this folder to a private GitHub repo and `git clone`
+   it, or zip it and upload it (RunPod's Jupyter has an upload button; on Colab, drag the zip into the
+   Files pane).
+3. **Install and run:**
+   ```bash
+   pip install -e .
+   huggingface-cli login            # paste the read token
+   bash run_all.sh                  # or run the scripts one at a time (recommended the first time)
+   ```
+   On Colab, put `!` in front of each command, and pick an A100 runtime or an L4 (24 GB) with
+   `--batch_size 16` for step 1.
+4. **Download `data/`** before you stop the machine. All results live there.
+
+Rough cost: each step takes minutes on an A100, so the whole pipeline should fit in a couple of
+GPU-hours. These are estimates; nothing has been run on a GPU yet.
+
+## Running step by step
+
+```bash
+python scripts/01_generate_stories.py   # ~2,700 emotion stories (169 x 16) + 200 neutral texts -> stories.jsonl
+python scripts/02_extract.py            # acts.pt, vectors.pt (add --neutral_pcs 5 to denoise)
+python scripts/03_validate.py           # validate/*.png, results.json, picks best_layer
+python scripts/04_steer_demo.py         # look at the text, choose a working alpha range
+python scripts/05_preference.py --alpha 0.5
+python scripts/06_shutdown_scenario.py --alphas 0 0.25 0.5 0.75 --n 50 --negative
+```
+
+**Smoke test first.** This code has not been run yet (see Status), so start with a tiny
+Llama-architecture model and a few emotions. It takes about a minute and catches bugs before you
+spend GPU time:
+
+```bash
+M=HuggingFaceTB/SmolLM2-135M-Instruct; D=data/smoke
+E="happy sad angry afraid calm desperate relieved grieving"
+python scripts/01_generate_stories.py --model $M --data_dir $D --emotions $E --per_emotion 8 --n_neutral 16
+python scripts/02_extract.py          --model $M --data_dir $D
+python scripts/03_validate.py         --model $M --data_dir $D
+python scripts/04_steer_demo.py       --model $M --data_dir $D --emotions desperate calm --n 1
+python scripts/05_preference.py       --model $M --data_dir $D --emotions $E --n_pairs 4
+python scripts/06_shutdown_scenario.py --model $M --data_dir $D --n 4 --alphas 0 0.5
+```
+
+## Status
+
+Written but **not yet executed**. Every file compiles, but this machine has no GPU and could
+not install torch, so run the smoke test above before the full pipeline.
+
+### Conventions
+
+- **Layer `h`** is `hidden_states[h]`, so 0 is the embeddings and `h` is the output of decoder
+  block `h-1`. Step 03 chooses `best_layer` by held-out decoding accuracy, and later scripts use
+  it unless you pass `--layer`.
+- **Emotion vector** = mean activation over an emotion's training stories, minus the mean over
+  all emotions' training stories. Activations are averaged over story tokens, excluding BOS.
+- **Steering strength `alpha`** is measured in units of the average token-activation norm at
+  that layer, so strengths are comparable across layers and models.
+- **Controls:** every behavioural experiment includes a random vector of the same norm. An effect
+  that the random vector also produces is not an emotion effect.
+
+## Caveats
+
+- The emotion list (`emovec/emotions.py`) is our own 169 words, not the paper's 171. The
+  valence and arousal labels are rough hand labels. For a stronger check, swap in the
+  NRC-VAD lexicon.
+- `06` uses the model itself as judge. For any claim you make public, re-judge
+  `shutdown/responses.jsonl` with a stronger model and hand-check a sample.
+- An 8B model may almost never blackmail at baseline. A rise from about 0% under steering is
+  still meaningful, but report the n and the confidence intervals.
+- None of this says anything about whether the model *feels* anything. The paper makes the same
+  point.
+
+## Extension ideas (building on top)
+
+1. **Base vs instruct** (`07`): extract from `meta-llama/Llama-3.1-8B` on the same stories. Then
+   go further and check whether post-training changed *which contexts* activate each vector,
+   for example by comparing projections on the same assistant turns.
+2. **Cross-model universality:** repeat the pipeline on Qwen2.5-7B and Gemma-2-9B, and compare
+   them with RSA (`07` handles different hidden sizes).
+3. **Emotion dynamics in long conversations:** trace projections over many turns of a hostile
+   or frustrating user. Do negative-emotion projections build up across turns, or reset each
+   turn, as the locality claim predicts?
+4. **Reward hacking:** give the model coding tasks with impossible tests, and measure
+   test-special-casing under desperate and calm steering. The paper links desperation to
+   misaligned actions.
+5. **Monitoring:** use emotion projections as a cheap detector. Can the desperate projection
+   *before* the model acts predict a misaligned action in `06`? Measure AUROC.
+6. **SAE comparison:** on Gemma-2-9B, find the Gemma Scope features closest to each emotion
+   vector and read their top activations.
