@@ -26,8 +26,11 @@ def load_model(name: str = DEFAULT_MODEL, dtype: str = "bfloat16"):
     tok = AutoTokenizer.from_pretrained(name)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    # use_kernels=False: transformers 5.x otherwise swaps in kernels downloaded from the
+    # Hub. That failed on an unverified kernel repo, and swapped modules could also
+    # bypass the forward hooks that steering relies on.
     model = AutoModelForCausalLM.from_pretrained(
-        name, torch_dtype=getattr(torch, dtype), device_map="auto"
+        name, dtype=getattr(torch, dtype), device_map="auto", use_kernels=False
     )
     model.eval()
     return model, tok
@@ -83,7 +86,7 @@ def generate(model, tok, prompts, max_new_tokens=300, temperature=0.9, top_p=0.9
 
 # --------------------------------------------------------------------------- activations
 @torch.no_grad()
-def mean_activations(model, tok, texts, batch_size=8, skip_tokens=1, max_length=512,
+def mean_activations(model, tok, texts, batch_size=8, skip_tokens=50, max_length=512,
                      layers=None, desc="activations"):
     """Mean residual-stream activation over each text's tokens, at every layer.
 
@@ -91,11 +94,14 @@ def mean_activations(model, tok, texts, batch_size=8, skip_tokens=1, max_length=
       means:      float16 [N, n_layers, D] (n_layers = len(layers) or L+1)
       token_norm: float32 [n_layers], mean L2 norm of individual token activations
                   (used to put steering strengths on a comparable scale)
-    The first `skip_tokens` tokens (BOS, with its huge-norm "attention sink"
-    activation) are excluded from both.
+      n_counted:  int [N], tokens each mean was taken over
+    The first `skip_tokens` positions are excluded from all three. The paper starts at
+    the 50th token, "at which point the emotional content should be apparent"; this
+    also drops BOS and its huge-norm "attention sink" activation. A text with no
+    tokens past `skip_tokens` gets n_counted 0 and a zero mean: drop it.
     """
     tok.padding_side = "right"  # right padding keeps position ids correct in a plain forward
-    all_means, norm_sum, norm_count = [], None, 0
+    all_means, all_counts, norm_sum, norm_count = [], [], None, 0
     for i in tqdm(range(0, len(texts), batch_size), desc=desc):
         batch = texts[i : i + batch_size]
         enc = tok(batch, return_tensors="pt", padding=True, truncation=True,
@@ -111,10 +117,11 @@ def mean_activations(model, tok, texts, batch_size=8, skip_tokens=1, max_length=
             batch_means.append(((hf * m).sum(1) / m.sum(1).clamp(min=1)).cpu())
             batch_norms.append((hf.norm(dim=-1) * m[..., 0]).sum().item())
         all_means.append(torch.stack(batch_means, 1).half())
+        all_counts.append(mask.sum(1).cpu())
         bn = torch.tensor(batch_norms)
         norm_sum = bn if norm_sum is None else norm_sum + bn
         norm_count += mask.sum().item()
-    return torch.cat(all_means), norm_sum / norm_count
+    return torch.cat(all_means), norm_sum / max(norm_count, 1), torch.cat(all_counts)
 
 
 @torch.no_grad()
@@ -179,8 +186,11 @@ class EmotionVectors:
         self.grand_mean: torch.Tensor = d["grand_mean"]  # [n_layers, D]
         self.token_norm: torch.Tensor = d["token_norm"]  # [n_layers]
         self.layers: list[int] = d["layers"]  # hidden_states index of each slot
+        self.vectors_raw: torch.Tensor | None = d.get("vectors_raw")  # before neutral denoising
         cfg = Path(data_dir) / "config.json"
-        self.best_layer = json.loads(cfg.read_text()).get("best_layer") if cfg.exists() else None
+        cfg = json.loads(cfg.read_text()) if cfg.exists() else {}
+        # "layer": the paper's default, about two-thirds of the way through (set by 02)
+        self.best_layer = cfg.get("layer", cfg.get("best_layer"))
 
     def slot(self, layer: int) -> int:
         return self.layers.index(layer)
@@ -209,5 +219,5 @@ class EmotionVectors:
         if layer is not None:
             return layer
         if self.best_layer is None:
-            raise ValueError("No --layer given and config.json has no best_layer; run 03_validate.py")
+            raise ValueError("No --layer given and config.json has no layer; run 02_extract.py")
         return self.best_layer

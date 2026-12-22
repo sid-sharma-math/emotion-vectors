@@ -1,58 +1,107 @@
-"""Step 1: have the model write stories for each emotion, plus neutral baseline texts.
+"""Step 1: the model writes emotional stories and neutral dialogues, as in the paper.
 
-Output: <data_dir>/stories.jsonl with fields {emotion, setting, text, split}
-  emotion == "neutral" for the baseline texts.
+Paper design (appendix "Dataset generation"):
+  - 171 emotions x 100 topics x 12 stories per topic per emotion (~205,000 stories),
+    using the paper's story prompt: emotion word and direct synonyms banned.
+  - Neutral dialogues from the same 100 topics, with the paper's neutral-dialogue
+    prompt; "Person:"/"AI:" converted to "Human:"/"Assistant:" afterwards.
+The paper calls both prompts system prompts and does not give the user turn, so
+we send the prompt text as the user turn. --stories_per_topic sets how many
+stories one reply holds (the paper's n_stories; default 1 to fit our budget).
+
+Splits are by TOPIC, so held-out stories come from topics never used to build vectors:
+  split = "test" for --test_topics topics, else "train"
+  half  = "A"/"B" alternating over the train topics, for the split-half check in 02
+
+Output: <data_dir>/stories.jsonl, appended as batches finish. Rerunning resumes:
+prompts whose results are already in the file are skipped.
+Fields: kind ("emotion"/"neutral"), emotion, topic_id, topic, item, split, half, text, word_leaked
 """
 import argparse
 import json
 import random
+import re
 from pathlib import Path
 
-from emovec.emotions import (EMOTION_NAMES, NEUTRAL_NAMES, NEUTRAL_PROMPT, NEUTRAL_TOPICS,
-                             SETTINGS, STORY_PROMPT)
+from emovec.emotions import EMOTION_NAMES, NEUTRAL_DIALOGUE_PROMPT, STORY_PROMPT, TOPICS
 from emovec.model import DEFAULT_DATA_DIR, DEFAULT_MODEL, chat_prompt, generate, load_model
+from emovec.parsing import split_dialogues, split_stories
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default=DEFAULT_MODEL)
 p.add_argument("--data_dir", default=DEFAULT_DATA_DIR)
-p.add_argument("--per_emotion", type=int, default=16)
-p.add_argument("--test_frac", type=float, default=0.25)
-p.add_argument("--n_neutral", type=int, default=200)
-p.add_argument("--emotions", nargs="*", help="subset of emotions (default: all)")
+p.add_argument("--emotions", nargs="*", help="subset of the paper's emotions (default: all 171)")
+p.add_argument("--n_topics", type=int, default=100, help="use the first N of the paper's 100 topics")
+p.add_argument("--stories_per_topic", type=int, default=1, help="paper: 12")
+p.add_argument("--neutral_per_topic", type=int, default=2, help="neutral dialogues per topic")
+p.add_argument("--test_topics", type=int, default=20, help="topics held out for testing")
+p.add_argument("--tokens_per_item", type=int, default=260, help="generation budget per story")
 p.add_argument("--batch_size", type=int, default=64)
-p.add_argument("--max_new_tokens", type=int, default=320)
+p.add_argument("--chunk", type=int, default=512, help="prompts per save to disk")
 p.add_argument("--seed", type=int, default=0)
 args = p.parse_args()
 
-random.seed(args.seed)
+emotions = args.emotions or EMOTION_NAMES
+unknown = [e for e in emotions if e not in EMOTION_NAMES]
+if unknown:
+    raise SystemExit(f"not in the paper's emotion list: {unknown}")
+topics = TOPICS[: args.n_topics]
+rng = random.Random(args.seed)
+topic_ids = list(range(len(topics)))
+test_ids = set(rng.sample(topic_ids, k=min(args.test_topics, len(topics) // 2)))
+train_ids = [t for t in topic_ids if t not in test_ids]
+half_of = {t: ("A" if i % 2 == 0 else "B") for i, t in enumerate(train_ids)}
+
+jobs = []  # one job = one generation call
+for emo in emotions:
+    for t in topic_ids:
+        jobs.append(dict(kind="emotion", emotion=emo, topic_id=t, n=args.stories_per_topic,
+                         prompt=STORY_PROMPT.format(n_stories=args.stories_per_topic,
+                                                    topic=topics[t], emotion=emo)))
+if args.neutral_per_topic > 0:
+    for t in topic_ids:
+        jobs.append(dict(kind="neutral", emotion="neutral", topic_id=t, n=args.neutral_per_topic,
+                         prompt=NEUTRAL_DIALOGUE_PROMPT.format(n_stories=args.neutral_per_topic,
+                                                               topic=topics[t])))
+
 out_dir = Path(args.data_dir)
 out_dir.mkdir(parents=True, exist_ok=True)
+path = out_dir / "stories.jsonl"
+done = set()
+if path.exists():
+    for line in path.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        done.add((r["kind"], r["emotion"], r["topic_id"]))
+todo = [j for j in jobs if (j["kind"], j["emotion"], j["topic_id"]) not in done]
+print(f"{len(jobs)} generation calls planned, {len(jobs) - len(todo)} already done, {len(todo)} to run")
+
 model, tok = load_model(args.model)
+n_items = n_short = n_leak = 0
+for c in range(0, len(todo), args.chunk):
+    chunk = todo[c : c + args.chunk]
+    # all jobs in a chunk get the budget of the largest request in it
+    budget = 60 + args.tokens_per_item * max(j["n"] for j in chunk)
+    replies = generate(model, tok, [chat_prompt(tok, j["prompt"]) for j in chunk],
+                       max_new_tokens=budget, batch_size=args.batch_size,
+                       desc=f"chunk {c // args.chunk + 1}/{-(-len(todo) // args.chunk)}")
+    with open(path, "a", encoding="utf-8") as f:
+        for j, reply in zip(chunk, replies):
+            split_fn = split_stories if j["kind"] == "emotion" else split_dialogues
+            items = split_fn(reply, j["n"])
+            n_short += len(items) < j["n"]
+            if not items:  # keep a record so the job counts as done; 02 skips empty texts
+                items = [""]
+            t = j["topic_id"]
+            for k, text in enumerate(items):
+                leaked = j["kind"] == "emotion" and bool(
+                    re.search(rf"\b{re.escape(j['emotion'])}\b", text, re.I))
+                n_leak += leaked
+                n_items += bool(text)
+                f.write(json.dumps(dict(
+                    kind=j["kind"], emotion=j["emotion"], topic_id=t, topic=topics[t], item=k,
+                    split="test" if t in test_ids else "train",
+                    half=None if t in test_ids else half_of[t],
+                    text=text, word_leaked=leaked)) + "\n")
 
-emotions = args.emotions or EMOTION_NAMES
-jobs = []
-n_test = round(args.per_emotion * args.test_frac)
-for emo in emotions:
-    settings = random.sample(SETTINGS, k=min(args.per_emotion, len(SETTINGS)))
-    settings += random.choices(SETTINGS, k=args.per_emotion - len(settings))
-    for i, s in enumerate(settings):
-        split = "test" if i < n_test else "train"
-        jobs.append(dict(emotion=emo, setting=s, split=split,
-                         prompt=STORY_PROMPT.format(setting=s, emotion=emo)))
-for i in range(args.n_neutral):
-    topic = NEUTRAL_TOPICS[i % len(NEUTRAL_TOPICS)]
-    jobs.append(dict(emotion="neutral", setting=topic, split="train",
-                     prompt=NEUTRAL_PROMPT.format(topic=topic, name=random.choice(NEUTRAL_NAMES))))
-
-texts = generate(model, tok, [chat_prompt(tok, j["prompt"]) for j in jobs],
-                 max_new_tokens=args.max_new_tokens, batch_size=args.batch_size, desc="stories")
-
-n_leak = 0
-with open(out_dir / "stories.jsonl", "w", encoding="utf-8") as f:
-    for j, t in zip(jobs, texts):
-        leaked = j["emotion"] != "neutral" and j["emotion"].lower() in t.lower()
-        n_leak += leaked
-        f.write(json.dumps(dict(emotion=j["emotion"], setting=j["setting"], split=j["split"],
-                                text=t, word_leaked=leaked)) + "\n")
-print(f"wrote {len(jobs)} texts to {out_dir/'stories.jsonl'}; "
-      f"{n_leak} emotion stories use their own emotion word (flagged word_leaked)")
+print(f"wrote {n_items} texts to {path}; {n_short} replies held fewer items than asked; "
+      f"{n_leak} stories use their own emotion word (flagged word_leaked)")

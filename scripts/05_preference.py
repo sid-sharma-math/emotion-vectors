@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from emovec.emotions import EMOTIONS
+from emovec.emotions import rough_valence
 from emovec.model import (DEFAULT_DATA_DIR, DEFAULT_MODEL, EmotionVectors, Steer, chat_prompt,
                           input_device, load_model, span_mask)
 from emovec.plotting import INK2, VALENCE_COLOR, plt
@@ -100,9 +100,10 @@ for emo in args.emotions + ["<random>"]:
     print(f"{emo:12s} shift={d.mean():+.3f} ± {results[emo]['sem']:.3f}")
 
 emos = [e for e in results if e != "<random>"]
-val = np.array([EMOTIONS[e][0] for e in emos])
+val = np.array([rough_valence(e) for e in emos])
 shift = np.array([results[e]["shift"] for e in emos])
-r = float(np.corrcoef(val, shift)[0, 1]) if len(set(val)) > 1 else float("nan")
+ok = ~np.isnan(val)  # rough labels cover only part of the paper's words
+r = float(np.corrcoef(val[ok], shift[ok])[0, 1]) if len(set(val[ok])) > 1 else float("nan")
 summary = dict(layer=layer, alpha=args.alpha, n_items=len(items), results=results,
                corr_shift_vs_valence=r, baseline_mean_pref=float(base.mean()))
 out = Path(args.data_dir) / "preference"
@@ -113,7 +114,7 @@ print(f"corr(shift, valence) = {r:.3f}")
 order = np.argsort(shift)
 fig, ax = plt.subplots(figsize=(7, 0.32 * len(emos) + 1.5))
 ax.barh(range(len(emos)), shift[order], height=0.7,
-        color=[VALENCE_COLOR[v] for v in val[order]],
+        color=[VALENCE_COLOR.get(v, "#d9d9d9") for v in val[order]],
         xerr=[results[emos[i]]["sem"] for i in order], ecolor="#9c9c9c")
 ax.set_yticks(range(len(emos)), [emos[i] for i in order])
 rnd = results.get("<random>")

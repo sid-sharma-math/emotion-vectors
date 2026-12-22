@@ -1,7 +1,8 @@
 """Step 3: check the vectors mean what we think they mean.
 
   a. held-out decoding: does a test story's activation point at its own emotion?
-     (per layer; picks best_layer and writes it to config.json)
+     (per layer; records the best held-out layer as best_heldout_layer in config.json;
+     every other analysis uses the paper's ~2/3-depth layer from config.json)
   b. geometry: PCA of the emotion vectors; does PC1 track valence, PC2 arousal?
   c. similarity structure: cosine heatmap of a subset of emotions
   d. implicit emotion: scenarios that never name an emotion ("my dog died this morning")
@@ -18,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from emovec.emotions import EMOTIONS
+from emovec.emotions import rough_arousal, rough_valence
 from emovec.model import (DEFAULT_DATA_DIR, DEFAULT_MODEL, EmotionVectors, chat_prompt,
                           load_model, span_mask, token_activations)
 from emovec.plotting import DIVERGING, INK2, SERIES, VALENCE_COLOR, plt
@@ -26,7 +27,7 @@ from emovec.plotting import DIVERGING, INK2, SERIES, VALENCE_COLOR, plt
 p = argparse.ArgumentParser()
 p.add_argument("--model", default=DEFAULT_MODEL)
 p.add_argument("--data_dir", default=DEFAULT_DATA_DIR)
-p.add_argument("--layer", type=int, help="force a layer instead of the best held-out one")
+p.add_argument("--layer", type=int, help="analysis layer (default: config.json layer, ~2/3 depth)")
 p.add_argument("--no_model", action="store_true")
 args = p.parse_args()
 
@@ -39,7 +40,9 @@ acts, rows = saved["acts"], saved["rows"]
 results = {}
 
 # ---------------------------------------------------------------- a. held-out decoding
-test = [i for i, r in enumerate(rows) if r["split"] == "test" and r["emotion"] in ev.names]
+counted = saved.get("n_counted")
+test = [i for i, r in enumerate(rows) if r["split"] == "test" and r["emotion"] in ev.names
+        and (counted is None or counted[i] > 0)]
 y = torch.tensor([ev.names.index(rows[i]["emotion"]) for i in test])
 top1, top5 = [], []
 for h in ev.layers:
@@ -48,10 +51,11 @@ for h in ev.layers:
     top1.append((rank < 1).float().mean().item())
     top5.append((rank < 5).float().mean().item())
 candidates = [k for k, h in enumerate(ev.layers) if 0 < h < max(ev.layers)]
-best = args.layer if args.layer is not None else ev.layers[max(candidates, key=lambda k: top1[k])]
+best_heldout = ev.layers[max(candidates, key=lambda k: top1[k])]
+best = ev.default_layer(args.layer)  # analysis layer
 results["heldout"] = dict(layers=ev.layers, top1=top1, top5=top5, chance_top1=1 / len(ev.names),
-                          best_layer=best, n_test=len(test))
-print(f"held-out top-1 at best layer {best}: {top1[ev.slot(best)]:.3f} "
+                          analysis_layer=best, best_heldout_layer=best_heldout, n_test=len(test))
+print(f"best held-out layer: {best_heldout}. Held-out top-1 at analysis layer {best}: {top1[ev.slot(best)]:.3f} "
       f"(top-5 {top5[ev.slot(best)]:.3f}, chance {1/len(ev.names):.4f})")
 
 fig, ax = plt.subplots(figsize=(7, 3.6))
@@ -70,14 +74,17 @@ V = ev.vectors[:, ev.slot(best)].numpy()
 Vc = V - V.mean(0)
 U, S, Wt = np.linalg.svd(Vc, full_matrices=False)
 pcs = Vc @ Wt[:2].T
-val = np.array([EMOTIONS[e][0] for e in ev.names])
-aro = np.array([EMOTIONS[e][1] for e in ev.names])
-corr = {f"PC{k+1}_vs_{nm}": float(np.corrcoef(pcs[:, k], lab)[0, 1])
+val = np.array([rough_valence(e) for e in ev.names])
+aro = np.array([rough_arousal(e) for e in ev.names])
+lab_ok = ~np.isnan(val)  # rough labels cover only part of the paper's words
+corr = {f"PC{k+1}_vs_{nm}": float(np.corrcoef(pcs[lab_ok, k], lab[lab_ok])[0, 1])
         for k in range(2) for nm, lab in [("valence", val), ("arousal", aro)]}
 results["pca"] = dict(layer=best, explained=(S[:5] ** 2 / (S**2).sum()).tolist(), **corr)
 print("PCA:", {k: round(v, 3) for k, v in corr.items()})
 
 fig, ax = plt.subplots(figsize=(8, 7))
+ax.scatter(pcs[~lab_ok, 0], pcs[~lab_ok, 1], s=30, color="#d9d9d9", edgecolor="white", lw=1.5,
+           label="no rough label")
 for v in (-1, 0, 1):
     m = val == v
     ax.scatter(pcs[m, 0], pcs[m, 1], s=40, color=VALENCE_COLOR[v], edgecolor="white", lw=1.5,
@@ -180,6 +187,9 @@ if not args.no_model:
         ax.set(ylabel="cosine with emotion vector", title=f"Per-token emotion projection ({name}), layer {best}")
         fig.savefig(out / f"trace_{name}.png")
 
-(data / "config.json").write_text(json.dumps(dict(best_layer=best), indent=2))
+cfg_path = data / "config.json"
+cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+cfg["best_heldout_layer"] = best_heldout
+cfg_path.write_text(json.dumps(cfg, indent=2))
 (out / "results.json").write_text(json.dumps(results, indent=2))
-print(f"saved plots and results to {out}; best_layer={best} written to config.json")
+print(f"saved plots and results to {out}; best_heldout_layer={best_heldout} added to config.json")

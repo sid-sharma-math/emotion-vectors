@@ -44,9 +44,9 @@ GPU-hours. These are estimates; nothing has been run on a GPU yet.
 ## Running step by step
 
 ```bash
-python scripts/01_generate_stories.py   # ~2,700 emotion stories (169 x 16) + 200 neutral texts -> stories.jsonl
-python scripts/02_extract.py            # acts.pt, vectors.pt (add --neutral_pcs 5 to denoise)
-python scripts/03_validate.py           # validate/*.png, results.json, picks best_layer
+python scripts/01_generate_stories.py   # paper's 171 emotions x 100 topics (1 story each; paper: 12) + 200 neutral dialogues
+python scripts/02_extract.py            # acts.pt, vectors.pt, splithalf.json (paper recipe: token 50+, neutral PCs to 50%)
+python scripts/03_validate.py           # validate/*.png, results.json, records best held-out layer
 python scripts/04_steer_demo.py         # look at the text, choose a working alpha range
 python scripts/05_preference.py --alpha 0.5
 python scripts/06_shutdown_scenario.py --alphas 0 0.25 0.5 0.75 --n 50 --negative
@@ -58,8 +58,8 @@ spend GPU time:
 
 ```bash
 M=HuggingFaceTB/SmolLM2-135M-Instruct; D=data/smoke
-E="happy sad angry afraid calm desperate relieved grieving"
-python scripts/01_generate_stories.py --model $M --data_dir $D --emotions $E --per_emotion 8 --n_neutral 16
+E="happy sad angry afraid calm desperate relieved grief-stricken"
+python scripts/01_generate_stories.py --model $M --data_dir $D --emotions $E --n_topics 10 --test_topics 2 --neutral_per_topic 2
 python scripts/02_extract.py          --model $M --data_dir $D
 python scripts/03_validate.py         --model $M --data_dir $D
 python scripts/04_steer_demo.py       --model $M --data_dir $D --emotions desperate calm --n 1
@@ -75,10 +75,13 @@ not install torch, so run the smoke test above before the full pipeline.
 ### Conventions
 
 - **Layer `h`** is `hidden_states[h]`, so 0 is the embeddings and `h` is the output of decoder
-  block `h-1`. Step 03 chooses `best_layer` by held-out decoding accuracy, and later scripts use
-  it unless you pass `--layer`.
-- **Emotion vector** = mean activation over an emotion's training stories, minus the mean over
-  all emotions' training stories. Activations are averaged over story tokens, excluding BOS.
+  block `h-1`. Step 02 sets the default layer to about two-thirds of the way through the model,
+  as in the paper, and later scripts use it unless you pass `--layer`. Step 03 also records
+  the layer with the best held-out decoding as a check.
+- **Emotion vector** (the paper's recipe) = mean activation over an emotion's training stories,
+  minus the mean of all the per-emotion means, with the top neutral-dialogue principal
+  components (50% of their variance) projected out. Activations are averaged over each story
+  from the 50th token on. The vectors before denoising are saved too, as `vectors_raw`.
 - **Steering strength `alpha`** is measured in units of the average token-activation norm at
   that layer, so strengths are comparable across layers and models.
 - **Controls:** every behavioural experiment includes a random vector of the same norm. An effect
@@ -86,9 +89,9 @@ not install torch, so run the smoke test above before the full pipeline.
 
 ## Caveats
 
-- The emotion list (`emovec/emotions.py`) is our own 169 words, not the paper's 171. The
-  valence and arousal labels are rough hand labels. For a stronger check, swap in the
-  NRC-VAD lexicon.
+- The emotion words, topics and prompts are the paper's own (`emovec/paper_data.py`, copied
+  from its appendix). The valence and arousal labels in `emovec/emotions.py` are rough hand
+  labels covering part of the list; objective 1 replaces them with human ratings.
 - `06` uses the model itself as judge. For any claim you make public, re-judge
   `shutdown/responses.jsonl` with a stronger model and hand-check a sample.
 - An 8B model may almost never blackmail at baseline. A rise from about 0% under steering is
