@@ -4,6 +4,7 @@ set -euo pipefail
 D=${DATA_DIR:-data/llama31-8b-instruct}
 python scripts/01_generate_stories.py --data_dir "$D"
 python scripts/02_extract.py          --data_dir "$D"
+python scripts/02b_readout_baseline.py --data_dir "$D"
 python scripts/03_validate.py         --data_dir "$D"
 python scripts/04_steer_demo.py       --data_dir "$D" --n 1
 python scripts/05_preference.py       --data_dir "$D"

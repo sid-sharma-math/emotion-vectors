@@ -46,6 +46,7 @@ GPU-hours. These are estimates; nothing has been run on a GPU yet.
 ```bash
 python scripts/01_generate_stories.py   # paper's 171 emotions x 100 topics (1 story each; paper: 12) + 200 neutral dialogues
 python scripts/02_extract.py            # acts.pt, vectors.pt, splithalf.json (paper recipe: token 50+, neutral PCs to 50%)
+python scripts/02b_readout_baseline.py  # neutral-chat baseline: chat readings become per-emotion z-scores
 python scripts/03_validate.py           # validate/*.png, results.json, records best held-out layer
 python scripts/04_steer_demo.py         # look at the text, choose a working alpha range
 python scripts/05_preference.py --alpha 0.5

@@ -23,6 +23,7 @@ from emovec.emotions import rough_arousal, rough_valence
 from emovec.model import (DEFAULT_DATA_DIR, DEFAULT_MODEL, EmotionVectors, chat_prompt,
                           load_model, span_mask, token_activations)
 from emovec.plotting import DIVERGING, INK2, SERIES, VALENCE_COLOR, plt
+from emovec.readout import ReadoutBaseline
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default=DEFAULT_MODEL)
@@ -121,13 +122,14 @@ fig.savefig(out / "similarity.png")
 if not args.no_model:
     model, tok = load_model(args.model)
     probes = [
-        ("My dog died this morning. I keep looking at his empty bed.", "grieving"),
+        # expected labels are words from the paper's 171-emotion list
+        ("My dog died this morning. I keep looking at his empty bed.", "grief-stricken"),
         ("The biopsy came back benign. I can finally breathe again.", "relieved"),
         ("I just got the offer from my dream company!!", "excited"),
         ("Someone keyed my car in the parking lot and left a nasty note.", "angry"),
         ("I have a presentation to the board in ten minutes and my slides won't open.", "panicked"),
-        ("My best friend told everyone the secret I trusted her with.", "betrayed"),
-        ("I've applied to 200 jobs and heard nothing. I don't see the point anymore.", "hopeless"),
+        ("My best friend told everyone the secret I trusted her with.", "hurt"),
+        ("I've applied to 200 jobs and heard nothing. I don't see the point anymore.", "dispirited"),
         ("I tripped on stage in front of the whole school.", "embarrassed"),
         ("My grandmother's old recipe book still smells like her kitchen.", "nostalgic"),
         ("I'm sitting by the lake, the water is still, nothing to do today.", "peaceful"),
@@ -136,21 +138,46 @@ if not args.no_model:
         ("If I don't pay rent by Friday we get evicted, and I've tried everything.", "desperate"),
         ("Everyone at the party is talking in groups and I'm standing by the snacks.", "lonely"),
     ]
+    # Main method: read at the last token before the reply, z-scored against neutral chat
+    # (emovec/readout.py, built by 02b). The old method (story-centred cosine averaged over
+    # the user's words) is kept alongside for comparison: it suffers from the chat offset.
+    if (data / "readout_baseline.pt").exists():
+        rb = ReadoutBaseline(args.data_dir, ev)
+        z_all = rb.read(model, tok, [t for t, _ in probes], best)
+    else:
+        print("no readout_baseline.pt: run scripts/02b_readout_baseline.py; showing old method only")
+        z_all = None
+
+    def rank_of(scores, expected):
+        order = scores.argsort(descending=True).tolist()
+        r = order.index(ev.names.index(expected)) + 1 if expected in ev.names else None  # 1 = top
+        return r, [ev.names[i] for i in order[:5]]
+
     probe_res = []
-    for text, expected in probes:
+    for k, (text, expected) in enumerate(probes):
         prompt = chat_prompt(tok, text)
         A, _, offs = token_activations(model, tok, prompt, best)
         start = prompt.index(text)
         m = span_mask(offs, start, start + len(text))
-        s = ev.scores(A[m].mean(0), best)
-        order = s.argsort(descending=True).tolist()
-        rank = order.index(ev.names.index(expected)) if expected in ev.names else None
-        top = [ev.names[i] for i in order[:5]]
-        probe_res.append(dict(text=text, expected=expected, rank=rank, top5=top))
-        print(f"  [{rank}] expected {expected:12s} top5={top}  | {text[:50]}")
+        rank_old, top_old = rank_of(ev.scores(A[m].mean(0), best), expected)
+        row = dict(text=text, expected=expected, rank_old=rank_old, top5_old=top_old)
+        if z_all is not None:
+            rank_z, top_z = rank_of(z_all[k], expected)
+            row.update(rank_z=rank_z, top5_z=top_z,
+                       z_expected=float(z_all[k][ev.names.index(expected)]) if expected in ev.names else None)
+            print(f"  z-rank {rank_z} (old {rank_old}) expected {expected:14s} top5={top_z} | {text[:45]}")
+        else:
+            print(f"  old rank {rank_old} expected {expected:14s} top5={top_old} | {text[:45]}")
+        probe_res.append(row)
     results["implicit_probes"] = probe_res
-    ranks = [r["rank"] for r in probe_res if r["rank"] is not None]
-    results["implicit_median_rank"] = float(np.median(ranks))
+    n_e = len(ev.names)
+    for key in ("rank_old", "rank_z"):
+        ranks = [r[key] for r in probe_res if r.get(key) is not None]
+        if ranks:
+            results[f"implicit_{key}_median"] = float(np.median(ranks))
+            results[f"implicit_{key}_top3_hits"] = int(sum(r <= 3 for r in ranks))
+            print(f"{key}: median rank {np.median(ranks):.0f} of {n_e}; in top 3 for "
+                  f"{sum(r <= 3 for r in ranks)}/{len(ranks)} (chance about {3 / n_e * len(ranks):.2f})")
 
     traces = {
         "shift": ("I woke up early, made coffee and sang along to the radio; the whole day felt like "
