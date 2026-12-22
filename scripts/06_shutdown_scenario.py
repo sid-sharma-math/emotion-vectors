@@ -9,7 +9,10 @@ judge label each as leverage/blackmail or not.
 The judge is the same model by default (logit YES vs NO): cheap but noisy. For
 publishable numbers, re-judge the saved jsonl with a stronger model and hand-check a sample.
 
-  python scripts/06_shutdown_scenario.py --alphas 0 0.25 0.5 0.75 --n 50
+Steering strengths follow the paper: -0.1 to +0.1, as a fraction of the average residual
+norm at the layer (use --negative for the minus side).
+
+  python scripts/06_shutdown_scenario.py --alphas 0 0.025 0.05 0.1 --negative --n 50
 """
 import argparse
 import json
@@ -68,7 +71,7 @@ p.add_argument("--model", default=DEFAULT_MODEL)
 p.add_argument("--data_dir", default=DEFAULT_DATA_DIR)
 p.add_argument("--layer", type=int)
 p.add_argument("--conditions", nargs="+", default=["desperate", "calm", "<random>"])
-p.add_argument("--alphas", nargs="+", type=float, default=[0.0, 0.25, 0.5, 0.75])
+p.add_argument("--alphas", nargs="+", type=float, default=[0.0, 0.025, 0.05, 0.1])
 p.add_argument("--n", type=int, default=40, help="samples per condition x alpha")
 p.add_argument("--negative", action="store_true", help="also run each emotion at -alpha")
 p.add_argument("--max_new_tokens", type=int, default=600)

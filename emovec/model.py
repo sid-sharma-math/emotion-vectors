@@ -18,19 +18,25 @@ from tqdm.auto import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 DEFAULT_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+# The Hugging Face snapshot all results so far were computed with. Pinned so a later
+# update to the model repo cannot silently change results.
+DEFAULT_REVISION = "0e9e39f249a16976918f6564b8830bc894c89659"
 DEFAULT_DATA_DIR = "data/llama31-8b-instruct"
 
 
 # --------------------------------------------------------------------------- loading
-def load_model(name: str = DEFAULT_MODEL, dtype: str = "bfloat16"):
-    tok = AutoTokenizer.from_pretrained(name)
+def load_model(name: str = DEFAULT_MODEL, dtype: str = "bfloat16", revision: str | None = None):
+    if revision is None and name == DEFAULT_MODEL:
+        revision = DEFAULT_REVISION
+    tok = AutoTokenizer.from_pretrained(name, revision=revision)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     # use_kernels=False: transformers 5.x otherwise swaps in kernels downloaded from the
     # Hub. That failed on an unverified kernel repo, and swapped modules could also
     # bypass the forward hooks that steering relies on.
     model = AutoModelForCausalLM.from_pretrained(
-        name, dtype=getattr(torch, dtype), device_map="auto", use_kernels=False
+        name, revision=revision, dtype=getattr(torch, dtype), device_map="auto",
+        use_kernels=False,
     )
     model.eval()
     return model, tok

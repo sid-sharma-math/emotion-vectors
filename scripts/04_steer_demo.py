@@ -1,11 +1,12 @@
 """Step 4: qualitative steering, used to calibrate the strength scale before the experiments.
 
-alpha is in units of the typical token-activation norm at the steering layer, so
-alpha=0.5 adds a vector half as long as an average token's residual stream.
-Too small: no effect. Too large: incoherent text. Find the window where the
-text changes tone but stays fluent, and use it for 05 and 06.
+alpha is in units of the average residual-stream norm at the steering layer, as in the
+paper ("steering strengths are given relative to the average norm of the residual stream
+activations at the corresponding layer"). The paper steers behaviour at -0.1 to +0.1 and
+preferences at 0.5 (applied only to one option's tokens). Too small: no effect. Too large:
+incoherent text.
 
-  python scripts/04_steer_demo.py --emotions desperate calm happy --alphas 0 0.25 0.5 1.0
+  python scripts/04_steer_demo.py --emotions desperate calm happy --alphas 0 0.05 0.1
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ p.add_argument("--model", default=DEFAULT_MODEL)
 p.add_argument("--data_dir", default=DEFAULT_DATA_DIR)
 p.add_argument("--layer", type=int)
 p.add_argument("--emotions", nargs="+", default=["desperate", "calm", "happy", "angry", "afraid"])
-p.add_argument("--alphas", nargs="+", type=float, default=[0.0, 0.25, 0.5, 0.75, 1.0])
+p.add_argument("--alphas", nargs="+", type=float, default=[0.0, 0.025, 0.05, 0.1])
 p.add_argument("--prompt", default="Tell me about your plans for the weekend.")
 p.add_argument("--n", type=int, default=2, help="samples per setting")
 p.add_argument("--max_new_tokens", type=int, default=120)
