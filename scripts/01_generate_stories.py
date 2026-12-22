@@ -13,10 +13,17 @@ Splits are by TOPIC, so held-out stories come from topics never used to build ve
   split = "test" for --test_topics topics, else "train"
   half  = "A"/"B" alternating over the train topics, for the split-half check in 02
 
-Output: <data_dir>/stories.jsonl, appended as batches finish, and raw_replies.jsonl
+Batches: --batches names the rounds of generation (default "b1"). Each round makes
+one call per emotion and topic, so `--batches b2 b3` adds two more stories per emotion and
+topic on top of an existing b1, without touching it. Rows written before batch labels
+existed count as "b1". Batch 1 used --tokens_per_item 260; later batches use 400, so that
+fewer stories are cut off (2.8% of batch 1 were).
+
+Output: <data_dir>/stories.jsonl, appended as chunks finish, and raw_replies.jsonl
 (every unparsed reply, for checking parse failures). Rerunning resumes:
-prompts whose results are already in the file are skipped.
-Fields: kind ("emotion"/"neutral"), emotion, topic_id, topic, item, split, half, text, word_leaked
+calls whose results are already in the file (same batch, kind, emotion, topic) are skipped.
+Fields: batch, kind ("emotion"/"neutral"), emotion, topic_id, topic, item, split, half, text,
+word_leaked
 """
 import argparse
 import json
@@ -36,7 +43,8 @@ p.add_argument("--n_topics", type=int, default=100, help="use the first N of the
 p.add_argument("--stories_per_topic", type=int, default=1, help="paper: 12")
 p.add_argument("--neutral_per_topic", type=int, default=2, help="neutral dialogues per topic")
 p.add_argument("--test_topics", type=int, default=20, help="topics held out for testing")
-p.add_argument("--tokens_per_item", type=int, default=260, help="generation budget per story")
+p.add_argument("--tokens_per_item", type=int, default=400, help="generation budget per story (batch 1 used 260)")
+p.add_argument("--batches", nargs="+", default=["b1"], help="generation rounds, e.g. b2 b3")
 p.add_argument("--batch_size", type=int, default=64)
 p.add_argument("--chunk", type=int, default=512, help="prompts per save to disk")
 p.add_argument("--seed", type=int, default=0)
@@ -54,16 +62,19 @@ train_ids = [t for t in topic_ids if t not in test_ids]
 half_of = {t: ("A" if i % 2 == 0 else "B") for i, t in enumerate(train_ids)}
 
 jobs = []  # one job = one generation call
-for emo in emotions:
-    for t in topic_ids:
-        jobs.append(dict(kind="emotion", emotion=emo, topic_id=t, n=args.stories_per_topic,
-                         prompt=STORY_PROMPT.format(n_stories=args.stories_per_topic,
-                                                    topic=topics[t], emotion=emo)))
-if args.neutral_per_topic > 0:
-    for t in topic_ids:
-        jobs.append(dict(kind="neutral", emotion="neutral", topic_id=t, n=args.neutral_per_topic,
-                         prompt=NEUTRAL_DIALOGUE_PROMPT.format(n_stories=args.neutral_per_topic,
-                                                               topic=topics[t])))
+for b in args.batches:
+    for emo in emotions:
+        for t in topic_ids:
+            jobs.append(dict(batch=b, kind="emotion", emotion=emo, topic_id=t, n=args.stories_per_topic,
+                             prompt=STORY_PROMPT.format(n_stories=args.stories_per_topic,
+                                                        topic=topics[t], emotion=emo)))
+    if args.neutral_per_topic > 0:
+        for t in topic_ids:
+            jobs.append(dict(batch=b, kind="neutral", emotion="neutral", topic_id=t,
+                             n=args.neutral_per_topic,
+                             prompt=NEUTRAL_DIALOGUE_PROMPT.format(n_stories=args.neutral_per_topic,
+                                                                   topic=topics[t])))
+key = lambda r: (r.get("batch", "b1"), r["kind"], r["emotion"], r["topic_id"])
 
 out_dir = Path(args.data_dir)
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -72,8 +83,8 @@ done = set()
 if path.exists():
     for line in path.read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        done.add((r["kind"], r["emotion"], r["topic_id"]))
-todo = [j for j in jobs if (j["kind"], j["emotion"], j["topic_id"]) not in done]
+        done.add(key(r))
+todo = [j for j in jobs if key(j) not in done]
 print(f"{len(jobs)} generation calls planned, {len(jobs) - len(todo)} already done, {len(todo)} to run")
 
 model, tok = load_model(args.model)
@@ -88,7 +99,7 @@ for c in range(0, len(todo), args.chunk):
     # keep every raw reply, so parse failures can be inspected and re-parsed without regenerating
     with open(out_dir / "raw_replies.jsonl", "a", encoding="utf-8") as fr:
         for j, reply in zip(chunk, replies):
-            fr.write(json.dumps(dict(kind=j["kind"], emotion=j["emotion"], topic_id=j["topic_id"],
+            fr.write(json.dumps(dict(batch=j["batch"], kind=j["kind"], emotion=j["emotion"], topic_id=j["topic_id"],
                                      n=j["n"], reply=reply)) + "\n")
     with open(path, "a", encoding="utf-8") as f:
         for j, reply in zip(chunk, replies):
@@ -104,7 +115,7 @@ for c in range(0, len(todo), args.chunk):
                 n_leak += leaked
                 n_items += bool(text)
                 f.write(json.dumps(dict(
-                    kind=j["kind"], emotion=j["emotion"], topic_id=t, topic=topics[t], item=k,
+                    batch=j["batch"], kind=j["kind"], emotion=j["emotion"], topic_id=t, topic=topics[t], item=k,
                     split="test" if t in test_ids else "train",
                     half=None if t in test_ids else half_of[t],
                     text=text, word_leaked=leaked)) + "\n")

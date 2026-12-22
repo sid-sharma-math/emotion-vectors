@@ -14,6 +14,9 @@ Split-half check (from OBJECTIVES.md): the vectors are also built separately fro
 halves of the train topics (A and B). The cosine between the two versions of each emotion
 says whether there are enough stories; the target is about 0.9.
 
+After adding stories (01 --batches b2 b3), run with --append: stories already in acts.pt
+are not read again; only the new ones are, and the two sets are merged.
+
 To extract from another model (e.g. the base model) on the same stories:
   python scripts/02_extract.py --model meta-llama/Llama-3.1-8B \
       --stories data/llama31-8b-instruct/stories.jsonl --data_dir data/llama31-8b-base
@@ -39,34 +42,78 @@ p.add_argument("--neutral_var", type=float, default=0.5,
 p.add_argument("--drop_leaked", action="store_true", help="drop stories that name their emotion")
 p.add_argument("--batch_size", type=int, default=8)
 p.add_argument("--reuse_acts", action="store_true", help="skip the forward passes, rebuild vectors")
+p.add_argument("--append", action="store_true",
+               help="keep acts.pt and read only stories it does not have yet, then merge")
 args = p.parse_args()
 
 out = Path(args.data_dir)
 out.mkdir(parents=True, exist_ok=True)
 
 # ------------------------------------------------------------------ activations
+def story_key(r):
+    """Identifies one text; rows from before batch labels existed count as batch b1."""
+    return (r.get("batch", "b1"), r["kind"], r["emotion"], r["topic_id"], r.get("item", 0))
+
+
+def read_texts(model, tok, texts, layers):
+    """Mean activations for texts, in their given order (sorted by length internally so
+    batches pad little)."""
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    acts_s, norm, counts_s = mean_activations(
+        model, tok, [texts[i] for i in order], batch_size=args.batch_size,
+        skip_tokens=args.skip_tokens, layers=layers)
+    inv = torch.empty(len(order), dtype=torch.long)
+    inv[torch.tensor(order)] = torch.arange(len(order))
+    return acts_s[inv], norm, counts_s[inv]
+
+
+def save_acts():
+    tmp = out / "acts.pt.tmp"  # write then rename, so a crash never leaves a half-written acts.pt
+    torch.save(dict(acts=acts, token_norm=token_norm, n_counted=counts, layers=layers,
+                    rows=rows, n_blocks=n_blocks, skip_tokens=args.skip_tokens,
+                    model=args.model), tmp)
+    tmp.replace(out / "acts.pt")
+
+
 if args.reuse_acts:
     saved = torch.load(out / "acts.pt")
     acts, token_norm, counts = saved["acts"], saved["token_norm"], saved["n_counted"]
     layers, rows, n_blocks = saved["layers"], saved["rows"], saved["n_blocks"]
 else:
     stories_path = Path(args.stories) if args.stories else out / "stories.jsonl"
-    rows = [json.loads(l) for l in stories_path.read_text(encoding="utf-8").splitlines()]
-    rows = [r for r in rows if r["text"].strip()]
+    all_rows = [json.loads(l) for l in stories_path.read_text(encoding="utf-8").splitlines()]
+    all_rows = [r for r in all_rows if r["text"].strip()]
     model, tok = load_model(args.model)
     n_blocks = model.config.num_hidden_layers
     layers = list(range(0, n_blocks + 1, args.layer_stride))
-    # sort by length so batches pad little; restore the original order afterwards
-    order = sorted(range(len(rows)), key=lambda i: len(rows[i]["text"]))
-    acts_s, token_norm, counts_s = mean_activations(
-        model, tok, [rows[i]["text"] for i in order], batch_size=args.batch_size,
-        skip_tokens=args.skip_tokens, layers=layers)
-    inv = torch.empty(len(order), dtype=torch.long)
-    inv[torch.tensor(order)] = torch.arange(len(order))
-    acts, counts = acts_s[inv], counts_s[inv]
-    torch.save(dict(acts=acts, token_norm=token_norm, n_counted=counts, layers=layers,
-                    rows=rows, n_blocks=n_blocks, skip_tokens=args.skip_tokens,
-                    model=args.model), out / "acts.pt")
+    if args.append and (out / "acts.pt").exists():
+        # Keep the activations already computed (e.g. batch 1) and read only new stories.
+        saved = torch.load(out / "acts.pt")
+        same = (saved["layers"] == layers and saved["skip_tokens"] == args.skip_tokens
+                and saved["model"] == args.model)
+        if not same:
+            raise SystemExit("acts.pt was made with a different model, layers or skip_tokens; "
+                             "rerun without --append")
+        have = {story_key(r) for r in saved["rows"]}
+        new_rows = [r for r in all_rows if story_key(r) not in have]
+        print(f"acts.pt has {len(saved['rows'])} texts; reading {len(new_rows)} new ones")
+        if new_rows:
+            a_new, n_new, c_new = read_texts(model, tok, [r["text"] for r in new_rows], layers)
+            c_old = saved["n_counted"]
+            t_old, t_new = float(c_old.sum()), float(c_new.sum())
+            # token norm: mean over all counted tokens, old and new together
+            token_norm = (saved["token_norm"] * t_old + n_new * t_new) / max(t_old + t_new, 1)
+            acts = torch.cat([saved["acts"], a_new])
+            counts = torch.cat([c_old, c_new])
+            rows = saved["rows"] + new_rows
+            del saved, a_new
+        else:
+            acts, token_norm, counts, rows = (saved["acts"], saved["token_norm"],
+                                              saved["n_counted"], saved["rows"])
+    else:
+        rows = all_rows
+        acts, token_norm, counts = read_texts(model, tok, [r["text"] for r in rows], layers)
+    save_acts()
 
 # ------------------------------------------------------------------ which texts count
 usable = counts > 0
