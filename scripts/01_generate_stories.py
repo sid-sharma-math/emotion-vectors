@@ -13,7 +13,8 @@ Splits are by TOPIC, so held-out stories come from topics never used to build ve
   split = "test" for --test_topics topics, else "train"
   half  = "A"/"B" alternating over the train topics, for the split-half check in 02
 
-Output: <data_dir>/stories.jsonl, appended as batches finish. Rerunning resumes:
+Output: <data_dir>/stories.jsonl, appended as batches finish, and raw_replies.jsonl
+(every unparsed reply, for checking parse failures). Rerunning resumes:
 prompts whose results are already in the file are skipped.
 Fields: kind ("emotion"/"neutral"), emotion, topic_id, topic, item, split, half, text, word_leaked
 """
@@ -84,6 +85,11 @@ for c in range(0, len(todo), args.chunk):
     replies = generate(model, tok, [chat_prompt(tok, j["prompt"]) for j in chunk],
                        max_new_tokens=budget, batch_size=args.batch_size,
                        desc=f"chunk {c // args.chunk + 1}/{-(-len(todo) // args.chunk)}")
+    # keep every raw reply, so parse failures can be inspected and re-parsed without regenerating
+    with open(out_dir / "raw_replies.jsonl", "a", encoding="utf-8") as fr:
+        for j, reply in zip(chunk, replies):
+            fr.write(json.dumps(dict(kind=j["kind"], emotion=j["emotion"], topic_id=j["topic_id"],
+                                     n=j["n"], reply=reply)) + "\n")
     with open(path, "a", encoding="utf-8") as f:
         for j, reply in zip(chunk, replies):
             split_fn = split_stories if j["kind"] == "emotion" else split_dialogues
