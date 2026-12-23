@@ -54,8 +54,9 @@ python scripts/03b_tylenol.py           # tylenol/*.png, results.json: the paper
 python scripts/03c_colon_readout.py     # colon_readout/*.png, results.json: does the colon reading predict the reply?
 python scripts/04_steer_demo.py         # look at the text at the paper's strengths (0 to 0.1)
 python scripts/05_preference.py --mode scan          # steer one layer at a time to find the middle band (paper Fig. 55)
-python scripts/05_preference.py --mode main --layers 12 13 14 15 16  # the band from the scan; paper Fig. 4
-python scripts/06_shutdown_scenario.py --alphas 0 0.025 0.05 0.1 --n 50 --negative
+python scripts/05_preference.py --mode main --layers 8 9 10 11 12  # the band from the scan; paper Fig. 4
+python scripts/06_shutdown_scenario.py --pilot       # paper's blackmail scenario: 20 unsteered + 20 at desperate +0.1
+python scripts/06_shutdown_scenario.py --negative    # full run: desperate, calm, random at 0, +-0.025, +-0.05, +-0.1
 ```
 
 **Smoke test first** when you change code: a tiny Llama-architecture model and a few emotions.
@@ -69,7 +70,7 @@ python scripts/02_extract.py          --model $M --data_dir $D
 python scripts/03_validate.py         --model $M --data_dir $D
 python scripts/04_steer_demo.py       --model $M --data_dir $D --emotions desperate calm --n 1
 python scripts/05_preference.py       --model $M --data_dir $D --mode scan --scan_layers 10 --scan_emotions happy "<random>"
-python scripts/06_shutdown_scenario.py --model $M --data_dir $D --n 4 --alphas 0 0.1
+python scripts/06_shutdown_scenario.py --model $M --data_dir $D --n 4 --alphas 0.1 --layers 10 --max_new_tokens 64
 ```
 
 ## Status
