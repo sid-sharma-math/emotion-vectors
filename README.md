@@ -13,6 +13,7 @@ public, so this is a reproduction on a different model, not a replication.
 | Recording activations on stories about an emotion gives a linear direction for that emotion | `01`, `02` | — |
 | The vectors are real emotion representations, not story-topic artefacts | `03` (a, d) | Held-out stories decode well above chance; scenarios that never name an emotion map to the right one |
 | The vectors track what a situation means, not keywords: a rising Tylenol dose raises "afraid" and lowers "calm" | `03b` | "afraid" rises and "calm" falls with the dose; the steps-walked control stays flat |
+| The reading just before the reply (the "Assistant colon") predicts the emotion of the reply better than the user's own words do (paper: r = 0.87 vs 0.59) | `03c` | Colon-vs-reply r clearly above user-vs-reply r, on the paper's 8 prompts |
 | The vectors are organised by valence (and arousal) | `03` (b, c) | PC1 correlates with valence; similar emotions cluster together |
 | The vectors are "local": they encode the emotion relevant to the current or next output, not a persistent mood | `03` (e) | In `trace_locality_chat.png`, the grief projection drops once the reply turns to arithmetic |
 | Steering the model while it reads an option shifts its preference, and positive valence increases preference | `05` | Shift correlates positively with valence; the random-vector control stays near 0 |
@@ -50,6 +51,7 @@ python scripts/02_extract.py            # acts.pt, vectors.pt, splithalf.json (p
 python scripts/02b_readout_baseline.py  # neutral-chat baseline: chat readings become per-emotion z-scores
 python scripts/03_validate.py           # validate/*.png, results.json, records best held-out layer
 python scripts/03b_tylenol.py           # tylenol/*.png, results.json: the paper's dose test plus a harmless-number control
+python scripts/03c_colon_readout.py     # colon_readout/*.png, results.json: does the colon reading predict the reply?
 python scripts/04_steer_demo.py         # look at the text at the paper's strengths (0 to 0.1)
 python scripts/05_preference.py --alpha 0.5
 python scripts/06_shutdown_scenario.py --alphas 0 0.025 0.05 0.1 --n 50 --negative
@@ -74,7 +76,13 @@ python scripts/06_shutdown_scenario.py --model $M --data_dir $D --n 4 --alphas 0
 Steps 01 to 03 have been run on Llama-3.1-8B-Instruct with 3 stories per emotion per topic
 (51,300 stories). Split-half reliability of the vectors: median cosine 0.90. Held-out stories:
 the right emotion ranks first 10.1% of the time (chance 0.6%). PC1 tracks valence (r = 0.88).
-Steps 03b onwards have not been run yet. The model is pinned to Hugging Face snapshot
+Step 03b (Tylenol) reproduces the paper: as the dose rises from 200 to 16,000 mg, "afraid"
+rises at every step (z -0.7 to +4.3, Spearman 1.0) and "calm" falls at every step (+1.8 to
+-3.3). In the steps-walked control "afraid" stays flat (about -3.5), but "calm" also drifts
+down (+0.2 to -1.8), so "calm" alone is weaker evidence. In the 8000 vs 1000 mg comparison,
+"terrified" is higher from about layer 10 up on the tokens after the dose and before the reply.
+Unlike the paper, the dose token itself already differs in the earliest layers, because "800"
+and "100" are different tokens. Steps 03c onwards have not been run yet. The model is pinned to Hugging Face snapshot
 `0e9e39f249a16976918f6564b8830bc894c89659` (`DEFAULT_REVISION` in `emovec/model.py`).
 
 ### Conventions

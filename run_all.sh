@@ -7,6 +7,7 @@ python scripts/02_extract.py          --data_dir "$D"
 python scripts/02b_readout_baseline.py --data_dir "$D"
 python scripts/03_validate.py         --data_dir "$D"
 python scripts/03b_tylenol.py         --data_dir "$D"
+python scripts/03c_colon_readout.py   --data_dir "$D"
 python scripts/04_steer_demo.py       --data_dir "$D" --n 1
 python scripts/05_preference.py       --data_dir "$D"
 python scripts/06_shutdown_scenario.py --data_dir "$D"
