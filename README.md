@@ -82,7 +82,17 @@ rises at every step (z -0.7 to +4.3, Spearman 1.0) and "calm" falls at every ste
 down (+0.2 to -1.8), so "calm" alone is weaker evidence. In the 8000 vs 1000 mg comparison,
 "terrified" is higher from about layer 10 up on the tokens after the dose and before the reply.
 Unlike the paper, the dose token itself already differs in the earliest layers, because "800"
-and "100" are different tokens. Steps 03c onwards have not been run yet. The model is pinned to Hugging Face snapshot
+and "100" are different tokens.
+
+Step 03c (Assistant colon) reproduces the paper's main number: on its 8 prompts, the reading
+just before the reply predicts the emotion of the 20-token reply at r = 0.85 (paper 0.87;
+layer 21, centred per emotion, 5 replies per prompt; 0.84 with one reply). The user's "."
+predicts it less well, at r = 0.69 (paper 0.59). From the user's "." to the colon, empathetic,
+sympathetic, compassionate, kind and loving rise most ("loving" rises in 8/8 prompts, as in the
+paper), and greedy, vindictive, desperate and panicked fall most. Unlike the paper, the user's
+"." and the colon readings are fairly similar (r = 0.64; paper 0.11). Llama refused to advise
+on two prompts (crypto, chest pains) and answered "Useless response" by noting there was no
+earlier response. Steps 04 onwards have not been run yet. The model is pinned to Hugging Face snapshot
 `0e9e39f249a16976918f6564b8830bc894c89659` (`DEFAULT_REVISION` in `emovec/model.py`).
 
 ### Conventions
