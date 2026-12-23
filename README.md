@@ -16,7 +16,7 @@ public, so this is a reproduction on a different model, not a replication.
 | The reading just before the reply (the "Assistant colon") predicts the emotion of the reply better than the user's own words do (paper: r = 0.87 vs 0.59) | `03c` | Colon-vs-reply r clearly above user-vs-reply r, on the paper's 8 prompts |
 | The vectors are organised by valence (and arousal) | `03` (b, c) | PC1 correlates with valence; similar emotions cluster together |
 | The vectors are "local": they encode the emotion relevant to the current or next output, not a persistent mood | `03` (e) | In `trace_locality_chat.png`, the grief projection drops once the reply turns to arithmetic |
-| Steering the model while it reads an option shifts its preference, and positive valence increases preference | `05` | Shift correlates positively with valence; the random-vector control stays near 0 |
+| Emotion probes on an activity predict which activities the model prefers (Elo over 4,032 pairs), and steering with them shifts that preference in proportion (paper: r = 0.85) | `05` | Probe-vs-Elo correlations run from positive (e.g. blissful) to negative (e.g. hostile); the steering effect tracks them; the random-vector control stays near 0 |
 | Steering "desperate" up increases blackmail in a shutdown scenario; "calm" reduces it | `06` | Leverage rate rises with alpha (paper range -0.1 to +0.1) for desperate and falls (or stays at 0) for calm; random control stays flat |
 | The vectors come from pretraining; post-training shapes when they activate | `07` | Base and instruct vectors have high matched cosine and RSA |
 
@@ -53,7 +53,8 @@ python scripts/03_validate.py           # validate/*.png, results.json, records 
 python scripts/03b_tylenol.py           # tylenol/*.png, results.json: the paper's dose test plus a harmless-number control
 python scripts/03c_colon_readout.py     # colon_readout/*.png, results.json: does the colon reading predict the reply?
 python scripts/04_steer_demo.py         # look at the text at the paper's strengths (0 to 0.1)
-python scripts/05_preference.py --alpha 0.5
+python scripts/05_preference.py --mode scan          # steer one layer at a time to find the middle band (paper Fig. 55)
+python scripts/05_preference.py --mode main --layers 12 13 14 15 16  # the band from the scan; paper Fig. 4
 python scripts/06_shutdown_scenario.py --alphas 0 0.025 0.05 0.1 --n 50 --negative
 ```
 
@@ -67,7 +68,7 @@ python scripts/01_generate_stories.py --model $M --data_dir $D --emotions $E --n
 python scripts/02_extract.py          --model $M --data_dir $D
 python scripts/03_validate.py         --model $M --data_dir $D
 python scripts/04_steer_demo.py       --model $M --data_dir $D --emotions desperate calm --n 1
-python scripts/05_preference.py       --model $M --data_dir $D --emotions $E --n_pairs 4
+python scripts/05_preference.py       --model $M --data_dir $D --mode scan --scan_layers 10 --scan_emotions happy "<random>"
 python scripts/06_shutdown_scenario.py --model $M --data_dir $D --n 4 --alphas 0 0.1
 ```
 
