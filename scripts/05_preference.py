@@ -149,10 +149,12 @@ acts = [a for _, a, _ in ACTIVITIES]
 paper_elo = np.array([e for _, _, e in ACTIVITIES], dtype=float)
 N, E = len(acts), len(ev.names)
 U = torch.nn.functional.normalize(ev.vectors.float(), dim=-1).transpose(0, 1)  # [L, E, D]
+# After the "(" prefill Llama writes " A" / " B" WITH a leading space (92% on " A" for a clear
+# pair); the bare "A"/"B" tokens get about 0.1%. So compare the tokens the model actually uses.
 letter = {}
 for L in "AB":
-    t = tok.encode(L, add_special_tokens=False)
-    assert len(t) == 1, f"'{L}' is not a single token"
+    t = tok.encode(" " + L, add_special_tokens=False)
+    assert len(t) == 1, f"' {L}' is not a single token"
     letter[L] = t[0]
 
 # ----------------------------------------------------------------- prompts and the split
