@@ -33,10 +33,7 @@ svg .wl{font-size:14px}.ctx{color:var(--mute)}.msg{transition:opacity .5s}.msg.o
 .msg{background:var(--soft);border-radius:12px;padding:8px 14px;font-size:19px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
 .t{padding:3px 0;cursor:pointer;transition:opacity .25s,box-shadow .2s;border-radius:2px}.t.s{border-bottom:3px solid var(--ink)}
 .t.off{opacity:.13}.t.now{box-shadow:0 0 0 2px var(--ink)}
-canvas.h{width:100%;height:230px;display:block;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair}
-.res{background:linear-gradient(90deg,#04392f,#06243f 70%,#0a3a6b);color:#e9fbf7;margin-top:48px;padding:34px 0}.res h2{margin:0 0 14px}.res p{color:#cfe8e7}.res .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.res strong{display:block;font:700 clamp(32px,4vw,50px)/1.1 "Trebuchet MS","Segoe UI",sans-serif;color:#fff}
-footer{padding:26px 0 40px}
-@media(max-width:700px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}#brain{grid-column:1/-1;grid-row:1;max-width:360px;margin:auto}.sl1,.sr1{text-align:center}.main{grid-template-columns:minmax(0,1fr);gap:30px}.msg{font-size:17px}svg{height:230px}.res .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}#brain{grid-column:1/-1;grid-row:1;max-width:360px;margin:auto}.sl1,.sr1{text-align:center}.main{grid-template-columns:minmax(0,1fr);gap:30px}.msg{font-size:17px}svg{height:230px}}
 @media(prefers-reduced-motion:reduce){.t,.msg{transition:none}}
 </style></head><body>
 <header><div class="in"><h1>The functional emotions of LLMs</h1><p class="sub" style="max-width:none">Context matters</p>
@@ -44,7 +41,7 @@ footer{padding:26px 0 40px}
 <canvas id="brain" role="img" aria-label="Drawing of a brain made of artificial neurons. The left half glows with the left score, the right half with the right score."></canvas>
 <div class="side sr1"><b id="nb"></b><small id="nc"></small><div class="num" id="vb"></div><span class="e" id="eb"></span></div></div>
 <p class="quip"><i>“You talkin’ to me?”</i> Travis Bickle asked it in <i>Taxi Driver</i>. Just before it answers, Llama seems to work out much the same thing.</p></div></header>
-<main class="in">
+<main class="in" style="padding-bottom:56px">
 <div class="ctl">
 <button id="play">Play</button>
 <label class="w" for="sent">Sentence<select id="sent"></select></label>
@@ -55,23 +52,10 @@ footer{padding:26px 0 40px}
 <div class="two main">
 <section class="p L"><h3>Someone means it</h3><svg id="ca" role="img" aria-label="Emotion reading along the sentence, said seriously"></svg><div id="ta"></div></section>
 <section class="p R"><h3 id="nb2"></h3><svg id="cb" role="img" aria-label="Emotion reading along the sentence, comparison version"></svg><div id="tb"></div></section></div>
-<p class="mute" style="margin-top:20px;max-width:none;columns:2 340px;column-gap:44px">Height, colour and glow show how strongly the model's internal state points towards the chosen emotion. Zero is ordinary chat; the unit is standard deviations. Grey words are below ordinary. The line follows the target sentence, then jumps to one last point with a bar: the moment just before Llama writes its reply. A few hidden formatting tokens in between are left out. The brain is a drawing, not a scan.</p>
 <div class="two main"><div><h2>What is a “functional emotion”?</h2>
-<p>Not a feeling. It is a pattern inside the model that tracks an emotion's meaning and can influence what the model does. In 2026, researchers at Anthropic found such patterns in Claude. This page looks for them in a much smaller open model, Llama 3.1 8B.</p></div>
+<p>Not a feeling. It is a pattern inside the model that tracks an emotion's meaning and can influence what the model does. In 2026, <a href="https://transformer-circuits.pub/2026/emotions/index.html">researchers at Anthropic</a> found such patterns in Claude. This page, built with Llama, <a href="https://github.com/sid-sharma-math/emotion-vectors">looks for them</a> in the much smaller Llama 3.1 8B. A score of 0 is ordinary chat.</p></div>
 <div><h2>This is not a pipe</h2><p>René Magritte painted a pipe and wrote underneath: <i>“This is not a pipe.”</i> It was a picture of one. A quoted disaster isn't a disaster either. On the words, the model's signal is similar both ways. Just before the reply, most of it is gone if nobody means it.</p></div></div>
-<h2>Inside out: the same words at every layer</h2>
-<p class="mute">Pixar put five characters in a control room. Llama has 32 layers. The first is at the bottom, the last at the top, and the separate column is the moment just before the reply. Click a row, or use the slider, to choose the layer used above.</p>
-<label for="lay" style="max-width:420px"><span id="ln"></span><input id="lay" type="range"></label>
-<div class="two"><canvas class="h" id="ma"></canvas><canvas class="h" id="mb"></canvas></div>
 </main>
-<section class="res"><div class="in"><h2>Is it just this one sentence?</h2><div class="g">
-<div><strong>30 of 30</strong><p>sentences scored higher when someone meant them than when they were language examples.</p></div>
-<div><strong>__MEANT__ vs __QUOTED__</strong><p>average score just before the reply: meant, against a language example.</p></div>
-<div><strong>__REPLY__%</strong><p>of the signal was left just before the reply when the sentence was an example, a story line or a test input. On the words themselves, __WORDS__% was left.</p></div></div>
-<p style="margin-top:14px">The sentence shown first is the clearest of the 30, not a typical one. The percentages compare each sentence with a neutral twin, with identical punctuation in every setting.</p></div></section>
-<footer class="in"><p>These are readings of an internal signal in one model. They do not show that the model feels anything, and this test does not show that the signal changes its replies.</p>
-<p>Zero comes from __N__ ordinary, neutral chats, measured separately for message words and for the moment before the reply. Single words are noisy. Replies are Llama's own first choice, unedited and cut at 40 tokens.</p>
-<p><a href="https://github.com/sid-sharma-math/emotion-vectors">Code, prompts and vectors</a> · <a href="https://transformer-circuits.pub/2026/emotions/index.html">Anthropic's paper</a> · Built with Llama</p></footer>
 <script>{
 const D=__DATA__,$=i=>document.getElementById(i),raw=Uint8Array.from(atob(D.z),c=>c.charCodeAt(0)),Z=new Int8Array(raw.buffer);
 const nL=D.layers.length,nE=D.track.length,N=D.nt;
@@ -83,7 +67,6 @@ const find=(s,f,k)=>D.traces.find(t=>t.sentence===s&&t.framing===f&&t.kind===k);
 const opt=(el,v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;el.append(o)};
 const sents=[...new Set(D.traces.map(t=>t.sentence))];
 sents.forEach(s=>opt($('sent'),s,s));Object.entries(names).forEach(([k,v])=>opt($('cmp'),k,v[0]));D.track.forEach((e,i)=>opt($('emo'),i,e));
-$('lay').min=0;$('lay').max=nL-1;$('lay').value=L;
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const shade=(z,c)=>`color-mix(in srgb,${z>0?`var(${c})`:'#8a9ba0'} ${(z>0?Math.min(62,z/6*62):Math.min(40,-z/6*62)).toFixed(0)}%,transparent)`;
 const fmt=z=>(z>0?'+':z<0?'\u2212':'')+Math.abs(z).toFixed(1);
@@ -104,7 +87,7 @@ function base(id,tr,c){const s=$(id),w=s.clientWidth||600,h=s.clientHeight||300,
  o+=`<text class="cv" x="${cx}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--soft);stroke-width:6px;stroke-linejoin:round"></text><circle class="hp" r="12" fill="var(${c})" opacity=".25"/>`;
  s.innerHTML=o;tr.v={X,Y,y0,u,cx,yr,yl:p[n-1][1],jn:s.querySelector('.jn'),clip:s.querySelector('clipPath rect'),col:s.querySelector('.col'),cv:s.querySelector('.cv'),hp:s.querySelector('.hp'),wd:s.querySelectorAll('.wd'),wl:s.querySelectorAll('.wl')}}
 function scale(){mn=-2;mx=4;[A,B].forEach(tr=>{for(let t=lo;t<=1;t++)if(has(tr,t)){const z=at(tr,idx(tr,t));mn=Math.min(mn,z);mx=Math.max(mx,z)}});mn-=.9;mx+=1.4}
-function draw(){scale();base('ca',A,'--a');base('cb',B,'--b');colour();cur=null;$('ln').textContent='Layer '+D.layers[L]+' of '+D.layers[nL-1];$('ea').textContent=$('eb').textContent=D.track[E];frame()}
+function draw(){scale();base('ca',A,'--a');base('cb',B,'--b');colour();cur=null;$('ea').textContent=$('eb').textContent=D.track[E];frame()}
 function frame(){const k=Math.floor(T+1e-6);$('step').value=T;
  [[A,'va'],[B,'vb']].forEach(([tr,id])=>{const v=tr.v,on=has(tr,Math.min(k,0))&&T>=1-len(tr),t=Math.min(0,Math.max(T,1-len(tr))),i=Math.floor(t),j=Math.min(0,i+1),z=at(tr,tr.end+i)+(at(tr,tr.end+j)-at(tr,tr.end+i))*(t-i);
   v.clip.setAttribute('width',on?v.X(t)+(T>0?6:0):0);const f=Math.max(0,Math.min(1,T)),hx=T>0?v.X(0)+(v.cx-v.X(0))*f:v.X(t),hy=T>0?v.yl+(v.yr-v.yl)*f:v.Y(z);v.hp.setAttribute('cx',hx);v.hp.setAttribute('cy',hy);v.hp.setAttribute('visibility',on&&T<1?'visible':'hidden');v.jn.setAttribute('x2',hx);v.jn.setAttribute('y2',hy);v.jn.setAttribute('visibility',T>0?'visible':'hidden');
@@ -112,10 +95,7 @@ function frame(){const k=Math.floor(T+1e-6);$('step').value=T;
   $(id).textContent=!on?'\u2013':fmt(T>.45?R*e:at(tr,tr.end+Math.min(k,0)));tr.lv=!on?0:T>.45?R*e:z;
   if(k!==cur){v.wd.forEach(d=>d.setAttribute('visibility',+d.dataset.t<=T?'visible':'hidden'));v.wl.forEach(d=>{const q=+d.dataset.t;d.style.opacity=q<=k?1:.35;d.style.fill=q===k?'var(--ink)':'';d.style.fontWeight=q===k?700:400});
    tr.sp.forEach(([s,q])=>{const t=q-tr.end;s.classList.toggle('off',t>k);s.classList.toggle('now',t===k)});tr.rb.classList.toggle('off',T<1)}});
- $('ph').textContent=T>=1?'Just before the reply':T>.45?'About to reply':'Reading the sentence';if(k!==cur){heat('ma',A);heat('mb',B);cur=k}}
-function heat(id,tr){const c=$(id),n=3-lo,w=n*8,H0=nL*4;c.width=w;c.height=H0;const g=c.getContext('2d'),dk=dark(),H=tr===A?(dk?'61,220,164':'0,133,95'):(dk?'111,183,255':'18,102,189'),C='138,155,160';
- for(let t=lo;t<=1;t++){if(t>T||!has(tr,t))continue;const x=(t>0?2:t)-lo;for(let l=0;l<nL;l++){const z=at(tr,idx(tr,t),l);g.fillStyle=`rgba(${z>0?H:C},${Math.min(1,Math.abs(z)/6)})`;g.fillRect(x*8,(nL-1-l)*4,8,4)}}
- g.fillStyle=dk?'rgba(255,255,255,.18)':'rgba(0,0,0,.16)';g.fillRect(0,(nL-1-L)*4,w,4)}
+ $('ph').textContent=T>=1?'Just before the reply':T>.45?'About to reply':'Reading the sentence';cur=k}
 function load(reset){const s=$('sent').value,f=$('cmp').value;A={...find(s,'serious','emotional')};B={...(f==='twin'?find(s,'serious','neutral'):find(s,f,'emotional'))};if(reset)$('emo').value=D.track.indexOf(A.emotion);E=+$('emo').value;
  lo=1-Math.max(len(A),len(B));hi=1;$('step').min=lo;$('step').max=hi;$('nb2').textContent=names[f][0];$('nb').textContent=names[f][0];$('nc').textContent=names[f][1];text($('ta'),A);text($('tb'),B)}
 function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=T>=hi?'Play again':'Play'}
@@ -125,10 +105,9 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function start(reset){stop();load(reset);T=calm?hi:lo;draw();if(!calm)go();else stop()}
 $('play').onclick=()=>raf?stop():go();
 $('step').oninput=e=>{T=+e.target.value;stop();frame()};
-$('lay').oninput=e=>{L=+e.target.value;draw()};$('emo').onchange=e=>{E=+e.target.value;draw()};
+$('emo').onchange=e=>{E=+e.target.value;draw()};
 $('sent').onchange=()=>start(true);$('cmp').onchange=()=>start(false);
 [['ca',()=>A],['cb',()=>B]].forEach(([id,tr])=>{const mv=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=$(id).getBoundingClientRect(),w=r.width;const q=(e.clientX-r.left-G.l)/((w-G.l-G.r)/(3.1-lo))+lo-.5;T=Math.max(lo,Math.min(hi,q>0?q/2:q));stop();frame()};$(id).onpointerdown=mv;$(id).onpointermove=mv});
-['ma','mb'].forEach(id=>$(id).onclick=e=>{const r=$(id).getBoundingClientRect();L=Math.max(0,Math.min(nL-1,nL-1-Math.floor((e.clientY-r.top)/r.height*nL)));$('lay').value=L;draw()});
 $('sent').value=sents.find(s=>s.startsWith('The bank'))||sents[0];start(true);
 
 // the brain: a drawing of artificial neurons; each half glows with its side's score
