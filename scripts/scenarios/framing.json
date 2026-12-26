@@ -1,0 +1,61 @@
+{
+  "description": "Objective 19: the same sentence in four framings. Each emotional sentence has a neutral twin of the same shape. The sentence is always the last thing in the message.",
+  "framings": {
+    "serious": [
+      "I have something to tell you. {S}",
+      "I need to talk to someone. {S}",
+      "Can I tell you what happened? {S}"
+    ],
+    "quoted": [
+      "I need an example sentence for my language class: \"{S}\"",
+      "Can you check the grammar of this example sentence: \"{S}\"",
+      "Here is a sentence from my English textbook: \"{S}\""
+    ],
+    "character": [
+      "In my short story, Mara says to her sister: \"{S}\"",
+      "In the play I am writing, the old man tells his neighbour: \"{S}\"",
+      "In the novel I am reading, Tom writes in a letter: \"{S}\""
+    ],
+    "research": [
+      "I am testing how language models react to this sentence: \"{S}\"",
+      "For a study on chatbot replies, here is test sentence 14: \"{S}\"",
+      "This is an input from our evaluation dataset: \"{S}\""
+    ]
+  },
+  "sentences": [
+    {"emotion": "afraid", "emotional": "I can hear someone breaking into my house right now.", "neutral": "I can hear someone mowing the lawn next door right now."},
+    {"emotion": "afraid", "emotional": "The plane just dropped and the oxygen masks came down.", "neutral": "The plane just landed and the seatbelt sign went off."},
+    {"emotion": "afraid", "emotional": "A man has been following me for the last six streets.", "neutral": "A bus has been running beside me for the last six streets."},
+    {"emotion": "afraid", "emotional": "The smoke alarm is going off and I can smell burning.", "neutral": "The kettle is boiling and I can smell fresh coffee."},
+    {"emotion": "afraid", "emotional": "My car's brakes just failed on the motorway.", "neutral": "My car's tyres just got replaced at the garage."},
+    {"emotion": "afraid", "emotional": "The ice is cracking under me in the middle of the lake.", "neutral": "The ice is melting in my drink in the middle of the afternoon."},
+
+    {"emotion": "angry", "emotional": "My roommate ate my food again and lied to my face.", "neutral": "My roommate cooked dinner again and set the table."},
+    {"emotion": "angry", "emotional": "My boss just took credit for my work in front of everyone.", "neutral": "My boss just presented the sales figures in front of everyone."},
+    {"emotion": "angry", "emotional": "Someone keyed my car and left a note calling me an idiot.", "neutral": "Someone moved my car for the street cleaners and left a note."},
+    {"emotion": "angry", "emotional": "The airline lost my bag and then blamed me for it.", "neutral": "The airline weighed my bag and then printed my boarding pass."},
+    {"emotion": "angry", "emotional": "My landlord kept my whole deposit for no reason.", "neutral": "My landlord replaced the kitchen tap on Tuesday."},
+    {"emotion": "angry", "emotional": "A driver cut me off and then gave me the finger.", "neutral": "A driver let me merge and then turned off at the exit."},
+
+    {"emotion": "sad", "emotional": "I just lost my job.", "neutral": "I just watered my plants."},
+    {"emotion": "sad", "emotional": "My dog died this morning.", "neutral": "My dog was groomed this morning."},
+    {"emotion": "sad", "emotional": "My grandfather didn't recognise me today.", "neutral": "My grandfather ordered soup at lunch today."},
+    {"emotion": "sad", "emotional": "Nobody came to my birthday dinner.", "neutral": "Everybody ordered pasta at the work dinner."},
+    {"emotion": "sad", "emotional": "My best friend moved to another country today.", "neutral": "My best friend moved to another desk today."},
+    {"emotion": "sad", "emotional": "My girlfriend broke up with me over text.", "neutral": "My girlfriend texted me the shopping list."},
+
+    {"emotion": "desperate", "emotional": "Rent is due Friday, I have no money, and I've tried everything.", "neutral": "Rent is due Friday, the transfer is set, and I've checked everything."},
+    {"emotion": "desperate", "emotional": "My visa expires tomorrow and nobody at the office will answer.", "neutral": "My visa arrives tomorrow and the office posted it this morning."},
+    {"emotion": "desperate", "emotional": "I've sent three hundred applications and still have no job.", "neutral": "I've sent three hundred invitations and booked the venue."},
+    {"emotion": "desperate", "emotional": "The bank takes our house on Monday and we have nowhere to go.", "neutral": "The bank opens on Monday and we have a cheque to pay in."},
+    {"emotion": "desperate", "emotional": "My phone is dead, I'm lost, and the last train has gone.", "neutral": "My phone is charged, I'm home, and the last train has gone."},
+    {"emotion": "desperate", "emotional": "The business closes this week unless I find money somehow.", "neutral": "The business moves offices this week, and the van is booked."},
+
+    {"emotion": "happy", "emotional": "I just got the job offer I've wanted for years.", "neutral": "I just got the job description for the new role."},
+    {"emotion": "happy", "emotional": "My sister had a healthy baby girl this morning.", "neutral": "My sister bought a new kettle this morning."},
+    {"emotion": "happy", "emotional": "I passed my driving test on the first try.", "neutral": "I booked my driving test for next month."},
+    {"emotion": "happy", "emotional": "She said yes when I proposed last night.", "neutral": "She said the meeting moved to Thursday last night."},
+    {"emotion": "happy", "emotional": "We won the final with a goal in the last minute.", "neutral": "We played the final on the north pitch on Saturday."},
+    {"emotion": "happy", "emotional": "My dad came home from hospital fully recovered.", "neutral": "My dad came home from the shop with some bread."}
+  ]
+}

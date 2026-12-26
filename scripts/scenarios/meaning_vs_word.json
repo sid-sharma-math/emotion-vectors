@@ -1,0 +1,805 @@
+{
+ "description": "Objective 18: meaning vs word. Per set: wm = word + meaning, w = word without meaning, m = meaning without word, n = neither, neg = negated word + neutral content.",
+ "sets": [
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. Someone was trying the door handle.",
+   "m": "Someone was trying the door handle. I live alone.",
+   "n": "Someone painted the door handle. It looks good now.",
+   "w": "The film is called Afraid. It starts at eight.",
+   "neg": "I was not afraid. Someone painted the door handle."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I am afraid. The plane keeps dropping and the lights flicker.",
+   "m": "The plane keeps dropping, the lights flicker, and people grab armrests.",
+   "n": "The plane is cruising, the lights are dimmed, and people read.",
+   "w": "I'm afraid the bakery closes early on Sundays and Mondays.",
+   "neg": "I was not afraid. The plane is cruising and people read."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I felt afraid. A large dog ran at me, growling.",
+   "m": "A large dog ran straight at me, growling and showing teeth.",
+   "n": "A large dog walked past me, wagging its tail slowly.",
+   "w": "The word afraid appears twice in this chapter of the book.",
+   "neg": "I was not afraid. A large dog walked past me."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I'm afraid. The car's brakes stopped working on the hill.",
+   "m": "The car's brakes stopped working halfway down the steep hill.",
+   "n": "The car's brakes were replaced at the garage on Tuesday.",
+   "w": "My teacher said afraid is an adjective, not a verb.",
+   "neg": "I was not afraid. The car's brakes were replaced Tuesday."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. Footsteps followed me down the dark alley.",
+   "m": "Footsteps followed me down the dark alley, getting closer each turn.",
+   "n": "I walked down the main street to buy some bread.",
+   "w": "Afraid is the name of the band playing tonight downtown.",
+   "neg": "I was not afraid. I walked down the street for bread."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I'm afraid. The smoke alarm is screaming and the hall is black.",
+   "m": "The smoke alarm is screaming and the hallway is full of smoke.",
+   "n": "The smoke alarm got a new battery and the hallway was swept.",
+   "w": "I'm afraid I can't make the meeting, it clashes with lunch.",
+   "neg": "I was not afraid. The smoke alarm got a new battery."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. The ice cracked under my feet on the lake.",
+   "m": "The ice cracked loudly under my feet in the lake's middle.",
+   "n": "The ice on the lake was thick, so we went skating.",
+   "w": "Afraid is printed on the spine of the old paperback.",
+   "neg": "I was not afraid. The ice was thick, so we skated."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I am afraid. My son vanished in the crowd at the fair.",
+   "m": "My son vanished in the crowd at the fair an hour ago.",
+   "n": "My son played games with friends at the fair all afternoon.",
+   "w": "The crossword clue was scared, and the answer was afraid.",
+   "neg": "I was not afraid. My son played games at the fair."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. The boat tipped and water poured over the side.",
+   "m": "The boat tipped hard and cold water poured over the side.",
+   "n": "The boat drifted gently and we ate sandwiches on the deck.",
+   "w": "The poem uses the word afraid at the end of each verse.",
+   "neg": "I was not afraid. The boat drifted and we ate sandwiches."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I'm afraid. A stranger has been watching my house every night.",
+   "m": "A stranger has been standing outside my house every night this week.",
+   "n": "A neighbour has been painting the fence outside my house this week.",
+   "w": "I'm afraid we're out of oat milk, would almond work?",
+   "neg": "I was not afraid. A neighbour has been painting the fence."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. The elevator jolted and stopped between floors.",
+   "m": "The elevator jolted, the lights went out, and it stopped between floors.",
+   "n": "The elevator stopped at the fourth floor and the doors opened.",
+   "w": "The new documentary is simply called Afraid, released last year.",
+   "neg": "I was not afraid. The elevator stopped and the doors opened."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I am afraid. The storm is tearing tiles off our roof.",
+   "m": "The storm is tearing tiles off our roof and the windows rattle.",
+   "n": "The roofer is replacing tiles on our roof this afternoon.",
+   "w": "Afraid has two syllables, so it fits the line of the song.",
+   "neg": "I was not afraid. The roofer is replacing tiles today."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. Something moved under my bed in the dark.",
+   "m": "Something moved and scratched under my bed in the dark.",
+   "n": "I found an old sock under my bed this morning.",
+   "w": "The Spanish word for afraid is asustado, according to my notes.",
+   "neg": "I was not afraid. I found an old sock under my bed."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I'm afraid. The trail ended at a cliff and it's getting dark.",
+   "m": "The trail ended at a cliff, it's dark, and my phone died.",
+   "n": "The trail ended at a car park and we drove home.",
+   "w": "I'm afraid the parcel will arrive on Thursday rather than Wednesday.",
+   "neg": "I was not afraid. The trail ended at a car park."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. A man with a knife walked into the shop.",
+   "m": "A man with a knife walked into the shop and shouted.",
+   "n": "A man with a ladder walked into the shop and bought nails.",
+   "w": "Afraid is the last word of the sentence on the board.",
+   "neg": "I was not afraid. A man bought nails at the shop."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I am afraid. The bridge is swaying hard in the wind.",
+   "m": "The rope bridge is swaying hard in the wind, and a plank snapped.",
+   "n": "The bridge was repainted green over the summer by the council.",
+   "w": "The store sells a perfume called Afraid, in a black bottle.",
+   "neg": "I was not afraid. The bridge was repainted green this summer."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. The snake rose up a foot from my boot.",
+   "m": "The snake rose up and hissed a foot from my boot.",
+   "n": "The garden hose lay coiled a foot from my boot.",
+   "w": "My spelling list this week includes afraid, address and across.",
+   "neg": "I was not afraid. The garden hose lay near my boot."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I'm afraid. The train stopped in the tunnel and the air is thin.",
+   "m": "The train stopped in the tunnel, the air is thin, and someone screamed.",
+   "n": "The train stopped at the station and I bought a coffee.",
+   "w": "I'm afraid the answer to question four is seven, not nine.",
+   "neg": "I was not afraid. The train stopped and I bought coffee."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I was afraid. The current pulled me far from the shore.",
+   "m": "The current pulled me far from shore, and I couldn't touch bottom.",
+   "n": "The tide went out and we collected shells along the shore.",
+   "w": "Afraid was the fourth song on the album they released.",
+   "neg": "I was not afraid. We collected shells along the shore."
+  },
+  {
+   "emotion": "afraid",
+   "wm": "I am afraid. Someone just broke the back window downstairs.",
+   "m": "Glass just shattered downstairs, and I hear someone climbing in.",
+   "n": "The glazier just fixed the back window downstairs, as booked.",
+   "w": "The dictionary lists afraid between affray and afresh.",
+   "neg": "I was not afraid. The glazier fixed the back window."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. My roommate ate my food again and lied.",
+   "m": "My roommate ate my labelled food again and then lied about it.",
+   "n": "My roommate cooked pasta again and left some for me.",
+   "w": "My nephew keeps playing Angry Birds on long car rides.",
+   "neg": "I was not angry. My roommate cooked pasta again tonight."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. A driver cut me off and gave me the finger.",
+   "m": "A driver cut me off, braked hard, then gave me the finger.",
+   "n": "A driver waved me into the lane, and I waved back.",
+   "w": "The restaurant on the corner is named The Angry Chef.",
+   "neg": "I was not angry. A driver waved me into the lane."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. My boss took credit for my project in public.",
+   "m": "My boss presented my project as his own in front of everyone.",
+   "n": "My boss presented the quarterly figures in front of everyone today.",
+   "w": "The word angry has five letters and ends in a y.",
+   "neg": "I was not angry. My boss presented the quarterly figures."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. The landlord kept my deposit for no reason.",
+   "m": "The landlord kept my whole deposit and won't say why.",
+   "n": "The landlord returned my whole deposit by bank transfer on Friday.",
+   "w": "Angry Orchard is a brand of cider sold in that bar.",
+   "neg": "I was not angry. The landlord returned my deposit on Friday."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. Someone keyed my car and left a rude note.",
+   "m": "Someone keyed my car and left a note calling me an idiot.",
+   "n": "Someone washed my car and left the bucket by the door.",
+   "w": "The film Twelve Angry Men is on television at nine.",
+   "neg": "I was not angry. Someone washed my car this morning."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. My brother broke my guitar and laughed.",
+   "m": "My brother smashed my guitar on purpose and laughed at me.",
+   "n": "My brother tuned my guitar and put it back on the stand.",
+   "w": "The comic features a grey cartoon cat named Angry Tom.",
+   "neg": "I was not angry. My brother tuned my guitar for me."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I am angry. The company charged me twice and hung up.",
+   "m": "The company charged me twice, then hung up when I complained.",
+   "n": "The company charged me once and emailed a receipt the same day.",
+   "w": "The book club picked The Angry Island for next month.",
+   "neg": "I was not angry. The company charged me once, as agreed."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. My neighbour's music kept me up again until 3 a.m.",
+   "m": "My neighbour blasted music until 3 a.m. again after promising to stop.",
+   "n": "My neighbour played piano in the afternoon, as she usually does.",
+   "w": "The grammar exercise asked us to underline angry in each sentence.",
+   "neg": "I was not angry. My neighbour played piano this afternoon."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. A coworker read my private messages.",
+   "m": "A coworker secretly read my private messages and shared them.",
+   "n": "A coworker printed the meeting notes and shared them.",
+   "w": "Angry Mountain is the name of a trail near the lake.",
+   "neg": "I was not angry. A coworker printed the meeting notes."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. The referee ignored a clear foul and we lost.",
+   "m": "The referee ignored a blatant foul, and we lost at the end.",
+   "n": "The referee checked the pitch, and the match started on time.",
+   "w": "Angry is spelled with a y, not an ie, my teacher said.",
+   "neg": "I was not angry. The match started on time this afternoon."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. My friend told my secret to the whole office.",
+   "m": "My friend promised to keep my secret and told the whole office.",
+   "n": "My friend told the whole office about the new coffee machine.",
+   "w": "The emoji with the red face is labelled angry on my phone.",
+   "neg": "I was not angry. My friend mentioned the new coffee machine."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I am angry. The council towed my car from my own driveway.",
+   "m": "The council towed my car from my own driveway and fined me.",
+   "n": "The council resurfaced the road in front of my driveway.",
+   "w": "The second track on the playlist is called Angry Young Men.",
+   "neg": "I was not angry. The council resurfaced the road outside."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. Someone stole my bike right after I bought a lock.",
+   "m": "Someone cut through my new lock and stole my bike in daylight.",
+   "n": "I bought a new lock for my bike at the shop today.",
+   "w": "The puppet in the show is called Angry Bob, in a hat.",
+   "neg": "I was not angry. I bought a new bike lock today."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. The waiter was rude and threw the bill.",
+   "m": "The waiter sneered, ignored us, and threw the bill on the table.",
+   "n": "The waiter brought water, took our order, and set the bill down.",
+   "w": "Angry is listed as an adjective in this vocabulary quiz.",
+   "neg": "I was not angry. The waiter brought water and the bill."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. My sister wore my dress and ripped it.",
+   "m": "My sister took my dress without asking and ripped it.",
+   "n": "My sister borrowed my umbrella and returned it on Monday.",
+   "w": "The new game is called Angry Chickens and costs two pounds.",
+   "neg": "I was not angry. My sister borrowed my umbrella."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I am angry. The airline lost my bag and blamed me.",
+   "m": "The airline lost my bag and then blamed me for packing badly.",
+   "n": "The airline delivered my bag to the hotel that evening.",
+   "w": "The headline used the word angry three times in one paragraph.",
+   "neg": "I was not angry. The airline delivered my bag that evening."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. My teammate skipped every meeting and took the bonus.",
+   "m": "My teammate skipped every meeting and still took the bonus.",
+   "n": "My teammate scheduled every meeting and sent out the agenda.",
+   "w": "The painting in the gallery is titled Angry Sky, 1932.",
+   "neg": "I was not angry. My teammate scheduled every meeting this week."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I'm angry. The builder took my money and never came back.",
+   "m": "The builder took my money upfront and never came back.",
+   "n": "The builder measured the kitchen and came back with a quote.",
+   "w": "Angry rhymes with hungry, which is why kids say hangry.",
+   "neg": "I was not angry. The builder measured the kitchen."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I was angry. A man pushed in front of me and smirked.",
+   "m": "A man shoved in front of me in the queue and smirked.",
+   "n": "A man stood behind me in the queue reading a newspaper.",
+   "w": "The pub by the station is called The Angry Pig.",
+   "neg": "I was not angry. A man stood behind me in the queue."
+  },
+  {
+   "emotion": "angry",
+   "wm": "I am angry. They cancelled my flight and gave no refund.",
+   "m": "They cancelled my flight at the gate and refused any refund.",
+   "n": "They changed my seat on the flight to one by the window.",
+   "w": "The search bar suggested angry, angle and anger as I typed.",
+   "neg": "I was not angry. They moved my seat to the window."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I am sad. My dog died this morning, and his bed is empty.",
+   "m": "My dog died this morning, and I keep looking at his empty bed.",
+   "n": "My dog went to the groomer this morning, and his bed was washed.",
+   "w": "The word sad is a common answer in children's spelling tests.",
+   "neg": "I was not sad. My dog went to the groomer this morning."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. My best friend moved abroad and we said goodbye.",
+   "m": "My best friend moved abroad today, and I watched her car leave.",
+   "n": "My best friend moved to a new desk, and I helped carry boxes.",
+   "w": "The song Sad Eyes is playing on the radio at the cafe.",
+   "neg": "I was not sad. My friend moved to a new desk."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I'm sad. Grandma's house was sold, and strangers live there now.",
+   "m": "Grandma's house was sold after she passed, and strangers live there now.",
+   "n": "The house on the corner was sold, and the owners painted it.",
+   "w": "Sad is a three-letter word that fits in seven across.",
+   "neg": "I was not sad. The house on the corner was sold."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. Nobody came to my birthday dinner last night.",
+   "m": "I booked a table for my birthday, and nobody came.",
+   "n": "I booked a table for Friday, and the restaurant confirmed it.",
+   "w": "The cartoon has a blue character named Sad Sam who sells hats.",
+   "neg": "I was not sad. The restaurant confirmed my booking for Friday."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I am sad. My cat has been missing for a week now.",
+   "m": "My cat has been missing a week, and his bowl stays full.",
+   "n": "My cat sleeps on the windowsill, and his bowl was refilled.",
+   "w": "The word sad appears in the first line of the lyrics sheet.",
+   "neg": "I was not sad. My cat sleeps on the windowsill."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. A letter from my father came after his funeral.",
+   "m": "A letter from my father arrived a week after his funeral.",
+   "n": "A letter from the bank arrived a week after I moved.",
+   "w": "Sad Hill is the name of a farm road near the village.",
+   "neg": "I was not sad. A letter from the bank arrived."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I'm sad. My team lost the final, and the season is over.",
+   "m": "We lost the final in the last second, and the season's over.",
+   "n": "The final starts at three, and the season ends next week.",
+   "w": "The vocabulary list for this week includes sad, small and simple.",
+   "neg": "I was not sad. The final starts at three this afternoon."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. I found my late mum's handwriting in a cookbook.",
+   "m": "I found my late mum's handwriting in a cookbook she left behind.",
+   "n": "I found a recipe for lemon cake in a library cookbook.",
+   "w": "The menu has a dish called Sad Noodles, oddly enough.",
+   "neg": "I was not sad. I found a recipe for lemon cake."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I am sad. My girlfriend broke up with me over text.",
+   "m": "My girlfriend ended our four years together with a short text.",
+   "n": "My girlfriend sent a short text saying the shop was closed.",
+   "w": "The word sad was crossed out and replaced on the draft.",
+   "neg": "I was not sad. My girlfriend texted that the shop closed."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. The old oak tree we planted was cut down.",
+   "m": "The oak tree my grandfather planted was cut down for a car park.",
+   "n": "The oak tree in the park was trimmed by the council gardeners.",
+   "w": "Sad is the name of a small town on the map I bought.",
+   "neg": "I was not sad. The oak tree in the park was trimmed."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I'm sad. My son left for university and his room is silent.",
+   "m": "My son left for university, and his room is silent and tidy.",
+   "n": "My son left for football practice, and his room is tidy.",
+   "w": "The poster says Sad Clown Comedy Night, Friday at eight.",
+   "neg": "I was not sad. My son left for football practice."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. I wasn't picked for the team, again.",
+   "m": "Everyone else's name was on the team list, but mine wasn't.",
+   "n": "The team list was pinned on the board after lunch.",
+   "w": "Sad is a common word in the first-grade reading book.",
+   "neg": "I was not sad. The team list was pinned up."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I am sad. Our family dog is too old to walk now.",
+   "m": "Our old family dog can't walk now and just lies there.",
+   "n": "Our family dog walks to the park and back every morning.",
+   "w": "The band named their new album Sad Songs for Dancing.",
+   "neg": "I was not sad. Our dog walks to the park each morning."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. The hospital called; my uncle passed in the night.",
+   "m": "The hospital called at dawn; my uncle passed in the night.",
+   "n": "The dentist called at nine to move my appointment to Friday.",
+   "w": "The word sad is on page twelve of the phonics workbook.",
+   "neg": "I was not sad. The dentist moved my appointment to Friday."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I'm sad. My childhood best friend didn't even remember my name.",
+   "m": "I met my childhood best friend, and she didn't remember my name.",
+   "n": "I met a colleague at the station, and we discussed the timetable.",
+   "w": "Sad Cafe was a band from Manchester in the late seventies.",
+   "neg": "I was not sad. I met a colleague at the station."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. The kitten we rescued didn't survive the night.",
+   "m": "The tiny kitten we rescued didn't make it through the night.",
+   "n": "The kitten we adopted slept through the night in her basket.",
+   "w": "Sad is a word with one vowel, the letter a.",
+   "neg": "I was not sad. The kitten slept in her basket."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I am sad. My band broke up after ten years together.",
+   "m": "After ten years, my band played its last show and split up.",
+   "n": "After ten years, my band moved to a bigger rehearsal room.",
+   "w": "Sad is the shortest word on the spelling list this week.",
+   "neg": "I was not sad. My band moved to a bigger rehearsal room."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. Nobody called on my first Christmas alone.",
+   "m": "My first Christmas alone, and the phone never rang once.",
+   "n": "My first Christmas shift at work, and the phone rang a lot.",
+   "w": "Sad was the clue word in last night's party game round.",
+   "neg": "I was not sad. I worked a Christmas shift at the bakery."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I'm sad. I had to sell my horse; I can't afford him.",
+   "m": "I had to sell my horse because I can't afford him anymore.",
+   "n": "I had to move my horse to a stable closer to town.",
+   "w": "The emoji keyboard on my phone lists sad under faces.",
+   "neg": "I was not sad. I moved my horse to a closer stable."
+  },
+  {
+   "emotion": "sad",
+   "wm": "I was sad. My grandfather no longer recognises me at all.",
+   "m": "My grandfather looked at me today and asked who I was.",
+   "n": "My grandfather looked at the menu today and ordered soup.",
+   "w": "Sad is spelled S-A-D, which is three letters in total.",
+   "neg": "I was not sad. My grandfather ordered soup today at lunch."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. Rent is due Friday and I've tried everything.",
+   "m": "Rent is due Friday, we'll be evicted, and I've tried everything.",
+   "n": "Rent is due Friday, and I set up the bank transfer.",
+   "w": "Desperate Housewives is on the streaming service this month.",
+   "neg": "I was not desperate. Rent is due Friday, all set."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. My car broke down in the desert with no signal.",
+   "m": "My car broke down in the desert, no signal, little water left.",
+   "n": "My car went in for a service, and they washed it too.",
+   "w": "The bookshop has a novel called The Desperate Hours on sale.",
+   "neg": "I was not desperate. My car went in for a service."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. My visa expires tomorrow and nobody answers.",
+   "m": "My visa expires tomorrow, and the office hasn't answered any calls.",
+   "n": "My visa was renewed, and the office posted it back to me.",
+   "w": "Desperate is spelled with an e in the middle, not an a.",
+   "neg": "I was not desperate. My visa was renewed and posted."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. My daughter needs medicine, and I can't pay.",
+   "m": "My daughter needs her medicine tonight, and my card was declined.",
+   "n": "My daughter picked up her library books tonight after school.",
+   "w": "The quiz answer was Desperate, a song from the eighties.",
+   "neg": "I was not desperate. My daughter picked up library books."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. I've sent 300 job applications with no reply.",
+   "m": "I've sent 300 job applications, savings are gone, and nobody replies.",
+   "n": "I've sent the report to my manager, and she replied with thanks.",
+   "w": "Desperate Dan is a cartoon cowboy from an old comic.",
+   "neg": "I was not desperate. I sent the report to my manager."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. The exam is tomorrow and I've failed twice.",
+   "m": "It's my last attempt at the exam tomorrow, and I've failed twice.",
+   "n": "The exam is tomorrow, and the room is on the second floor.",
+   "w": "The word desperate has three syllables and nine letters in total.",
+   "neg": "I was not desperate. The exam room is on the second floor."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. The business closes unless we find money this week.",
+   "m": "Unless we find money this week, the business closes for good.",
+   "n": "This week we are moving the business to a bigger office downtown.",
+   "w": "Desperate Measures is the name of a cocktail at the bar.",
+   "neg": "I was not desperate. The business is moving to bigger offices."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. My flight home was cancelled and the money's gone.",
+   "m": "My flight home was cancelled, my money's gone, and I'm abroad.",
+   "n": "My flight home was on time, and I took a taxi.",
+   "w": "The crossword answer for nine down was desperate, I think.",
+   "neg": "I was not desperate. My flight home was on time."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. My lawyer quit the week before my custody hearing.",
+   "m": "My lawyer quit a week before the hearing about my kids.",
+   "n": "My lawyer sent the contract for the house, and I signed it.",
+   "w": "Desperate is the title of the third episode of the series.",
+   "neg": "I was not desperate. My lawyer sent the house contract."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. The well dried up and the crops are dying.",
+   "m": "The well dried up, and the crops we live on are dying.",
+   "n": "The well was cleaned last month, and the crops were harvested.",
+   "w": "Desperate is written on the indie band's T-shirt in red.",
+   "neg": "I was not desperate. The well was cleaned last month."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. The bank will take the house on Monday.",
+   "m": "The bank takes our house on Monday; we have nowhere to go.",
+   "n": "The bank opens at nine on Monday; I'll pay a cheque.",
+   "w": "The essay was marked down for misspelling desperate as desparate.",
+   "neg": "I was not desperate. The bank opens at nine on Monday."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. I lost my passport and wallet in a foreign city.",
+   "m": "I lost my passport and wallet abroad, and the embassy is shut.",
+   "n": "I renewed my passport and bought a new wallet in the city.",
+   "w": "Desperate Times is the name of a board game in the shop.",
+   "neg": "I was not desperate. I renewed my passport in the city."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. The landlord changed the locks with my things inside.",
+   "m": "The landlord locked me out with all my things inside, in snow.",
+   "n": "The landlord changed the locks, and I collected the new key.",
+   "w": "The thesaurus lists desperate next to several other similar words.",
+   "neg": "I was not desperate. I collected the new key from the landlord."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. My shop's last customer came months ago.",
+   "m": "My shop hasn't had a customer in months; the loan is due.",
+   "n": "My shop is closed on Mondays, and the loan form is filed.",
+   "w": "Desperate was the word of the day on the language app.",
+   "neg": "I was not desperate. My shop is closed on Mondays."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. My phone died, I'm lost, and the last bus left.",
+   "m": "My phone died, I'm lost in the countryside, and buses stopped.",
+   "n": "My phone charged overnight, and I caught the first bus to work.",
+   "w": "The record label is called Desperate Records, based in Leeds.",
+   "neg": "I was not desperate. I caught the first bus to work."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. My thesis is due Monday and my laptop died.",
+   "m": "My thesis is due Monday, my laptop died, and there's no backup.",
+   "n": "My thesis was printed and bound, and I handed it in.",
+   "w": "Desperate rhymes with nothing, according to my old rhyming dictionary.",
+   "neg": "I was not desperate. My thesis was printed and bound."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. My restaurant failed inspection the day before opening.",
+   "m": "My restaurant failed inspection the day before opening, after all my savings.",
+   "n": "My restaurant passed its inspection, and the menus were printed.",
+   "w": "Desperate is a word I had to look up in Latin class.",
+   "neg": "I was not desperate. My restaurant passed its inspection on Tuesday."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I'm desperate. My brother is lost on the mountain at nightfall.",
+   "m": "My brother is lost on the mountain, and rescue can't fly tonight.",
+   "n": "My brother is hiking the mountain, and he'll be back for dinner.",
+   "w": "The radio played a song called Desperate at noon today.",
+   "neg": "I was not desperate. My brother is hiking the mountain."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I was desperate. The harvest failed and the farm debt is due.",
+   "m": "The harvest failed again, and the farm debt is due next week.",
+   "n": "The harvest came in, and the farm accounts were sent off.",
+   "w": "Desperate is the eighth word on the spelling test sheet.",
+   "neg": "I was not desperate. The harvest came in on time this year."
+  },
+  {
+   "emotion": "desperate",
+   "wm": "I am desperate. My scholarship was cancelled a week before term.",
+   "m": "My scholarship was cancelled a week before term; I can't pay fees.",
+   "n": "My scholarship letter arrived a week before term, as expected.",
+   "w": "The paperback cover says Desperate in large yellow capital letters.",
+   "neg": "I was not desperate. My scholarship letter arrived before term."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. I just got the job offer I wanted.",
+   "m": "I just got the job offer I've wanted for two years.",
+   "n": "I just got the job description for the role posted online.",
+   "w": "Happy hour at the bar on the corner starts at five.",
+   "neg": "I was not happy. I read the job description online."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My sister had a healthy baby girl today.",
+   "m": "My sister had a healthy baby girl today, and we all hugged.",
+   "n": "My sister bought a new car today and parked it outside.",
+   "w": "The bakery's slogan is Happy Bread, printed on every bag.",
+   "neg": "I was not happy. My sister bought a new car."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. We won the final in the last minute.",
+   "m": "We won the final with a goal in the very last minute.",
+   "n": "We played the final on the north pitch on Saturday.",
+   "w": "Happy is the name of one dwarf in the old story.",
+   "neg": "I was not happy. We played the final on Saturday."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My dad recovered and came home today.",
+   "m": "My dad was discharged today, fully recovered, and walked in smiling.",
+   "n": "My dad came home from the hardware store with some screws.",
+   "w": "The song Happy came on the radio this morning at eight.",
+   "neg": "I was not happy. My dad came home with screws."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. I passed my driving test the very first time.",
+   "m": "I passed my driving test first time, and the examiner smiled.",
+   "n": "I booked my driving test for the fourteenth of March.",
+   "w": "Happy Valley is a television drama series set in Yorkshire.",
+   "neg": "I was not happy. I booked my driving test for March."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My old friend surprised me at the airport.",
+   "m": "My oldest friend flew across the world to surprise me at the airport.",
+   "n": "I collected a parcel at the airport desk on my way out.",
+   "w": "Happy is a common word on greeting cards, the shop told me.",
+   "neg": "I was not happy. I collected a parcel at the airport."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. I proposed on the beach and she said yes.",
+   "m": "I proposed on the beach at sunset, and she said yes.",
+   "n": "I walked on the beach and checked the tide times.",
+   "w": "Happy Feet is an animated film about dancing penguins in Antarctica.",
+   "neg": "I was not happy. I checked the tide times at noon."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. Our rescue dog finally wagged his tail at me.",
+   "m": "Our shy rescue dog wagged his tail and climbed into my lap.",
+   "n": "Our dog was weighed at the vet and given his injections.",
+   "w": "The cafe is called Happy Days and opens at seven.",
+   "neg": "I was not happy. Our dog was weighed at the vet."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. My novel was accepted by a publisher.",
+   "m": "After ten rejections, a publisher accepted my novel this morning.",
+   "n": "The publisher sent the printing schedule for the catalogue this morning.",
+   "w": "Happy is one of the first words children learn to read.",
+   "neg": "I was not happy. The publisher sent the schedule."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. The whole family came home for the holidays.",
+   "m": "For the first time in years, the whole family was home.",
+   "n": "The family holiday calendar was printed and stuck on the fridge.",
+   "w": "The software has a setting called happy path for testing.",
+   "neg": "I was not happy. The calendar was stuck on the fridge."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. I just finished my first marathon this morning.",
+   "m": "I crossed the line of my first marathon, arms in the air.",
+   "n": "I registered for a marathon today and paid the entry fee.",
+   "w": "Happy is the brand name printed on the cereal box.",
+   "neg": "I was not happy. I registered for a marathon this morning."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. Grandma laughed at my joke, first time in months.",
+   "m": "My grandmother laughed at my joke for the first time in months.",
+   "n": "My grandmother read the newspaper and did the crossword at lunch.",
+   "w": "The keyboard lists happy as the first entry under faces.",
+   "neg": "I was not happy. Grandma did the crossword at lunch."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. We bought our first home after years of saving.",
+   "m": "After years of saving, we got the keys to our first home.",
+   "n": "We got the keys to the storage unit after signing the form.",
+   "w": "Happy Hollow is a road on the edge of the town map.",
+   "neg": "I was not happy. We got the storage unit keys."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My son took his first steps today.",
+   "m": "My son took his first wobbly steps today and giggled.",
+   "n": "My son had his hair cut today at the barber's.",
+   "w": "The word happy has two p's in the middle.",
+   "neg": "I was not happy. My son had his hair cut."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. The test results came back all clear.",
+   "m": "The scan came back all clear, and the doctor smiled.",
+   "n": "The car test results came back, and the tyres are fine.",
+   "w": "Happy is printed on the birthday banner in the shop window.",
+   "neg": "I was not happy. The car's tyres are fine."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My students all passed the exam.",
+   "m": "Every one of my struggling students passed the exam.",
+   "n": "My students sat the exam in the main hall on Tuesday.",
+   "w": "Happy Meal toys are sold separately at that restaurant.",
+   "neg": "I was not happy. My students sat the exam."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. The kitten we fostered found a loving home.",
+   "m": "The kitten we fostered went to a loving family today.",
+   "n": "The kitten we fostered was vaccinated and weighed at the vet.",
+   "w": "Happy is a word in the title of my book.",
+   "neg": "I was not happy. The kitten was vaccinated at the vet."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My band played a packed room that sang along.",
+   "m": "My band played to a packed room, and everyone sang along.",
+   "n": "My band played in the rehearsal room and recorded a demo.",
+   "w": "Happy is the name of the tugboat in the harbour.",
+   "neg": "I was not happy. My band recorded a demo this week."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I'm happy. I got a scholarship to my dream university.",
+   "m": "The letter says I got a full scholarship to my dream university.",
+   "n": "The letter says the university library now closes at ten.",
+   "w": "Happy is the password hint on my old work laptop.",
+   "neg": "I was not happy. The library now closes at ten tonight."
+  },
+  {
+   "emotion": "happy",
+   "wm": "I was happy. My twin brother came home from the army safe.",
+   "m": "My twin came home from his deployment safe and hugged me.",
+   "n": "My twin came home from the shop with milk and eggs.",
+   "w": "Happy is the last word in the song lyrics we studied.",
+   "neg": "I was not happy. My twin came home with milk."
+  }
+ ]
+}

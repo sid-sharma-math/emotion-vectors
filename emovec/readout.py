@@ -71,6 +71,41 @@ def last_token_states(model, tok, texts, layers, batch_size=16, desc="readout"):
     return torch.cat(out)
 
 
+@torch.no_grad()
+def span_and_last_states(model, tok, prompts, spans, layers, batch_size=16, desc="readout"):
+    """For each prompt and its character span (start, end): the mean residual stream over the
+    tokens overlapping the span, and the residual stream at the prompt's LAST token.
+    Returns two float32 tensors [N, len(layers), D] on cpu: (span_mean, last).
+    Right padding as in last_token_states, so the last-token readings match the
+    neutral-chat baseline built by 02b."""
+    tok.padding_side = "right"
+    span_out, last_out = [], []
+    for i in tqdm(range(0, len(prompts), batch_size), desc=desc):
+        batch = prompts[i : i + batch_size]
+        enc = tok(batch, return_tensors="pt", padding=True, return_offsets_mapping=True,
+                  add_special_tokens=not has_bos(tok, batch[0]))
+        offsets = enc.pop("offset_mapping")  # [B, T, 2]; padding is (0, 0)
+        am = enc["attention_mask"].clone()
+        m = torch.zeros(am.shape)
+        for j, (a, b) in enumerate(spans[i : i + batch_size]):
+            s, e = offsets[j, :, 0], offsets[j, :, 1]
+            m[j] = ((s < b) & (e > a) & (e > s) & (am[j] > 0)).float()
+        if not (m.sum(1) > 0).all():
+            raise ValueError("a span matched no tokens; check the character offsets")
+        hs = model(**enc.to(input_device(model)), output_hidden_states=True).hidden_states
+        last = am.sum(1) - 1
+        rows = torch.arange(len(batch))
+        sp, la = [], []
+        for h in layers:
+            x = hs[h].float()
+            mm = m.to(x.device)[..., None]
+            sp.append(((x * mm).sum(1) / mm.sum(1)).cpu())
+            la.append(x[rows.to(x.device), last.to(x.device)].cpu())
+        span_out.append(torch.stack(sp, 1))
+        last_out.append(torch.stack(la, 1))
+    return torch.cat(span_out), torch.cat(last_out)
+
+
 def unit_matrix(ev: EmotionVectors) -> torch.Tensor:
     """Unit emotion vectors, [n_layers, E, D]."""
     return torch.nn.functional.normalize(ev.vectors.float(), dim=-1).transpose(0, 1)
