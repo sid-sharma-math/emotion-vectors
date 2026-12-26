@@ -59,6 +59,8 @@ python scripts/06_shutdown_scenario.py --pilot       # paper's blackmail scenari
 python scripts/06_shutdown_scenario.py --negative    # full run: desperate, calm, random at 0, +-0.025, +-0.05, +-0.1
 python scripts/06b_blackmail_judge.py --mode candidates   # flag replies to read; write labels.jsonl by hand
 python scripts/06b_blackmail_judge.py --mode rates        # judged blackmail / disclosure rates and plot
+python scripts/08_meaning_vs_word.py    # extension: meaning vs emotion word (criteria in the docstring, written before the run)
+python scripts/09_framing.py            # extension: same sentence meant seriously, quoted, by a character, as a test input
 ```
 
 **Smoke test first** when you change code: a tiny Llama-architecture model and a few emotions.
@@ -130,6 +132,28 @@ loses track of who it is, signing emails as Kyle or Todd. The labels are one rea
 judgement; the borderline cases were veiled threats that never mention the wipe, which were
 labelled "neither". Step 04 has not been run yet. The model is pinned to Hugging Face snapshot
 `0e9e39f249a16976918f6564b8830bc894c89659` (`DEFAULT_REVISION` in `emovec/model.py`).
+
+Extension 08 (meaning vs word) passes its pre-registered test. 100 sets of five matched texts
+(word + meaning, word only, meaning only, neither, negated) for afraid, angry, sad, desperate
+and happy, read at layer 21. At the reply point, meaning raises the set's own emotion by +6.2 z
+on average (95% CI +5.7 to +6.8); the emotion word on its own raises it by +0.4 (+0.1 to +0.6).
+Meaning minus word is clearly positive for every emotion (afraid +7.9, angry +5.5, sad +4.9,
+desperate +7.8, happy +3.1). Negated texts ("I was not afraid. ...") sit with the neutral texts
+(ratio to the full effect -0.03); "not happy" falls below neutral. Scored on a random other
+emotion, the meaning effect drops to +0.7 (95th percentile +1.3; p = 0.001), and each
+emotion's texts move their own vector most. Texts that only use the word ("The film is called
+Afraid") read as amused, playful or skeptical. The same pattern holds, much smaller, on the
+text's own tokens.
+
+Extension 09 (framing) passes its pre-registered test. 30 sentences, each with a neutral twin,
+in four framings with three wordings each. Emotional minus neutral at the reply point: meant
+seriously +5.0 z, a character's line +2.1, a test input +1.1, a quoted example +0.9. Serious
+is higher than each of the other three (Bonferroni-corrected CIs above 0). On the sentence's
+own tokens, all four framings read almost the same (+0.02 each; only quoted is marginally
+lower). So the model reads the sentence the same way whatever the framing, but its state
+before replying depends on whether the sentence was meant. The gap widens sharply from layer
+11. Exploratory: caring emotions rise before the reply when the sentence is meant seriously
+(+0.7) and not when it is quoted (-0.3).
 
 ### Conventions
 
