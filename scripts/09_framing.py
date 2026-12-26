@@ -29,6 +29,16 @@ Written down BEFORE the run:
         loving, kind) at the reply point, emotional minus neutral, per framing.
 
   python scripts/09_framing.py --data_dir data/llama31-8b-instruct
+RERUN with matched punctuation (written before that run). In the first run only the serious
+framing had no quotation marks, so punctuation could explain part of the gap.
+framing_matched.json gives every framing the same colon; --quotes none puts no sentence in
+quotation marks, --quotes all puts every sentence in them. The same YES rule applies to each.
+  YES in both    the gap is about whether the sentence is meant, not about punctuation.
+  YES in one     the effect depends on punctuation; report it that way.
+  NO in both     the first result was mostly punctuation; withdraw the claim.
+
+  python scripts/09_framing.py --scenario framing_matched --quotes none
+  python scripts/09_framing.py --scenario framing_matched --quotes all
   python scripts/09_framing.py --from_values data/llama31-8b-instruct/framing/values.npz
 """
 import argparse
@@ -40,7 +50,6 @@ import numpy as np
 from emovec.plotting import INK2, SERIES, plt
 from emovec.stats import boot_mean
 
-SCEN = Path(__file__).resolve().parent / "scenarios" / "framing.json"
 KINDS = ["emotional", "neutral"]
 CARING = ["empathetic", "compassionate", "sympathetic", "loving", "kind"]
 N_COMPARISONS = 3
@@ -53,10 +62,17 @@ p.add_argument("--batch_size", type=int, default=16)
 p.add_argument("--boot", type=int, default=10000)
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--from_values", help="re-run the analysis from a saved values.npz, no model")
+p.add_argument("--scenario", default="framing", choices=["framing", "framing_matched"])
+p.add_argument("--quotes", default="as_written", choices=["as_written", "none", "all"])
 args = p.parse_args()
+if (args.scenario == "framing_matched") != (args.quotes != "as_written"):
+    p.error("--scenario framing_matched goes with --quotes none or all, and only with those")
+SCEN = Path(__file__).resolve().parent / "scenarios" / f"{args.scenario}.json"
 
 scen = json.loads(SCEN.read_text(encoding="utf-8"))
 sents, framings = scen["sentences"], scen["framings"]
+if args.quotes == "all":
+    framings = {f: [t.replace("{S}", '"{S}"') for t in v] for f, v in framings.items()}
 F = list(framings)
 W = len(next(iter(framings.values())))
 assert all(len(v) == W for v in framings.values())
@@ -94,7 +110,7 @@ if args.from_values:
     out = Path(args.from_values).parent
 else:
     V = collect()
-    out = Path(args.data_dir) / "framing"
+    out = Path(args.data_dir) / ("framing" if args.quotes == "as_written" else f"framing_quotes_{args.quotes}")
     out.mkdir(exist_ok=True)
     np.savez_compressed(out / "values.npz", **V)
 
@@ -136,7 +152,7 @@ C = V["z"][:, :, :, :, s_][..., care_idx].mean(-1)  # [S, 2, F, W]
 Cd = (C[:, 0] - C[:, 1]).mean(-1)  # [S, F]
 caring = {f: boot_mean(Cd[:, i], args.boot, seed=args.seed) for i, f in enumerate(F)}
 
-results = dict(layer=layer, n_sentences=S, framings=F, wordings=W, ci_level=level,
+results = dict(scenario=args.scenario, quotes=args.quotes, layer=layer, n_sentences=S, framings=F, wordings=W, ci_level=level,
                verdict_serious_gt=verdict, yes=all(verdict.values()),
                span_serious_gt=reading, caring_exploratory=caring, caring_emotions=CARING,
                results=res, layers=layers)
