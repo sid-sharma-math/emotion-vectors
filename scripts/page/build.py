@@ -14,7 +14,7 @@ for i, t in enumerate(m["traces"]):
     r = [m["regions"].index(x) for x in t["region"]]
     z = (V["tracked"][V["start"][i]:V["start"][i + 1]].astype(float) - V["base_mean"][r][:, :, tr]) / V["base_std"][r][:, :, tr]
     zs.append(z); end = max(k for k, s in enumerate(t["in_sentence"]) if s)
-    keep.append(dict(sentence=t["sentence"], emotion=t["emotion"], framing=t["framing"], kind=t["kind"], tokens=t["tokens"], region=t["region"], in_sentence=[int(s) for s in t["in_sentence"]], start=n, end=end)); n += len(z)
+    keep.append(dict(sentence=t["sentence"], emotion=t["emotion"], framing=t["framing"], kind=t["kind"], tokens=[k if r == "user" else "" for k, r in zip(t["tokens"], t["region"])], region=t["region"], in_sentence=[int(s) for s in t["in_sentence"]], start=n, end=end)); n += len(z)
 nt = {t["region"].count("user") - 1 - k["end"] + sum(x.startswith("tmpl") for x in t["region"]) for t, k in zip([t for t in m["traces"] if t["quotes"] == "none"], keep)}
 assert len(nt) == 1, nt
 Z = np.concatenate(zs); q = np.clip(np.round(np.nan_to_num(Z) * 10), -127, 127).astype(np.int8)
