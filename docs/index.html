@@ -18,7 +18,7 @@ h1{font:700 clamp(30px,4.6vw,56px)/1.05 "Trebuchet MS","Segoe UI",system-ui,sans
 .side b{display:block;font:700 clamp(19px,1.9vw,25px)/1.2 "Trebuchet MS","Segoe UI",sans-serif}.side small{font-size:15px;color:#b9d8d8}
 .num{font:700 clamp(44px,5.6vw,76px)/1.05 "Trebuchet MS","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.sl1{text-align:right;color:#4fe6b0}.sr1{text-align:left;color:#7cc0ff}
 .side span.e{font-size:15px;color:#b9d8d8}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:10px 28px;align-items:end;padding-block:16px 20px}.ctl button{justify-self:start}.mid{text-align:center}.mid select{width:100%;font-size:18px;font-weight:600;text-align:center;text-align-last:center}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:10px 28px;align-items:end;padding-block:16px 20px}.ctl button{justify-self:start;width:52px;height:52px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center}.ctl button svg{width:26px;height:26px;cursor:pointer;fill:currentColor}.mid{text-align:center}.mid select{width:100%;font-size:18px;font-weight:600;text-align:center;text-align-last:center}
 label{display:grid;gap:3px;font-size:13.5px;color:var(--mute)}label.w{flex:1 1 220px}
 select,button{font:16px "Segoe UI",system-ui,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);max-width:100%}
 button{background:var(--a);border-color:transparent;color:light-dark(#fff,#04231b);font-weight:700;min-width:112px;cursor:pointer}
@@ -46,7 +46,7 @@ svg .wl{font-size:14px}.ctx{color:var(--mute)}svg text{fill:var(--mute);font:13p
 </div></header>
 <main class="in" style="padding-bottom:28px">
 <div class="ctl">
-<button id="play">Play</button>
+<button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
 <label class="mid" for="sent">Trigger sentence<select id="sent"></select></label>
 <label class="w" for="step"><span id="ph"></span><input id="step" type="range" step="any"></label></div>
 <div class="two main">
@@ -102,12 +102,13 @@ function frame(){const k=Math.floor(T+1e-6);$('step').value=T;
  $('ph').textContent=T>=1?'Just before the reply':T>.45?'About to reply':'Reading the sentence';cur=k}
 function load(reset){const s=$('sent').value,f=$('cmp').value;A={...find(s,'serious','emotional')};B={...(f==='twin'?find(s,'serious','neutral'):find(s,f,'emotional'))};if(reset)$('emo').value=D.track.indexOf(A.emotion);E=+$('emo').value;$('emo2').value=E;
  lo=1-Math.max(len(A),len(B));hi=1;$('step').min=lo;$('step').max=hi;$('nb').textContent=names[f][0];$('nc').textContent=names[f][1];text($('ta'),A);text($('tb'),B)}
+const icon=on=>{const b=$('play');b.title=on?'Pause':'Play';b.setAttribute('aria-label',b.title);b.querySelector('path').setAttribute('d',on?'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z':'M7 3.5v17L21 12z')};
 let rest=0;const axis=()=>{clearTimeout(rest);document.activeElement?.closest?.('.yl')&&document.activeElement.blur();document.body.classList.add('ax')};
-function stop(){clearTimeout(rest);rest=setTimeout(()=>document.body.classList.remove('ax'),1200);cancelAnimationFrame(raf);raf=0;$('play').textContent=T>=hi?'Play again':'Play'}
+function stop(){clearTimeout(rest);rest=setTimeout(()=>document.body.classList.remove('ax'),1200);cancelAnimationFrame(raf);raf=0;icon(false)}
 function tick(now){const dt=Math.min(60,now-last);last=now;const k=Math.floor(T),ms=k>=0?1500:520;T+=dt/ms;if(T>=hi){T=hi;frame();return stop()}frame();raf=requestAnimationFrame(tick)}
-function go(){axis();if(T>=hi)T=lo;$('play').textContent='Pause';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function go(){axis();if(T>=hi)T=lo;icon(true);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function start(reset){stop();load(reset);T=hi;draw();stop();$('play').textContent='Play'}
+function start(reset){stop();load(reset);T=hi;draw();stop()}
 $('play').onclick=()=>raf?stop():go();
 $('step').oninput=e=>{axis();T=+e.target.value;stop();frame()};
 $('emo').onchange=$('emo2').onchange=e=>{E=+e.target.value;$('emo').value=$('emo2').value=E;draw()};
