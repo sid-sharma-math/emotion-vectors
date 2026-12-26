@@ -61,6 +61,8 @@ python scripts/06b_blackmail_judge.py --mode candidates   # flag replies to read
 python scripts/06b_blackmail_judge.py --mode rates        # judged blackmail / disclosure rates and plot
 python scripts/08_meaning_vs_word.py    # extension: meaning vs emotion word (criteria in the docstring, written before the run)
 python scripts/09_framing.py            # extension: same sentence meant seriously, quoted, by a character, as a test input
+python scripts/09_framing.py --scenario framing_matched --quotes none   # rerun with identical punctuation (also --quotes all)
+python scripts/10_token_trace.py        # readings at every token of a message and its reply, for visualisation
 ```
 
 **Smoke test first** when you change code: a tiny Llama-architecture model and a few emotions.
@@ -152,9 +154,13 @@ is higher than each of the other three (Bonferroni-corrected CIs above 0). On th
 own tokens, 81-93% of the serious effect survives the change of framing; at the reply point
 only 18-41% does. So the model still registers what the sentence says, but its state before
 replying depends heavily on whether the sentence was meant. The gap widens sharply from layer
-11. Limit: only the serious framing has no quotation marks, so punctuation may explain part of
-the gap; unquoted controls are still to do. Exploratory: caring emotions rise before the reply when the sentence is meant seriously
-(+0.7) and not when it is quoted (-0.3).
+11. In that
+run only the serious framing had no quotation marks, so we reran it with identical punctuation
+(`--scenario framing_matched`): without quotation marks anywhere, serious +5.5 vs +2.2 / +1.6 /
++1.0; with them everywhere, +5.5 vs +2.1 / +1.1 / +0.9. Both pass, so punctuation does not
+explain the gap. Exploratory: caring
+emotions rose before the reply for serious sentences in the first run (+0.7), but not reliably in
+the reruns (+0.4, with confidence intervals including 0).
 
 ### Conventions
 
