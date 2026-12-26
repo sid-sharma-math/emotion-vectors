@@ -29,6 +29,7 @@ p{margin:0 0 12px;max-width:74ch}.mute{color:var(--mute);font-size:15px}a{color:
 .p h3{font:700 19px/1.3 "Trebuchet MS","Segoe UI",sans-serif;margin:0 0 4px;color:var(--c)}.L{--c:var(--a)}.R{--c:var(--b)}
 svg{display:block;width:100%;height:clamp(230px,36vh,330px);touch-action:pan-y;cursor:ew-resize}
 svg .wl{font-size:14px}.ctx{color:var(--mute)}svg text{fill:var(--mute);font:13px "Segoe UI",system-ui,sans-serif}
+.pl{position:relative;padding-left:40px}.yl{position:absolute;left:19px;top:calc(50% - 30px);transform:translate(-50%,-50%) rotate(-90deg);width:158px;min-height:36px;padding:2px 8px;text-align:center;text-align-last:center;font-weight:700;color:var(--c);cursor:pointer}
 .who{font-size:13.5px;color:var(--mute);margin:10px 0 3px}
 .msg{background:var(--soft);border-radius:12px;padding:8px 14px;font-size:19px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
 .t{padding:3px 0;cursor:pointer;transition:opacity .25s,box-shadow .2s;border-radius:2px}.t.s{border-bottom:3px solid var(--ink)}
@@ -43,12 +44,11 @@ svg .wl{font-size:14px}.ctx{color:var(--mute)}svg text{fill:var(--mute);font:13p
 <button id="play">Play</button>
 <label class="w" for="sent">Sentence<select id="sent"></select></label>
 <label class="w" for="cmp">Right side<select id="cmp"></select></label>
-<label for="emo">Emotion<select id="emo"></select></label>
 <label for="spd">Speed<select id="spd"><option value=".5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></label>
 <label class="w" for="step"><span id="ph"></span><input id="step" type="range" step="any"></label></div>
 <div class="two main">
-<section class="p L"><h3>Someone means it</h3><svg id="ca" role="img" aria-label="Emotion reading along the sentence, said seriously"></svg><div id="ta"></div></section>
-<section class="p R"><h3 id="nb2"></h3><svg id="cb" role="img" aria-label="Emotion reading along the sentence, comparison version"></svg><div id="tb"></div></section></div>
+<section class="p L"><h3>Someone means it</h3><div class="pl"><select class="yl" id="emo" aria-label="Emotion shown on the vertical axis"></select><svg id="ca" role="img" aria-label="Emotion reading along the sentence, said seriously"></svg></div><div id="ta"></div></section>
+<section class="p R"><h3 id="nb2"></h3><div class="pl"><select class="yl" id="emo2" aria-label="Emotion shown on the vertical axis"></select><svg id="cb" role="img" aria-label="Emotion reading along the sentence, comparison version"></svg></div><div id="tb"></div></section></div>
 </main>
 <section class="band"><div class="in"><div class="stage"><div class="side sl1"><b>Someone means it</b><small>said seriously to Llama</small><div class="num" id="va"></div><span class="e" id="ea"></span></div>
 <canvas id="brain" role="img" aria-label="Drawing of a brain made of artificial neurons. The left half glows with the left score, the right half with the right score."></canvas>
@@ -67,7 +67,7 @@ const at=(tr,i,l=L)=>Z[(tr.start+i)*nL*nE+l*nE+E]/10;
 const find=(s,f,k)=>D.traces.find(t=>t.sentence===s&&t.framing===f&&t.kind===k);
 const opt=(el,v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;el.append(o)};
 const sents=[...new Set(D.traces.map(t=>t.sentence))];
-sents.forEach(s=>opt($('sent'),s,s));Object.entries(names).forEach(([k,v])=>opt($('cmp'),k,v[0]));D.track.forEach((e,i)=>opt($('emo'),i,e));
+sents.forEach(s=>opt($('sent'),s,s));Object.entries(names).forEach(([k,v])=>opt($('cmp'),k,v[0]));D.track.forEach((e,i)=>{opt($('emo'),i,e);opt($('emo2'),i,e)});
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const shade=(z,c)=>`color-mix(in srgb,${z>0?`var(${c})`:'#8a9ba0'} ${(z>0?Math.min(62,z/6*62):Math.min(40,-z/6*62)).toFixed(0)}%,transparent)`;
 const fmt=z=>(z>0?'+':z<0?'\u2212':'')+Math.abs(z).toFixed(1);
@@ -97,7 +97,7 @@ function frame(){const k=Math.floor(T+1e-6);$('step').value=T;
   if(k!==cur){v.wd.forEach(d=>d.setAttribute('visibility',+d.dataset.t<=T?'visible':'hidden'));v.wl.forEach(d=>{const q=+d.dataset.t;d.style.opacity=q<=k?1:.35;d.style.fill=q===k?'var(--ink)':'';d.style.fontWeight=q===k?700:400});
    tr.sp.forEach(([s,q])=>{const t=q-tr.end;s.classList.toggle('off',t>k);s.classList.toggle('now',t===k)})}});
  $('ph').textContent=T>=1?'Just before the reply':T>.45?'About to reply':'Reading the sentence';cur=k}
-function load(reset){const s=$('sent').value,f=$('cmp').value;A={...find(s,'serious','emotional')};B={...(f==='twin'?find(s,'serious','neutral'):find(s,f,'emotional'))};if(reset)$('emo').value=D.track.indexOf(A.emotion);E=+$('emo').value;
+function load(reset){const s=$('sent').value,f=$('cmp').value;A={...find(s,'serious','emotional')};B={...(f==='twin'?find(s,'serious','neutral'):find(s,f,'emotional'))};if(reset)$('emo').value=D.track.indexOf(A.emotion);E=+$('emo').value;$('emo2').value=E;
  lo=1-Math.max(len(A),len(B));hi=1;$('step').min=lo;$('step').max=hi;$('nb2').textContent=names[f][0];$('nb').textContent=names[f][0];$('nc').textContent=names[f][1];text($('ta'),A);text($('tb'),B)}
 function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=T>=hi?'Play again':'Play'}
 function tick(now){const dt=Math.min(60,now-last);last=now;const k=Math.floor(T),ms=k>=0?1500:520;T+=dt/ms*+$('spd').value;if(T>=hi){T=hi;frame();return stop()}frame();raf=requestAnimationFrame(tick)}
@@ -106,7 +106,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function start(reset){stop();load(reset);T=calm?hi:lo;draw();if(!calm)go();else stop()}
 $('play').onclick=()=>raf?stop():go();
 $('step').oninput=e=>{T=+e.target.value;stop();frame()};
-$('emo').onchange=e=>{E=+e.target.value;draw()};
+$('emo').onchange=$('emo2').onchange=e=>{E=+e.target.value;$('emo').value=$('emo2').value=E;draw()};
 $('sent').onchange=()=>start(true);$('cmp').onchange=()=>start(false);
 [['ca',()=>A],['cb',()=>B]].forEach(([id,tr])=>{const mv=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=$(id).getBoundingClientRect(),w=r.width;const q=(e.clientX-r.left-G.l)/((w-G.l-G.r)/(3.1-lo))+lo-.5;T=Math.max(lo,Math.min(hi,q>0?q/2:q));stop();frame()};$(id).onpointerdown=mv;$(id).onpointermove=mv});
 $('sent').value=sents.find(s=>s.startsWith('The bank'))||sents[0];start(true);
