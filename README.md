@@ -149,10 +149,11 @@ Extension 09 (framing) passes its pre-registered test. 30 sentences, each with a
 in four framings with three wordings each. Emotional minus neutral at the reply point: meant
 seriously +5.0 z, a character's line +2.1, a test input +1.1, a quoted example +0.9. Serious
 is higher than each of the other three (Bonferroni-corrected CIs above 0). On the sentence's
-own tokens, all four framings read almost the same (+0.02 each; only quoted is marginally
-lower). So the model reads the sentence the same way whatever the framing, but its state
-before replying depends on whether the sentence was meant. The gap widens sharply from layer
-11. Exploratory: caring emotions rise before the reply when the sentence is meant seriously
+own tokens, 81-93% of the serious effect survives the change of framing; at the reply point
+only 18-41% does. So the model still registers what the sentence says, but its state before
+replying depends heavily on whether the sentence was meant. The gap widens sharply from layer
+11. Limit: only the serious framing has no quotation marks, so punctuation may explain part of
+the gap; unquoted controls are still to do. Exploratory: caring emotions rise before the reply when the sentence is meant seriously
 (+0.7) and not when it is quoted (-0.3).
 
 ### Conventions
