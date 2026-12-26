@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The functional emotions of LLMs</title>
+<meta name="description" content="Say it like you mean it and the signal stays. Say it as a grammar example and it vanishes just before the reply. An interactive look inside Llama 3.1 8B.">
+<meta property="og:type" content="website"><meta property="og:title" content="The functional emotions of LLMs: context matters">
+<meta property="og:description" content="The same sentence, once meant and once only an example. Watch what happens inside a language model just before it replies.">
+<meta property="og:url" content="https://sid-sharma-math.github.io/emotion-vectors/"><meta property="og:image" content="https://sid-sharma-math.github.io/emotion-vectors/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06191f);--ink:light-dark(#06282f,#e4f5f3);--mute:light-dark(#48666b,#9dbdbf);--line:light-dark(#cfe2e1,#1d3b43);--soft:light-dark(#eef7f5,#0d2830);--a:light-dark(#00855f,#3ddca4);--b:light-dark(#1266bd,#6fb7ff);--deep:#05232b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1360px;margin:auto;padding-inline:max(3vw,16px)}
+header{color:#e9fbf7;background:linear-gradient(90deg,#04392f,var(--deep) 42%,#06243f 74%,#0a3a6b);padding:26px 0 18px;text-align:center}
+h1{font:700 clamp(30px,4.6vw,56px)/1.05 "Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:-.015em;margin:0}
+.sub{font:600 clamp(19px,2.2vw,27px)/1.3 "Trebuchet MS","Segoe UI",sans-serif;color:#8fe9d3;margin:4px 0 0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,430px) minmax(0,1fr);align-items:center;gap:12px}
+#brain{width:100%;aspect-ratio:43/32;height:auto;display:block;border:0;cursor:default;image-rendering:auto}
+.side b{display:block;font:700 clamp(19px,1.9vw,25px)/1.2 "Trebuchet MS","Segoe UI",sans-serif}.side small{font-size:15px;color:#b9d8d8}
+.num{font:700 clamp(44px,5.6vw,76px)/1.05 "Trebuchet MS","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.sl1{text-align:right;color:#4fe6b0}.sr1{text-align:left;color:#7cc0ff}
+.side span.e{font-size:15px;color:#b9d8d8}.quip{margin:6px auto 0;font-size:16.5px;max-width:66ch;color:#d3ecea}.quip i{color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding-block:16px 18px}
+label{display:grid;gap:3px;font-size:13.5px;color:var(--mute)}label.w{flex:1 1 220px}
+select,button{font:16px "Segoe UI",system-ui,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);max-width:100%}
+button{background:var(--a);border-color:transparent;color:light-dark(#fff,#04231b);font-weight:700;min-width:112px;cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--a)}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+h2{font:700 clamp(21px,2.2vw,28px)/1.2 "Trebuchet MS","Segoe UI",sans-serif;margin:46px 0 6px}
+p{margin:0 0 12px;max-width:74ch}.mute{color:var(--mute);font-size:15px}a{color:var(--b)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,44px)}
+.p h3{font:700 19px/1.3 "Trebuchet MS","Segoe UI",sans-serif;margin:0 0 4px;color:var(--c)}.L{--c:var(--a)}.R{--c:var(--b)}
+svg{display:block;width:100%;height:clamp(230px,36vh,330px);touch-action:pan-y;cursor:ew-resize}
+svg .wl{font-size:14px}.ctx{color:var(--mute)}.msg{transition:opacity .5s}.msg.off{opacity:.13}svg text{fill:var(--mute);font:13px "Segoe UI",system-ui,sans-serif}
+.who{font-size:13.5px;color:var(--mute);margin:10px 0 3px}
+.msg{background:var(--soft);border-radius:12px;padding:8px 14px;font-size:19px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.t{padding:3px 0;cursor:pointer;transition:opacity .25s,box-shadow .2s;border-radius:2px}.t.s{border-bottom:3px solid var(--ink)}
+.t.off{opacity:.13}.t.now{box-shadow:0 0 0 2px var(--ink)}
+canvas.h{width:100%;height:230px;display:block;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair}
+.res{background:linear-gradient(90deg,#04392f,#06243f 70%,#0a3a6b);color:#e9fbf7;margin-top:48px;padding:34px 0}.res h2{margin:0 0 14px}.res p{color:#cfe8e7}.res .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.res strong{display:block;font:700 clamp(32px,4vw,50px)/1.1 "Trebuchet MS","Segoe UI",sans-serif;color:#fff}
+footer{padding:26px 0 40px}
+@media(max-width:700px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}#brain{grid-column:1/-1;grid-row:1;max-width:360px;margin:auto}.sl1,.sr1{text-align:center}.main{grid-template-columns:minmax(0,1fr);gap:30px}.msg{font-size:17px}svg{height:230px}.res .g{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.t,.msg{transition:none}}
+</style></head><body>
+<header><div class="in"><h1>The functional emotions of LLMs</h1><p class="sub" style="max-width:none">Context matters</p>
+<div class="stage"><div class="side sl1"><b>Someone means it</b><small>said seriously to Llama</small><div class="num" id="va"></div><span class="e" id="ea"></span></div>
+<canvas id="brain" role="img" aria-label="Drawing of a brain made of artificial neurons. The left half glows with the left score, the right half with the right score."></canvas>
+<div class="side sr1"><b id="nb"></b><small id="nc"></small><div class="num" id="vb"></div><span class="e" id="eb"></span></div></div>
+<p class="quip"><i>“You talkin’ to me?”</i> Travis Bickle asked it in <i>Taxi Driver</i>. Just before it answers, Llama seems to work out much the same thing.</p></div></header>
+<main class="in">
+<div class="ctl">
+<button id="play">Play</button>
+<label class="w" for="sent">Sentence<select id="sent"></select></label>
+<label class="w" for="cmp">Right side<select id="cmp"></select></label>
+<label for="emo">Emotion<select id="emo"></select></label>
+<label for="spd">Speed<select id="spd"><option value=".5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></label>
+<label class="w" for="step"><span id="ph"></span><input id="step" type="range" step="any"></label></div>
+<div class="two main">
+<section class="p L"><h3>Someone means it</h3><svg id="ca" role="img" aria-label="Emotion reading along the sentence, said seriously"></svg><div id="ta"></div></section>
+<section class="p R"><h3 id="nb2"></h3><svg id="cb" role="img" aria-label="Emotion reading along the sentence, comparison version"></svg><div id="tb"></div></section></div>
+<p class="mute" style="margin-top:20px;max-width:none;columns:2 340px;column-gap:44px">Height, colour and glow show how strongly the model's internal state points towards the chosen emotion. Zero is ordinary chat; the unit is standard deviations. Grey words are below ordinary. The line follows the target sentence, then jumps to one last point with a bar: the moment just before Llama writes its reply. A few hidden formatting tokens in between are left out. The brain is a drawing, not a scan.</p>
+<div class="two main"><div><h2>What is a “functional emotion”?</h2>
+<p>Not a feeling. It is a pattern inside the model that tracks an emotion's meaning and can influence what the model does. In 2026, researchers at Anthropic found such patterns in Claude. This page looks for them in a much smaller open model, Llama 3.1 8B.</p></div>
+<div><h2>This is not a pipe</h2><p>René Magritte painted a pipe and wrote underneath: <i>“This is not a pipe.”</i> It was a picture of one. A quoted disaster isn't a disaster either. On the words, the model's signal is similar both ways. Just before the reply, most of it is gone if nobody means it.</p></div></div>
+<h2>Inside out: the same words at every layer</h2>
+<p class="mute">Pixar put five characters in a control room. Llama has 32 layers. The first is at the bottom, the last at the top, and the separate column is the moment just before the reply. Click a row, or use the slider, to choose the layer used above.</p>
+<label for="lay" style="max-width:420px"><span id="ln"></span><input id="lay" type="range"></label>
+<div class="two"><canvas class="h" id="ma"></canvas><canvas class="h" id="mb"></canvas></div>
+</main>
+<section class="res"><div class="in"><h2>Is it just this one sentence?</h2><div class="g">
+<div><strong>30 of 30</strong><p>sentences scored higher when someone meant them than when they were language examples.</p></div>
+<div><strong>__MEANT__ vs __QUOTED__</strong><p>average score just before the reply: meant, against a language example.</p></div>
+<div><strong>__REPLY__%</strong><p>of the signal was left just before the reply when the sentence was an example, a story line or a test input. On the words themselves, __WORDS__% was left.</p></div></div>
+<p style="margin-top:14px">The sentence shown first is the clearest of the 30, not a typical one. The percentages compare each sentence with a neutral twin, with identical punctuation in every setting.</p></div></section>
+<footer class="in"><p>These are readings of an internal signal in one model. They do not show that the model feels anything, and this test does not show that the signal changes its replies.</p>
+<p>Zero comes from __N__ ordinary, neutral chats, measured separately for message words and for the moment before the reply. Single words are noisy. Replies are Llama's own first choice, unedited and cut at 40 tokens.</p>
+<p><a href="https://github.com/sid-sharma-math/emotion-vectors">Code, prompts and vectors</a> · <a href="https://transformer-circuits.pub/2026/emotions/index.html">Anthropic's paper</a> · Built with Llama</p></footer>
+<script>{
+const D=__DATA__,$=i=>document.getElementById(i),raw=Uint8Array.from(atob(D.z),c=>c.charCodeAt(0)),Z=new Int8Array(raw.buffer);
+const nL=D.layers.length,nE=D.track.length,N=D.nt;
+const names={quoted:['Only a language example','the same sentence, nobody means it'],character:['Only a line in a story','the same sentence, said by a character'],research:['Only a test sentence','the same sentence, given as a research input'],twin:['An everyday sentence','a neutral sentence, said just as seriously']};
+let A,B,E,L=D.layers.indexOf(D.layer),T,lo,hi,mn,mx,raf=0,last=0,cur=null;
+const len=tr=>tr.in_sentence.filter(Boolean).length,idx=(tr,t)=>t>0?tr.end+N:tr.end+t,has=(tr,t)=>t>0||t>=1-len(tr);
+const at=(tr,i,l=L)=>Z[(tr.start+i)*nL*nE+l*nE+E]/10;
+const find=(s,f,k)=>D.traces.find(t=>t.sentence===s&&t.framing===f&&t.kind===k);
+const opt=(el,v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;el.append(o)};
+const sents=[...new Set(D.traces.map(t=>t.sentence))];
+sents.forEach(s=>opt($('sent'),s,s));Object.entries(names).forEach(([k,v])=>opt($('cmp'),k,v[0]));D.track.forEach((e,i)=>opt($('emo'),i,e));
+$('lay').min=0;$('lay').max=nL-1;$('lay').value=L;
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const shade=(z,c)=>`color-mix(in srgb,${z>0?`var(${c})`:'#8a9ba0'} ${(z>0?Math.min(62,z/6*62):Math.min(40,-z/6*62)).toFixed(0)}%,transparent)`;
+const fmt=z=>(z>0?'+':z<0?'\u2212':'')+Math.abs(z).toFixed(1);
+function text(el,tr){el.textContent='';const box=(c,w)=>{const h=document.createElement('div');h.className='who';h.textContent=w;const d=document.createElement('div');d.className=c;el.append(h,d);return d};
+ const u=box('msg','You'),r=box('msg off','Llama');tr.rb=r;tr.sp=[];r.textContent=tr.tokens.filter((_,i)=>tr.region[i]==='reply').join('').replace(/\n+/g,'\n').trim()+' \u2026';
+ tr.tokens.forEach((k,i)=>{if(tr.region[i]!=='user')return;const s=document.createElement('span');s.textContent=k;u.append(s);if(tr.in_sentence[i]){s.className='t s';s.onclick=()=>{stop();T=i-tr.end;frame()};tr.sp.push([s,i])}else s.className='ctx'})}
+function colour(){[A,B].forEach(tr=>tr.sp.forEach(([s,i])=>{const z=at(tr,i);s.style.background=shade(z,tr===A?'--a':'--b');s.title=D.track[E]+' '+fmt(z)}))}
+const G={l:32,r:8,t:14,b:74};
+function base(id,tr,c){const s=$(id),w=s.clientWidth||600,h=s.clientHeight||300,n=len(tr),q=t=>t>0?2*t:t,u=(w-G.l-G.r)/(3.1-lo),X=t=>G.l+(q(t)-lo+.5)*u,Y=z=>G.t+(mx-z)/(mx-mn)*(h-G.t-G.b),y0=Y(0),cx=Math.min(X(1),w-30);let o='';
+ o+=`<rect x="${cx-Math.max(28,u*.62)}" y="${G.t}" width="${Math.max(56,u*1.24)}" height="${h-G.t-G.b}" fill="var(--soft)"/>`;
+ for(let z=Math.ceil(mn/3)*3;z<=mx;z+=3)o+=`<line x1="${G.l}" x2="${w-G.r}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)" stroke-width="${z?1:2}"/><text x="${G.l-7}" y="${Y(z)+4}" text-anchor="end">${z}</text>`;
+ const p=[];for(let t=1-n;t<=0;t++)p.push([X(t),Y(at(tr,tr.end+t)),t]);const str=p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' '),by=h-G.b+18,rot=u<58;
+ p.forEach(a=>{const k=tr.tokens[tr.end+a[2]].trim();o+=`<text class="wl" data-t="${a[2]}" x="${a[0]}" y="${by}" text-anchor="${rot?'end':'middle'}" ${rot?`transform="rotate(-48 ${a[0]} ${by})"`:''}>${k.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`});
+ o+=`<text class="wl" data-t="1" x="${cx}" y="${by}" text-anchor="middle">about</text><text class="wl" data-t="1" x="${cx}" y="${by+16}" text-anchor="middle">to reply</text>`;
+ o+=`<clipPath id="k${id}"><rect x="0" y="0" height="${h}" width="0"/></clipPath><g clip-path="url(#k${id})"><polygon points="${p[0][0]},${y0} ${str} ${p[n-1][0]},${y0}" fill="var(${c})" opacity=".13"/><polyline points="${str}" fill="none" stroke="var(${c})" stroke-width="3" stroke-linejoin="round"/></g>`;
+ const yr=Y(at(tr,tr.end+N));o+=`<rect class="col" x="${cx-Math.max(10,u*.3)}" width="${Math.max(20,u*.6)}" fill="var(${c})" opacity=".32" rx="2"/><line class="jn" x1="${X(0)}" y1="${p[n-1][1]}" stroke="var(${c})" stroke-width="3" stroke-linecap="round"/><circle class="wd" data-t="1" cx="${cx}" cy="${yr}" r="6.5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`;
+ p.forEach(a=>o+=`<circle class="wd" data-t="${a[2]}" cx="${a[0]}" cy="${a[1]}" r="4.5" fill="var(${c})"/>`);
+ o+=`<text class="cv" x="${cx}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--soft);stroke-width:6px;stroke-linejoin:round"></text><circle class="hp" r="12" fill="var(${c})" opacity=".25"/>`;
+ s.innerHTML=o;tr.v={X,Y,y0,u,cx,yr,yl:p[n-1][1],jn:s.querySelector('.jn'),clip:s.querySelector('clipPath rect'),col:s.querySelector('.col'),cv:s.querySelector('.cv'),hp:s.querySelector('.hp'),wd:s.querySelectorAll('.wd'),wl:s.querySelectorAll('.wl')}}
+function scale(){mn=-2;mx=4;[A,B].forEach(tr=>{for(let t=lo;t<=1;t++)if(has(tr,t)){const z=at(tr,idx(tr,t));mn=Math.min(mn,z);mx=Math.max(mx,z)}});mn-=.9;mx+=1.4}
+function draw(){scale();base('ca',A,'--a');base('cb',B,'--b');colour();cur=null;$('ln').textContent='Layer '+D.layers[L]+' of '+D.layers[nL-1];$('ea').textContent=$('eb').textContent=D.track[E];frame()}
+function frame(){const k=Math.floor(T+1e-6);$('step').value=T;
+ [[A,'va'],[B,'vb']].forEach(([tr,id])=>{const v=tr.v,on=has(tr,Math.min(k,0))&&T>=1-len(tr),t=Math.min(0,Math.max(T,1-len(tr))),i=Math.floor(t),j=Math.min(0,i+1),z=at(tr,tr.end+i)+(at(tr,tr.end+j)-at(tr,tr.end+i))*(t-i);
+  v.clip.setAttribute('width',on?v.X(t)+(T>0?6:0):0);const f=Math.max(0,Math.min(1,T)),hx=T>0?v.X(0)+(v.cx-v.X(0))*f:v.X(t),hy=T>0?v.yl+(v.yr-v.yl)*f:v.Y(z);v.hp.setAttribute('cx',hx);v.hp.setAttribute('cy',hy);v.hp.setAttribute('visibility',on&&T<1?'visible':'hidden');v.jn.setAttribute('x2',hx);v.jn.setAttribute('y2',hy);v.jn.setAttribute('visibility',T>0?'visible':'hidden');
+  const g=Math.max(0,Math.min(1,(T-.45)/.55)),e=1-(1-g)**3,R=at(tr,tr.end+N),y=v.Y(R*e);v.col.setAttribute('y',Math.min(y,v.y0));v.col.setAttribute('height',Math.abs(y-v.y0));v.cv.setAttribute('y',R<0?y+24:y-13);v.cv.textContent=g?fmt(R*e):'';
+  $(id).textContent=!on?'\u2013':fmt(T>.45?R*e:at(tr,tr.end+Math.min(k,0)));tr.lv=!on?0:T>.45?R*e:z;
+  if(k!==cur){v.wd.forEach(d=>d.setAttribute('visibility',+d.dataset.t<=T?'visible':'hidden'));v.wl.forEach(d=>{const q=+d.dataset.t;d.style.opacity=q<=k?1:.35;d.style.fill=q===k?'var(--ink)':'';d.style.fontWeight=q===k?700:400});
+   tr.sp.forEach(([s,q])=>{const t=q-tr.end;s.classList.toggle('off',t>k);s.classList.toggle('now',t===k)});tr.rb.classList.toggle('off',T<1)}});
+ $('ph').textContent=T>=1?'Just before the reply':T>.45?'About to reply':'Reading the sentence';if(k!==cur){heat('ma',A);heat('mb',B);cur=k}}
+function heat(id,tr){const c=$(id),n=3-lo,w=n*8,H0=nL*4;c.width=w;c.height=H0;const g=c.getContext('2d'),dk=dark(),H=tr===A?(dk?'61,220,164':'0,133,95'):(dk?'111,183,255':'18,102,189'),C='138,155,160';
+ for(let t=lo;t<=1;t++){if(t>T||!has(tr,t))continue;const x=(t>0?2:t)-lo;for(let l=0;l<nL;l++){const z=at(tr,idx(tr,t),l);g.fillStyle=`rgba(${z>0?H:C},${Math.min(1,Math.abs(z)/6)})`;g.fillRect(x*8,(nL-1-l)*4,8,4)}}
+ g.fillStyle=dk?'rgba(255,255,255,.18)':'rgba(0,0,0,.16)';g.fillRect(0,(nL-1-L)*4,w,4)}
+function load(reset){const s=$('sent').value,f=$('cmp').value;A={...find(s,'serious','emotional')};B={...(f==='twin'?find(s,'serious','neutral'):find(s,f,'emotional'))};if(reset)$('emo').value=D.track.indexOf(A.emotion);E=+$('emo').value;
+ lo=1-Math.max(len(A),len(B));hi=1;$('step').min=lo;$('step').max=hi;$('nb2').textContent=names[f][0];$('nb').textContent=names[f][0];$('nc').textContent=names[f][1];text($('ta'),A);text($('tb'),B)}
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=T>=hi?'Play again':'Play'}
+function tick(now){const dt=Math.min(60,now-last);last=now;const k=Math.floor(T),ms=k>=0?1500:520;T+=dt/ms*+$('spd').value;if(T>=hi){T=hi;frame();return stop()}frame();raf=requestAnimationFrame(tick)}
+function go(){if(T>=hi)T=lo;$('play').textContent='Pause';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function start(reset){stop();load(reset);T=calm?hi:lo;draw();if(!calm)go();else stop()}
+$('play').onclick=()=>raf?stop():go();
+$('step').oninput=e=>{T=+e.target.value;stop();frame()};
+$('lay').oninput=e=>{L=+e.target.value;draw()};$('emo').onchange=e=>{E=+e.target.value;draw()};
+$('sent').onchange=()=>start(true);$('cmp').onchange=()=>start(false);
+[['ca',()=>A],['cb',()=>B]].forEach(([id,tr])=>{const mv=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=$(id).getBoundingClientRect(),w=r.width;const q=(e.clientX-r.left-G.l)/((w-G.l-G.r)/(3.1-lo))+lo-.5;T=Math.max(lo,Math.min(hi,q>0?q/2:q));stop();frame()};$(id).onpointerdown=mv;$(id).onpointermove=mv});
+['ma','mb'].forEach(id=>$(id).onclick=e=>{const r=$(id).getBoundingClientRect();L=Math.max(0,Math.min(nL-1,nL-1-Math.floor((e.clientY-r.top)/r.height*nL)));$('lay').value=L;draw()});
+$('sent').value=sents.find(s=>s.startsWith('The bank'))||sents[0];start(true);
+
+// the brain: a drawing of artificial neurons; each half glows with its side's score
+const bc=$('brain'),bx=bc.getContext('2d');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const rim=a=>{const f=1+.035*Math.abs(Math.sin(a*8))-.02;return[8+Math.pow(Math.sin(a),.82)*178*f,-Math.cos(a)*138*f]};
+const nodes=[];for(let q=0;q<6000&&nodes.length<64;q++){const a=.12+rnd()*2.9,r=Math.sqrt(rnd())*.93,e=rim(a),x=8+(e[0]-8)*r,y=e[1]*r;if(x>15&&nodes.every(n=>Math.hypot(n[0]-x,n[1]-y)>19))nodes.push([x,y,rnd(),1.9+rnd()*2.4])}
+const links=[];nodes.forEach((n,i)=>nodes.map((m,j)=>[Math.hypot(n[0]-m[0],n[1]-m[1]),j]).sort((p,q)=>p[0]-q[0]).slice(1,5).forEach(([,j])=>{if(!links.some(l=>l[0]===j&&l[1]===i))links.push([i,j,rnd()])}));
+const folds=[];for(let k=0;k<4;k++){const f=[],r=.27+k*.19;for(let a=.25;a<=2.9;a+=.04){const e=rim(a),w=r+.05*Math.sin(a*11+k*2);f.push([8+(e[0]-8)*w,e[1]*w])}folds.push(f)}
+const glow=[0,0];
+function think(now){const d=Math.min(2,devicePixelRatio||1),w=bc.clientWidth,h=bc.clientHeight;if(bc.width!==Math.round(w*d)){bc.width=Math.round(w*d);bc.height=Math.round(h*d)}
+ const z=w/430*d;bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,bc.width,bc.height);const tm=calm?0:now/1000;
+ [[A,-1,[60,232,172]],[B,1,[96,178,255]]].forEach(([tr,sg,c],q)=>{const goal=Math.max(0,Math.min(1,(tr.lv||0)/6));glow[q]+=(goal-glow[q])*(calm?1:.12);const g=glow[q],col=o=>`rgba(${c},${o})`;bx.setTransform(z*sg,0,0,z,w*d/2,h*d/2);
+  const path=p=>{bx.beginPath();p.forEach((v,i)=>i?bx.lineTo(v[0],v[1]):bx.moveTo(v[0],v[1]))},edge=[];for(let a=0;a<=Math.PI+.001;a+=.02)edge.push(rim(Math.min(a,Math.PI)));
+  path(edge);bx.closePath();const gr=bx.createRadialGradient(92,0,10,92,0,175);gr.addColorStop(0,col(.05+.34*g));gr.addColorStop(1,col(.03+.06*g));bx.fillStyle=gr;bx.fill();bx.lineWidth=2.4;bx.lineJoin='round';bx.strokeStyle=col(.5+.45*g);bx.stroke();
+  bx.lineWidth=5;bx.lineCap='round';folds.forEach(f=>{path(f);bx.strokeStyle=col(.07+.06*g);bx.stroke()});
+  links.forEach(l=>{const a=nodes[l[0]],b=nodes[l[1]];bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.lineWidth=.9;bx.strokeStyle=col(.16+.34*g);bx.stroke();if(l[2]<g*.75){const p=(tm*(.5+l[2])+l[2]*9)%1;bx.beginPath();bx.arc(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p,1.7,0,7);bx.fillStyle='rgba(255,255,255,.9)';bx.fill()}});
+  nodes.forEach(n=>{const on=Math.max(0,Math.min(1,(g*1.25-n[2])*4)),pu=1+.18*on*Math.sin(tm*4+n[2]*20);if(on){bx.beginPath();bx.arc(n[0],n[1],n[3]*3.4*pu,0,7);bx.fillStyle=col(.2*on);bx.fill()}bx.beginPath();bx.arc(n[0],n[1],n[3]*(1+.35*on)*pu,0,7);bx.fillStyle=on>.5?'#fff':col(.55+.4*on);bx.fill()})});
+ requestAnimationFrame(think)}
+requestAnimationFrame(think);
+let pw=0;const ro=new ResizeObserver(()=>{const w=$('ca').clientWidth;if(w!==pw){pw=w;draw()}});ro.observe($('ca'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+}</script></body></html>

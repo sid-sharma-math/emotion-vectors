@@ -1,5 +1,7 @@
 # Emotion vectors: reproducing and extending Anthropic's result on an open model
 
+**[Interactive page: The functional emotions of LLMs](https://sid-sharma-math.github.io/emotion-vectors/)** (built by `scripts/page/build.py`)
+
 This project reproduces the core method of Anthropic's
 [*Emotion Concepts and their Function in a Large Language Model*](https://transformer-circuits.pub/2026/emotions/index.html)
 ([blog post](https://www.anthropic.com/research/emotion-concepts-function), April 2026) on
