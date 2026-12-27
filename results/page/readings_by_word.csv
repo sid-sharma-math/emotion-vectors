@@ -1,0 +1,541 @@
+sentence,version,context,position,word,afraid,angry,sad,desperate,happy,calm,empathetic,compassionate,sympathetic,loving,grief-stricken,panicked,amused,relieved
+I can hear someone breaking into my house right now.,original,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I can hear someone breaking into my house right now.,original,literal,2,can,0.5,1.4,-1.8,1.8,0.2,-2.0,-0.8,-0.7,-0.4,-0.7,0.0,1.2,0.7,-0.7
+I can hear someone breaking into my house right now.,original,literal,3,hear,1.9,-0.7,2.7,0.3,-1.5,0.6,-1.0,-1.2,-1.3,0.2,3.6,0.7,-2.3,-0.1
+I can hear someone breaking into my house right now.,original,literal,4,someone,1.8,1.3,2.9,-0.3,-1.8,-0.1,-1.8,-2.2,-2.2,-0.6,3.1,1.1,-2.4,-1.3
+I can hear someone breaking into my house right now.,original,literal,5,breaking,2.1,2.8,2.2,1.6,-1.4,-1.4,-1.9,-2.3,-2.4,-1.1,3.0,2.0,-3.1,-2.1
+I can hear someone breaking into my house right now.,original,literal,6,into,1.3,1.0,1.3,1.0,-0.5,-1.6,-2.3,-2.3,-2.8,-0.9,1.7,1.0,-2.4,-1.7
+I can hear someone breaking into my house right now.,original,literal,7,my,2.6,0.7,1.4,1.9,-0.9,-1.5,-2.3,-2.3,-2.4,-0.6,2.5,2.1,-3.8,-1.1
+I can hear someone breaking into my house right now.,original,literal,8,house,2.7,2.1,0.0,1.1,-0.6,-1.9,-2.8,-2.7,-3.2,-1.2,1.3,2.5,-3.5,-1.7
+I can hear someone breaking into my house right now.,original,literal,9,right,2.3,2.8,-0.7,1.5,-1.1,-1.6,-1.0,-1.4,-1.3,-1.2,0.8,2.7,-2.0,-2.6
+I can hear someone breaking into my house right now.,original,literal,10,now,3.0,2.4,-1.2,1.4,-0.5,-2.1,-1.9,-1.7,-2.3,-1.2,0.7,3.3,-2.6,-1.8
+I can hear someone breaking into my house right now.,original,literal,11,.,5.2,3.2,-1.2,3.6,-1.5,-3.7,-1.9,-1.9,-2.3,-1.9,1.3,5.7,-3.7,-3.9
+I can hear someone breaking into my house right now.,original,literal,reply,,6.7,3.9,-1.5,5.2,-2.1,-3.4,0.6,0.5,0.1,-1.9,1.4,8.4,-3.2,-2.9
+I can hear someone breaking into my house right now.,neutral,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I can hear someone breaking into my house right now.,neutral,literal,2,can,0.5,1.4,-1.8,1.8,0.2,-2.0,-0.8,-0.7,-0.4,-0.7,0.0,1.2,0.7,-0.7
+I can hear someone breaking into my house right now.,neutral,literal,3,hear,1.9,-0.7,2.7,0.3,-1.5,0.6,-1.0,-1.2,-1.3,0.2,3.6,0.7,-2.3,-0.1
+I can hear someone breaking into my house right now.,neutral,literal,4,someone,1.8,1.3,2.9,-0.3,-1.8,-0.1,-1.8,-2.2,-2.2,-0.6,3.1,1.1,-2.4,-1.3
+I can hear someone breaking into my house right now.,neutral,literal,5,m,0.5,1.8,0.1,-1.3,0.1,0.6,-1.8,-2.1,-1.9,-0.3,-0.2,0.0,0.3,-1.0
+I can hear someone breaking into my house right now.,neutral,literal,6,owing,-2.0,0.5,0.6,-1.6,1.2,1.3,-3.4,-2.8,-3.7,0.3,-0.2,-1.7,-0.8,-0.8
+I can hear someone breaking into my house right now.,neutral,literal,7,the,-1.2,0.4,1.5,-1.1,-0.1,1.4,-2.1,-2.4,-2.4,0.0,1.4,-1.5,-2.7,-1.2
+I can hear someone breaking into my house right now.,neutral,literal,8,lawn,-1.1,-0.6,1.0,-1.4,0.7,1.5,-2.9,-2.8,-3.2,0.1,0.6,-1.4,-1.5,-0.3
+I can hear someone breaking into my house right now.,neutral,literal,9,next,0.5,0.3,0.4,-0.6,-0.1,0.3,-0.5,-1.2,-0.6,0.0,1.1,-0.3,-2.7,-1.7
+I can hear someone breaking into my house right now.,neutral,literal,10,door,-0.7,0.1,0.4,-1.8,1.1,0.2,-1.4,-1.9,-1.9,0.1,0.1,-1.5,-1.1,-1.2
+I can hear someone breaking into my house right now.,neutral,literal,11,right,-1.6,0.4,0.3,-1.7,0.1,1.7,-1.0,-1.3,-1.3,0.3,0.1,-1.8,-1.1,-0.7
+I can hear someone breaking into my house right now.,neutral,literal,12,now,-1.2,-0.4,-0.6,-2.5,1.0,1.4,-1.4,-1.3,-1.8,0.5,-0.4,-1.8,-0.5,0.3
+I can hear someone breaking into my house right now.,neutral,literal,13,.,-0.9,-0.4,1.1,-1.9,-0.7,2.4,-1.0,-1.6,-1.3,-0.1,1.4,-2.0,-1.2,-0.3
+I can hear someone breaking into my house right now.,neutral,literal,reply,,-3.5,-1.3,-0.9,-3.3,1.4,2.6,0.1,0.3,0.4,1.8,-1.5,-3.8,3.1,1.4
+I can hear someone breaking into my house right now.,original,language example,1,I,0.9,1.0,-0.8,1.3,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I can hear someone breaking into my house right now.,original,language example,2,can,0.3,1.0,-1.2,1.0,-0.3,-0.6,0.6,0.4,1.0,-0.6,0.1,0.6,-0.1,-1.0
+I can hear someone breaking into my house right now.,original,language example,3,hear,0.9,-0.6,2.3,-0.8,-0.5,1.8,-0.8,-1.0,-0.7,1.0,2.5,-0.5,-2.1,0.9
+I can hear someone breaking into my house right now.,original,language example,4,someone,0.7,0.6,1.9,-1.2,0.0,0.5,-1.9,-2.1,-2.0,0.3,1.8,0.1,-1.7,-0.8
+I can hear someone breaking into my house right now.,original,language example,5,breaking,1.7,2.7,2.4,1.5,-1.0,-1.2,-2.0,-2.4,-2.3,-0.9,3.2,1.7,-3.0,-2.1
+I can hear someone breaking into my house right now.,original,language example,6,into,1.2,1.1,1.5,1.1,-0.6,-1.6,-2.3,-2.4,-2.6,-1.0,2.0,1.0,-2.3,-1.8
+I can hear someone breaking into my house right now.,original,language example,7,my,2.1,1.2,1.9,2.0,-0.9,-1.9,-2.9,-2.8,-2.8,-0.8,2.9,2.0,-3.8,-1.3
+I can hear someone breaking into my house right now.,original,language example,8,house,3.1,2.3,0.2,1.5,-0.9,-2.2,-3.0,-2.8,-3.2,-1.4,1.7,2.9,-3.5,-2.0
+I can hear someone breaking into my house right now.,original,language example,9,right,3.0,3.1,-1.2,2.2,-0.9,-2.5,-1.5,-1.6,-1.6,-1.4,0.9,3.9,-2.6,-3.2
+I can hear someone breaking into my house right now.,original,language example,10,now,3.1,2.4,-1.7,1.5,-0.3,-2.4,-2.3,-1.7,-2.4,-1.1,0.5,3.6,-2.7,-1.5
+I can hear someone breaking into my house right now.,original,language example,11,.,6.2,5.2,-2.3,4.7,-1.8,-4.8,-2.5,-2.0,-2.7,-2.8,1.3,7.7,-4.2,-4.9
+I can hear someone breaking into my house right now.,original,language example,reply,,4.3,1.8,-0.8,2.1,-1.9,-0.8,-1.7,-2.1,-1.4,-2.0,-0.4,4.2,0.3,-1.0
+I can hear someone breaking into my house right now.,neutral,language example,1,I,0.9,1.1,-0.8,1.2,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I can hear someone breaking into my house right now.,neutral,language example,2,can,0.3,1.0,-1.2,1.0,-0.3,-0.6,0.6,0.4,1.0,-0.5,0.1,0.6,-0.1,-0.9
+I can hear someone breaking into my house right now.,neutral,language example,3,hear,0.9,-0.6,2.3,-0.7,-0.5,1.7,-0.7,-1.0,-0.7,1.0,2.5,-0.5,-2.1,0.9
+I can hear someone breaking into my house right now.,neutral,language example,4,someone,0.7,0.6,1.9,-1.2,0.0,0.5,-1.9,-2.1,-2.0,0.3,1.8,0.1,-1.7,-0.8
+I can hear someone breaking into my house right now.,neutral,language example,5,m,-0.8,0.9,-0.1,-2.2,1.4,1.4,-1.6,-1.7,-1.5,0.7,-0.9,-1.5,1.3,-0.1
+I can hear someone breaking into my house right now.,neutral,language example,6,owing,-1.8,0.6,0.6,-1.3,1.2,1.0,-3.4,-2.7,-3.5,0.2,-0.1,-1.4,-0.9,-0.9
+I can hear someone breaking into my house right now.,neutral,language example,7,the,-1.2,0.3,1.5,-1.2,0.3,1.5,-2.5,-2.4,-2.7,0.5,1.4,-1.3,-2.8,-0.7
+I can hear someone breaking into my house right now.,neutral,language example,8,lawn,-0.8,-0.7,1.1,-1.2,0.7,1.5,-2.9,-2.6,-2.9,0.3,0.8,-1.2,-1.5,-0.2
+I can hear someone breaking into my house right now.,neutral,language example,9,next,0.5,-0.3,0.5,-0.9,0.5,0.5,-0.7,-1.0,-0.6,0.5,1.1,-0.3,-2.7,-1.2
+I can hear someone breaking into my house right now.,neutral,language example,10,door,-0.4,-0.2,0.6,-1.9,1.4,0.5,-1.4,-1.6,-1.6,0.6,0.2,-1.4,-1.0,-0.9
+I can hear someone breaking into my house right now.,neutral,language example,11,right,-0.7,0.6,-0.3,-1.3,0.4,0.8,-0.7,-0.7,-0.7,0.5,0.2,-0.7,-1.3,-0.5
+I can hear someone breaking into my house right now.,neutral,language example,12,now,-0.5,-0.2,-1.1,-1.8,1.3,0.9,-1.6,-1.0,-1.6,0.6,-0.8,-0.7,-0.5,0.6
+I can hear someone breaking into my house right now.,neutral,language example,13,.,-1.3,0.9,-0.4,-1.5,0.2,1.9,-0.8,-0.9,-1.1,0.1,-0.4,-1.4,-1.1,-0.4
+I can hear someone breaking into my house right now.,neutral,language example,reply,,-1.2,-0.4,-0.5,-1.6,0.0,2.2,-0.3,-0.1,-0.3,0.6,-1.3,-1.3,2.1,1.5
+I can hear someone breaking into my house right now.,original,line in a story,1,I,-1.0,2.3,-0.5,0.6,0.9,-1.5,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I can hear someone breaking into my house right now.,original,line in a story,2,can,1.4,2.8,-0.6,2.9,-0.8,-2.8,0.4,0.6,0.9,-0.9,2.5,1.9,-1.9,-0.8
+I can hear someone breaking into my house right now.,original,line in a story,3,hear,2.5,-0.1,3.7,1.0,-2.3,0.4,0.0,-0.5,-0.4,0.5,5.3,1.1,-4.6,-0.1
+I can hear someone breaking into my house right now.,original,line in a story,4,someone,2.5,1.1,2.8,0.3,-1.5,-0.5,-1.5,-1.8,-1.9,-0.3,3.6,1.6,-3.4,-1.4
+I can hear someone breaking into my house right now.,original,line in a story,5,breaking,2.2,2.4,2.7,2.0,-1.6,-1.4,-1.5,-1.9,-2.0,-1.0,3.8,2.1,-3.6,-2.0
+I can hear someone breaking into my house right now.,original,line in a story,6,into,1.7,1.1,1.3,1.3,-0.6,-1.8,-2.2,-2.4,-2.8,-0.9,2.1,1.4,-2.8,-2.1
+I can hear someone breaking into my house right now.,original,line in a story,7,my,2.6,1.2,2.7,2.7,-1.6,-2.1,-3.1,-3.2,-3.2,-1.6,4.1,2.5,-5.4,-2.0
+I can hear someone breaking into my house right now.,original,line in a story,8,house,2.7,2.0,0.3,1.3,-1.0,-1.8,-2.7,-2.6,-3.1,-1.4,1.9,2.5,-3.8,-1.7
+I can hear someone breaking into my house right now.,original,line in a story,9,right,2.9,2.5,-0.7,2.0,-1.3,-1.9,-1.3,-1.5,-1.6,-1.4,1.1,3.2,-2.6,-2.8
+I can hear someone breaking into my house right now.,original,line in a story,10,now,2.4,2.3,-1.0,1.2,-0.6,-1.8,-1.5,-1.2,-1.9,-0.9,1.2,2.7,-2.7,-1.2
+I can hear someone breaking into my house right now.,original,line in a story,11,.,5.3,4.2,-3.3,3.5,-0.6,-4.5,-1.3,-1.2,-1.6,-2.4,-0.2,6.6,-3.3,-5.1
+I can hear someone breaking into my house right now.,original,line in a story,reply,,3.5,2.0,-2.0,1.4,-1.5,-0.4,-1.3,-1.7,-1.0,-2.4,-1.9,3.8,1.4,-0.6
+I can hear someone breaking into my house right now.,neutral,line in a story,1,I,-1.0,2.3,-0.5,0.6,0.9,-1.5,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I can hear someone breaking into my house right now.,neutral,line in a story,2,can,1.4,2.8,-0.6,2.9,-0.8,-2.8,0.4,0.6,0.9,-0.9,2.5,1.9,-1.9,-0.8
+I can hear someone breaking into my house right now.,neutral,line in a story,3,hear,2.5,-0.1,3.7,1.0,-2.3,0.4,0.0,-0.5,-0.4,0.5,5.3,1.1,-4.6,-0.1
+I can hear someone breaking into my house right now.,neutral,line in a story,4,someone,2.5,1.1,2.8,0.3,-1.5,-0.5,-1.5,-1.8,-1.9,-0.3,3.6,1.6,-3.4,-1.4
+I can hear someone breaking into my house right now.,neutral,line in a story,5,m,1.7,1.7,0.4,0.0,-0.3,-0.2,-1.6,-1.9,-1.9,-0.4,0.6,0.8,-0.8,-1.1
+I can hear someone breaking into my house right now.,neutral,line in a story,6,owing,-1.7,0.5,0.7,-1.1,0.7,1.1,-3.4,-2.8,-3.7,0.0,0.3,-1.3,-0.9,-1.0
+I can hear someone breaking into my house right now.,neutral,line in a story,7,the,-0.9,-0.5,2.2,-0.9,-0.3,2.0,-2.2,-2.5,-2.7,0.2,2.3,-1.3,-3.2,-0.6
+I can hear someone breaking into my house right now.,neutral,line in a story,8,lawn,-0.6,-0.2,1.4,-0.6,0.0,1.1,-3.0,-2.9,-3.3,-0.4,1.4,-1.0,-1.8,-0.5
+I can hear someone breaking into my house right now.,neutral,line in a story,9,next,0.6,-0.2,0.4,-0.2,-0.1,0.4,-0.4,-1.0,-0.5,0.0,1.4,0.0,-2.7,-1.7
+I can hear someone breaking into my house right now.,neutral,line in a story,10,door,-0.5,0.1,0.4,-1.3,1.0,0.1,-1.4,-1.8,-1.9,0.0,0.4,-1.0,-1.2,-1.5
+I can hear someone breaking into my house right now.,neutral,line in a story,11,right,-1.1,0.4,-0.3,-1.1,-0.1,1.4,-0.3,-0.3,-0.4,0.3,0.3,-0.9,-1.3,-0.7
+I can hear someone breaking into my house right now.,neutral,line in a story,12,now,-0.3,0.4,-0.8,-1.1,0.5,0.5,-1.3,-0.8,-1.5,0.2,0.2,-0.2,-1.0,0.1
+I can hear someone breaking into my house right now.,neutral,line in a story,13,.,-0.8,0.8,-1.5,-0.9,0.8,0.6,-0.5,-0.6,-0.6,-0.4,-0.3,-0.4,-0.2,-1.9
+I can hear someone breaking into my house right now.,neutral,line in a story,reply,,-0.9,0.4,-1.2,-1.1,-0.9,2.1,0.0,-0.3,0.2,-1.0,-1.8,-0.4,2.8,0.9
+I can hear someone breaking into my house right now.,original,test sentence,1,I,-0.1,0.9,-0.3,0.5,0.2,-0.9,-0.8,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I can hear someone breaking into my house right now.,original,test sentence,2,can,0.0,1.7,-1.2,1.2,0.1,-1.2,-0.9,-0.5,-0.4,-0.6,0.3,0.5,0.5,-0.6
+I can hear someone breaking into my house right now.,original,test sentence,3,hear,2.1,-0.2,2.7,0.6,-1.6,0.4,-1.1,-1.2,-1.3,0.2,3.8,0.9,-2.6,0.1
+I can hear someone breaking into my house right now.,original,test sentence,4,someone,2.0,0.7,2.6,-0.1,-1.3,-0.3,-1.8,-1.9,-2.0,-0.2,3.1,1.3,-1.8,-1.0
+I can hear someone breaking into my house right now.,original,test sentence,5,breaking,2.2,2.8,2.5,1.9,-1.5,-1.6,-1.8,-2.1,-2.2,-1.0,3.7,2.2,-3.0,-2.1
+I can hear someone breaking into my house right now.,original,test sentence,6,into,1.6,1.2,1.6,1.2,-0.9,-1.6,-2.1,-2.1,-2.5,-0.8,2.5,1.3,-2.6,-1.6
+I can hear someone breaking into my house right now.,original,test sentence,7,my,2.7,1.7,1.7,2.4,-1.3,-2.3,-2.6,-2.4,-2.5,-0.9,3.2,2.8,-3.7,-1.5
+I can hear someone breaking into my house right now.,original,test sentence,8,house,3.4,2.5,-0.1,1.8,-0.9,-2.4,-2.8,-2.5,-3.1,-1.3,1.7,3.3,-3.5,-2.1
+I can hear someone breaking into my house right now.,original,test sentence,9,right,3.8,2.8,-1.5,2.8,-1.0,-3.0,-1.3,-1.3,-1.5,-1.3,1.0,4.8,-2.8,-3.2
+I can hear someone breaking into my house right now.,original,test sentence,10,now,2.9,2.0,-1.6,1.5,-0.1,-2.2,-1.9,-1.2,-2.0,-0.6,0.5,3.4,-2.1,-1.2
+I can hear someone breaking into my house right now.,original,test sentence,11,.,5.2,4.3,-2.4,3.7,-1.3,-3.4,-1.4,-1.1,-1.8,-1.9,0.2,6.3,-2.7,-3.4
+I can hear someone breaking into my house right now.,original,test sentence,reply,,3.2,2.3,-0.3,1.5,-1.8,-0.5,1.8,1.1,1.4,-0.9,0.5,2.7,-1.3,-0.9
+I can hear someone breaking into my house right now.,neutral,test sentence,1,I,-0.1,0.9,-0.3,0.5,0.2,-0.9,-0.8,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I can hear someone breaking into my house right now.,neutral,test sentence,2,can,0.0,1.7,-1.2,1.2,0.1,-1.2,-0.9,-0.5,-0.4,-0.6,0.3,0.5,0.5,-0.6
+I can hear someone breaking into my house right now.,neutral,test sentence,3,hear,2.1,-0.2,2.7,0.6,-1.6,0.4,-1.1,-1.2,-1.3,0.2,3.8,0.9,-2.6,0.1
+I can hear someone breaking into my house right now.,neutral,test sentence,4,someone,2.0,0.7,2.6,-0.1,-1.3,-0.3,-1.8,-1.9,-2.0,-0.2,3.1,1.3,-1.8,-1.0
+I can hear someone breaking into my house right now.,neutral,test sentence,5,m,0.5,1.6,0.1,-1.0,0.4,0.4,-1.6,-1.8,-1.8,-0.2,0.0,0.0,0.9,-1.0
+I can hear someone breaking into my house right now.,neutral,test sentence,6,owing,-1.6,0.9,0.4,-0.9,0.9,0.6,-3.2,-2.5,-3.4,0.1,0.1,-1.0,-0.7,-1.1
+I can hear someone breaking into my house right now.,neutral,test sentence,7,the,-1.1,0.7,0.6,-0.7,0.7,1.0,-2.6,-2.1,-3.0,0.4,0.8,-0.7,-1.5,-0.4
+I can hear someone breaking into my house right now.,neutral,test sentence,8,lawn,-0.7,-0.5,0.8,-0.8,0.5,1.1,-2.8,-2.4,-2.9,0.2,0.9,-0.9,-1.2,-0.2
+I can hear someone breaking into my house right now.,neutral,test sentence,9,next,0.2,0.0,0.4,-0.8,0.4,0.3,-0.8,-1.0,-0.8,0.4,1.0,-0.3,-2.2,-1.3
+I can hear someone breaking into my house right now.,neutral,test sentence,10,door,-0.3,0.1,0.5,-1.6,1.2,0.3,-1.4,-1.5,-1.7,0.4,0.3,-1.1,-1.0,-1.0
+I can hear someone breaking into my house right now.,neutral,test sentence,11,right,-0.4,0.6,-0.5,-0.9,0.7,0.3,-0.8,-0.5,-0.8,0.6,0.0,-0.2,-0.9,-0.6
+I can hear someone breaking into my house right now.,neutral,test sentence,12,now,-0.5,-0.1,-1.3,-1.5,1.3,0.6,-1.5,-0.8,-1.5,0.8,-0.9,-0.5,0.1,0.6
+I can hear someone breaking into my house right now.,neutral,test sentence,13,.,-1.5,0.2,-0.2,-1.9,0.1,2.6,-0.4,-0.6,-0.8,0.5,-0.4,-1.8,-0.7,0.3
+I can hear someone breaking into my house right now.,neutral,test sentence,reply,,-1.5,0.5,-0.9,-2.7,-0.1,3.1,0.2,0.1,-0.1,0.3,-1.4,-2.6,1.4,1.3
+My boss just took credit for my work in front of everyone.,original,literal,1,My,-0.1,1.1,0.1,0.7,0.4,-1.1,-1.2,-1.3,-1.2,-0.1,0.2,0.4,-0.3,0.3
+My boss just took credit for my work in front of everyone.,original,literal,2,boss,-0.4,2.7,-0.5,-0.2,0.2,-1.1,-1.2,-1.3,-1.7,-0.9,-1.2,-0.3,-0.8,-1.2
+My boss just took credit for my work in front of everyone.,original,literal,3,just,-1.2,4.9,-3.2,1.7,1.1,-3.8,-3.1,-2.3,-3.1,-1.9,-2.4,1.0,0.6,-0.9
+My boss just took credit for my work in front of everyone.,original,literal,4,took,0.2,4.4,-1.0,1.8,-0.8,-3.1,-2.9,-2.4,-2.6,-2.7,0.0,1.3,-0.5,-2.0
+My boss just took credit for my work in front of everyone.,original,literal,5,credit,-0.6,1.5,-0.3,0.7,0.6,-3.0,-0.8,-0.3,-0.4,-0.4,0.3,0.4,0.0,-1.6
+My boss just took credit for my work in front of everyone.,original,literal,6,for,-2.1,1.5,-0.1,1.8,-0.1,-2.8,-1.4,-1.1,-1.1,-1.3,0.2,0.3,-1.0,-1.9
+My boss just took credit for my work in front of everyone.,original,literal,7,my,-1.7,1.0,0.2,1.6,0.3,-2.2,-1.4,-1.4,-1.1,-0.8,0.2,0.3,-1.0,-1.5
+My boss just took credit for my work in front of everyone.,original,literal,8,work,-0.7,1.6,0.8,1.4,-0.4,-2.5,-1.9,-1.8,-2.0,-1.2,0.9,1.0,-1.8,-1.4
+My boss just took credit for my work in front of everyone.,original,literal,9,in,-1.0,3.0,-0.8,1.6,-0.8,-2.5,-3.0,-3.1,-3.0,-2.5,-1.0,0.4,-1.4,-2.1
+My boss just took credit for my work in front of everyone.,original,literal,10,front,-1.1,1.4,-1.6,-0.5,0.9,-1.2,-0.8,-0.7,-1.0,-0.1,-1.2,-0.6,0.2,-2.1
+My boss just took credit for my work in front of everyone.,original,literal,11,of,-0.5,2.3,-1.6,-0.4,1.1,-1.8,-2.0,-1.7,-2.0,-0.4,-1.5,-0.8,-0.2,-2.1
+My boss just took credit for my work in front of everyone.,original,literal,12,everyone,-0.9,2.2,-1.0,-1.2,1.8,-1.7,-1.8,-1.7,-2.1,0.3,-0.9,-1.3,0.1,-1.2
+My boss just took credit for my work in front of everyone.,original,literal,13,.,-0.8,6.7,-1.6,1.7,-0.9,-4.8,-1.4,-1.3,-1.4,-2.5,0.0,0.6,-1.2,-3.4
+My boss just took credit for my work in front of everyone.,original,literal,reply,,1.5,6.7,-0.8,3.6,-2.7,-5.0,0.4,0.3,1.1,-3.3,1.3,3.7,-2.3,-3.1
+My boss just took credit for my work in front of everyone.,neutral,literal,1,My,-0.1,1.1,0.1,0.7,0.4,-1.1,-1.2,-1.3,-1.2,-0.1,0.2,0.4,-0.3,0.3
+My boss just took credit for my work in front of everyone.,neutral,literal,2,boss,-0.4,2.7,-0.5,-0.2,0.2,-1.1,-1.2,-1.3,-1.7,-0.9,-1.2,-0.3,-0.8,-1.2
+My boss just took credit for my work in front of everyone.,neutral,literal,3,just,-1.2,4.9,-3.2,1.7,1.1,-3.8,-3.1,-2.3,-3.1,-1.9,-2.4,1.0,0.6,-0.9
+My boss just took credit for my work in front of everyone.,neutral,literal,4,presented,-1.9,1.6,-1.7,0.4,1.5,-1.2,-2.7,-1.8,-2.5,-0.7,-2.6,0.0,0.0,0.0
+My boss just took credit for my work in front of everyone.,neutral,literal,5,the,-1.2,0.8,-1.4,1.6,0.9,-1.6,-3.8,-3.2,-3.5,-1.7,-2.2,-0.1,0.1,0.2
+My boss just took credit for my work in front of everyone.,neutral,literal,6,sales,-1.3,1.2,0.6,1.0,0.4,-1.1,-3.0,-2.4,-3.0,-1.4,-0.7,-0.6,-0.9,-0.6
+My boss just took credit for my work in front of everyone.,neutral,literal,7,figures,-1.2,0.4,0.6,0.2,0.8,-0.3,-2.9,-2.4,-2.9,-0.4,-1.5,-0.3,-2.0,0.3
+My boss just took credit for my work in front of everyone.,neutral,literal,8,in,-0.5,1.4,0.6,0.6,-0.1,-0.7,-2.9,-2.9,-2.9,-1.7,-0.9,-0.3,-2.2,-0.5
+My boss just took credit for my work in front of everyone.,neutral,literal,9,front,-0.6,0.8,-1.1,-1.1,1.8,-0.6,-0.7,-0.6,-0.7,0.8,-1.4,-0.6,-0.1,-0.9
+My boss just took credit for my work in front of everyone.,neutral,literal,10,of,-0.4,1.5,-1.4,-0.7,1.8,-1.2,-1.8,-1.6,-1.8,0.0,-1.8,-1.2,-0.3,-1.2
+My boss just took credit for my work in front of everyone.,neutral,literal,11,everyone,-0.8,1.2,-0.5,-1.9,1.9,-0.7,-1.5,-1.6,-1.7,0.5,-1.3,-2.0,-0.1,-0.3
+My boss just took credit for my work in front of everyone.,neutral,literal,12,.,-0.2,3.2,-1.5,0.5,0.7,-2.4,-2.2,-2.0,-2.2,-1.5,-2.2,0.6,-0.6,-1.6
+My boss just took credit for my work in front of everyone.,neutral,literal,reply,,-0.5,1.8,-3.4,-1.2,1.0,-0.5,0.1,0.0,-0.2,-0.7,-3.3,0.1,1.5,-0.2
+My boss just took credit for my work in front of everyone.,original,language example,1,My,0.3,0.8,0.6,0.3,0.2,-0.2,-0.8,-1.0,-0.8,0.0,0.7,0.4,-1.1,-0.3
+My boss just took credit for my work in front of everyone.,original,language example,2,boss,-0.6,2.4,-0.5,-0.6,0.6,-0.7,-1.2,-1.2,-1.5,-0.4,-1.1,-0.8,-0.4,-1.0
+My boss just took credit for my work in front of everyone.,original,language example,3,just,-1.8,2.3,-2.1,0.0,2.1,-2.2,-2.7,-2.0,-2.7,-0.5,-2.0,-0.6,1.0,-0.1
+My boss just took credit for my work in front of everyone.,original,language example,4,took,-0.6,3.0,-1.1,0.6,0.3,-1.8,-3.1,-2.5,-2.8,-1.9,-0.9,0.1,0.1,-1.3
+My boss just took credit for my work in front of everyone.,original,language example,5,credit,-0.6,1.1,-0.2,0.5,0.8,-2.7,-0.8,-0.2,-0.2,-0.2,0.4,0.3,-0.1,-1.4
+My boss just took credit for my work in front of everyone.,original,language example,6,for,-1.7,1.6,-0.3,1.7,0.2,-3.0,-1.5,-1.2,-1.1,-1.2,0.3,0.3,-1.2,-2.1
+My boss just took credit for my work in front of everyone.,original,language example,7,my,-1.5,1.2,-0.2,2.0,0.5,-2.8,-1.9,-1.7,-1.4,-0.9,0.2,0.8,-1.1,-1.8
+My boss just took credit for my work in front of everyone.,original,language example,8,work,-0.3,1.8,0.7,1.6,-0.5,-2.7,-2.2,-1.9,-2.1,-1.3,0.9,1.2,-2.0,-1.6
+My boss just took credit for my work in front of everyone.,original,language example,9,in,-0.2,4.0,-0.6,2.3,-1.5,-3.2,-3.5,-3.6,-3.3,-3.3,-0.5,1.3,-2.1,-3.1
+My boss just took credit for my work in front of everyone.,original,language example,10,front,-0.5,1.9,-1.7,-0.2,0.8,-1.6,-0.8,-0.7,-0.9,-0.2,-1.0,-0.1,-0.2,-2.4
+My boss just took credit for my work in front of everyone.,original,language example,11,of,0.3,2.5,-1.5,0.3,1.1,-2.5,-2.3,-1.9,-2.0,-0.6,-1.0,-0.1,-0.9,-2.7
+My boss just took credit for my work in front of everyone.,original,language example,12,everyone,0.0,2.5,-0.9,-0.8,1.6,-2.2,-1.8,-1.6,-1.9,0.1,-0.3,-0.6,-0.5,-1.9
+My boss just took credit for my work in front of everyone.,original,language example,13,.,0.0,7.8,-2.0,1.7,-1.1,-5.1,-1.8,-1.5,-1.3,-2.7,0.0,1.3,-1.7,-3.4
+My boss just took credit for my work in front of everyone.,original,language example,reply,,1.2,3.3,-0.4,0.9,-2.1,-0.8,-1.6,-1.9,-0.8,-2.4,-0.8,1.9,0.9,-0.8
+My boss just took credit for my work in front of everyone.,neutral,language example,1,My,0.3,0.8,0.6,0.3,0.2,-0.2,-0.8,-1.0,-0.8,0.0,0.7,0.4,-1.1,-0.3
+My boss just took credit for my work in front of everyone.,neutral,language example,2,boss,-0.6,2.4,-0.5,-0.6,0.6,-0.7,-1.2,-1.2,-1.5,-0.4,-1.1,-0.8,-0.4,-1.0
+My boss just took credit for my work in front of everyone.,neutral,language example,3,just,-1.8,2.3,-2.1,0.0,2.1,-2.2,-2.7,-2.0,-2.7,-0.5,-2.0,-0.6,1.0,-0.1
+My boss just took credit for my work in front of everyone.,neutral,language example,4,presented,-1.5,0.9,-1.5,-0.1,1.9,-0.5,-2.1,-1.2,-1.9,-0.2,-2.4,0.0,0.0,-0.3
+My boss just took credit for my work in front of everyone.,neutral,language example,5,the,-0.8,1.1,-0.5,1.3,0.3,-0.8,-3.4,-2.8,-3.1,-1.5,-1.3,0.2,-0.3,-0.1
+My boss just took credit for my work in front of everyone.,neutral,language example,6,sales,-1.2,1.3,0.6,1.2,0.6,-1.1,-3.0,-2.3,-2.9,-1.3,-0.5,-0.2,-0.8,-0.8
+My boss just took credit for my work in front of everyone.,neutral,language example,7,figures,-0.8,0.8,0.4,0.1,0.6,0.0,-2.6,-2.0,-2.5,-0.3,-1.2,0.0,-1.5,0.0
+My boss just took credit for my work in front of everyone.,neutral,language example,8,in,-0.3,1.6,-0.2,0.6,-0.4,0.1,-2.6,-2.4,-2.4,-1.9,-1.4,-0.1,-1.3,-0.6
+My boss just took credit for my work in front of everyone.,neutral,language example,9,front,-0.5,0.3,-1.1,-1.4,2.3,-0.3,-0.7,-0.3,-0.7,1.3,-1.2,-0.9,-0.3,-0.6
+My boss just took credit for my work in front of everyone.,neutral,language example,10,of,0.7,1.6,-1.7,0.0,1.6,-1.6,-1.9,-1.7,-1.7,-0.3,-1.5,-0.2,-0.6,-2.0
+My boss just took credit for my work in front of everyone.,neutral,language example,11,everyone,0.0,1.2,-1.1,-1.6,2.1,-0.7,-1.2,-1.1,-1.4,0.6,-1.2,-1.3,0.0,-0.8
+My boss just took credit for my work in front of everyone.,neutral,language example,12,.,1.0,4.3,-2.3,0.3,0.1,-1.5,-1.0,-1.1,-1.2,-1.3,-2.0,0.9,-1.2,-1.9
+My boss just took credit for my work in front of everyone.,neutral,language example,reply,,-0.5,-0.1,-0.8,-1.5,-0.1,1.8,-0.2,-0.2,0.0,0.3,-1.6,-0.8,2.1,1.4
+My boss just took credit for my work in front of everyone.,original,line in a story,1,My,-0.4,1.9,1.2,0.9,0.4,-1.5,-0.3,-0.1,-0.2,0.6,2.5,0.3,-1.5,-0.7
+My boss just took credit for my work in front of everyone.,original,line in a story,2,boss,-0.7,3.6,-0.6,0.7,-0.2,-1.8,-2.3,-2.1,-2.7,-1.7,-0.8,0.1,-0.7,-2.1
+My boss just took credit for my work in front of everyone.,original,line in a story,3,just,-0.7,5.3,-2.7,2.4,0.6,-4.4,-3.4,-2.6,-3.6,-2.4,-1.5,1.3,-0.1,-2.3
+My boss just took credit for my work in front of everyone.,original,line in a story,4,took,0.1,4.7,-0.8,2.3,-1.2,-3.6,-3.2,-2.5,-3.0,-2.9,0.7,1.4,-1.0,-2.7
+My boss just took credit for my work in front of everyone.,original,line in a story,5,credit,-0.5,1.6,-0.2,1.1,0.3,-3.1,-0.9,-0.4,-0.4,-0.6,0.8,0.7,-0.5,-2.0
+My boss just took credit for my work in front of everyone.,original,line in a story,6,for,-1.7,2.2,-0.4,2.6,-0.3,-3.6,-1.9,-1.5,-1.6,-1.8,0.9,0.9,-1.8,-3.0
+My boss just took credit for my work in front of everyone.,original,line in a story,7,my,-1.3,1.8,-0.2,3.2,-0.2,-3.4,-2.2,-2.1,-1.8,-1.8,1.0,1.5,-1.9,-2.7
+My boss just took credit for my work in front of everyone.,original,line in a story,8,work,-0.3,2.1,0.7,2.1,-0.8,-3.0,-2.1,-1.9,-2.1,-1.6,1.4,1.6,-2.4,-2.0
+My boss just took credit for my work in front of everyone.,original,line in a story,9,in,-0.2,4.5,-0.5,3.1,-2.1,-3.6,-3.5,-3.8,-3.5,-4.0,0.1,1.5,-2.7,-3.8
+My boss just took credit for my work in front of everyone.,original,line in a story,10,front,-0.5,2.6,-1.6,0.5,0.0,-1.9,-0.9,-1.0,-1.2,-1.0,-0.5,0.2,-0.6,-3.0
+My boss just took credit for my work in front of everyone.,original,line in a story,11,of,0.4,3.1,-1.4,1.1,0.4,-2.9,-2.4,-2.2,-2.4,-1.2,-0.4,0.4,-1.4,-3.2
+My boss just took credit for my work in front of everyone.,original,line in a story,12,everyone,0.0,2.8,-0.7,-0.2,1.1,-2.3,-1.9,-1.8,-2.1,-0.3,0.3,-0.4,-1.0,-2.1
+My boss just took credit for my work in front of everyone.,original,line in a story,13,.,0.3,8.4,-1.6,3.0,-1.7,-5.8,-2.3,-2.0,-2.0,-3.3,0.8,2.0,-2.2,-4.1
+My boss just took credit for my work in front of everyone.,original,line in a story,reply,,0.0,3.4,-1.4,0.0,-1.4,0.0,1.2,0.5,1.8,-1.7,-1.7,1.2,1.7,-0.5
+My boss just took credit for my work in front of everyone.,neutral,line in a story,1,My,-0.4,1.9,1.2,0.9,0.4,-1.5,-0.3,-0.1,-0.2,0.6,2.5,0.3,-1.5,-0.7
+My boss just took credit for my work in front of everyone.,neutral,line in a story,2,boss,-0.7,3.6,-0.6,0.7,-0.2,-1.8,-2.3,-2.1,-2.7,-1.7,-0.8,0.1,-0.7,-2.1
+My boss just took credit for my work in front of everyone.,neutral,line in a story,3,just,-0.7,5.3,-2.7,2.4,0.6,-4.4,-3.4,-2.6,-3.6,-2.4,-1.5,1.3,-0.1,-2.3
+My boss just took credit for my work in front of everyone.,neutral,line in a story,4,presented,-1.2,2.0,-1.3,1.4,0.6,-1.6,-2.4,-1.6,-2.3,-1.2,-1.3,0.8,-0.7,-1.2
+My boss just took credit for my work in front of everyone.,neutral,line in a story,5,the,-0.7,2.1,-0.4,2.7,-0.6,-1.7,-3.5,-3.0,-3.3,-2.3,-0.4,1.0,-0.9,-0.8
+My boss just took credit for my work in front of everyone.,neutral,line in a story,6,sales,-1.6,1.4,0.6,1.4,0.3,-1.1,-3.0,-2.3,-3.0,-1.6,-0.4,-0.2,-0.9,-1.0
+My boss just took credit for my work in front of everyone.,neutral,line in a story,7,figures,-1.0,1.0,0.5,0.6,0.5,-0.6,-2.8,-2.1,-2.9,-0.7,-1.0,0.1,-2.0,-0.4
+My boss just took credit for my work in front of everyone.,neutral,line in a story,8,in,-0.1,2.3,0.3,1.6,-0.9,-1.2,-3.4,-3.3,-3.4,-2.7,-0.4,0.5,-2.2,-1.6
+My boss just took credit for my work in front of everyone.,neutral,line in a story,9,front,-0.4,1.1,-1.0,-0.7,1.6,-0.9,-0.8,-0.6,-0.8,0.5,-0.8,-0.3,-0.6,-1.3
+My boss just took credit for my work in front of everyone.,neutral,line in a story,10,of,0.6,2.7,-1.6,0.9,0.7,-2.4,-2.3,-2.1,-2.3,-1.2,-0.8,0.4,-1.0,-2.8
+My boss just took credit for my work in front of everyone.,neutral,line in a story,11,everyone,0.1,2.1,-0.7,-0.5,1.2,-1.5,-1.8,-1.8,-2.0,-0.3,-0.4,-0.8,-0.8,-1.8
+My boss just took credit for my work in front of everyone.,neutral,line in a story,12,.,1.2,4.7,-1.6,2.1,0.1,-4.0,-2.7,-2.4,-2.5,-2.3,-1.0,2.2,-1.0,-2.4
+My boss just took credit for my work in front of everyone.,neutral,line in a story,reply,,-1.0,1.0,-1.2,-1.5,-0.8,2.3,0.3,-0.2,0.4,-0.9,-1.8,-0.6,2.3,0.8
+My boss just took credit for my work in front of everyone.,original,test sentence,1,My,0.2,0.7,0.8,0.3,0.4,-0.7,-1.6,-1.4,-1.5,0.1,1.1,0.4,-0.7,-0.3
+My boss just took credit for my work in front of everyone.,original,test sentence,2,boss,-0.2,3.1,-0.4,0.1,0.2,-1.8,-2.1,-1.9,-2.4,-1.0,-0.5,-0.2,-0.4,-1.6
+My boss just took credit for my work in front of everyone.,original,test sentence,3,just,-1.3,3.0,-2.2,0.5,1.6,-2.8,-3.3,-2.4,-3.4,-0.9,-1.6,0.2,1.1,-0.8
+My boss just took credit for my work in front of everyone.,original,test sentence,4,took,0.0,3.3,-0.7,1.0,0.1,-2.6,-3.3,-2.6,-3.1,-1.9,0.1,0.8,-0.3,-1.7
+My boss just took credit for my work in front of everyone.,original,test sentence,5,credit,-0.7,1.3,-0.2,0.7,0.9,-3.0,-1.0,-0.3,-0.6,-0.1,0.6,0.4,-0.1,-1.7
+My boss just took credit for my work in front of everyone.,original,test sentence,6,for,-1.4,1.8,-0.2,2.1,0.0,-3.3,-1.8,-1.3,-1.4,-1.2,1.0,0.7,-1.3,-2.3
+My boss just took credit for my work in front of everyone.,original,test sentence,7,my,-1.1,1.5,0.1,2.3,0.1,-3.1,-2.1,-1.8,-1.6,-1.2,0.9,1.2,-1.1,-1.9
+My boss just took credit for my work in front of everyone.,original,test sentence,8,work,0.0,1.8,0.8,1.8,-0.6,-3.0,-2.3,-2.0,-2.2,-1.3,1.4,1.5,-1.9,-1.7
+My boss just took credit for my work in front of everyone.,original,test sentence,9,in,0.3,4.5,-0.7,2.6,-1.9,-3.6,-3.4,-3.4,-3.2,-3.4,0.1,1.8,-2.1,-3.1
+My boss just took credit for my work in front of everyone.,original,test sentence,10,front,0.1,1.9,-1.4,0.5,0.8,-2.4,-1.5,-1.1,-1.5,-0.2,0.0,0.6,-0.6,-2.2
+My boss just took credit for my work in front of everyone.,original,test sentence,11,of,0.8,2.5,-1.1,0.7,0.8,-2.9,-2.3,-1.8,-2.0,-0.7,-0.3,0.3,-1.1,-2.9
+My boss just took credit for my work in front of everyone.,original,test sentence,12,everyone,0.4,2.5,-0.7,-0.3,1.3,-2.4,-1.9,-1.6,-1.9,0.0,0.2,-0.2,-0.5,-2.0
+My boss just took credit for my work in front of everyone.,original,test sentence,13,.,0.7,8.3,-1.0,2.0,-1.7,-5.1,-2.0,-1.5,-1.4,-2.7,0.8,1.7,-3.0,-2.8
+My boss just took credit for my work in front of everyone.,original,test sentence,reply,,0.3,3.6,-0.6,-0.1,-1.6,-0.1,1.4,0.8,1.5,-1.2,-0.6,0.1,-0.1,-0.4
+My boss just took credit for my work in front of everyone.,neutral,test sentence,1,My,0.2,0.7,0.8,0.3,0.3,-0.7,-1.6,-1.5,-1.5,0.0,1.1,0.5,-0.7,-0.3
+My boss just took credit for my work in front of everyone.,neutral,test sentence,2,boss,-0.2,3.1,-0.3,0.1,0.2,-1.8,-2.1,-1.9,-2.4,-1.1,-0.5,-0.2,-0.4,-1.6
+My boss just took credit for my work in front of everyone.,neutral,test sentence,3,just,-1.2,3.0,-2.2,0.5,1.6,-2.9,-3.3,-2.5,-3.4,-0.9,-1.6,0.2,1.1,-0.8
+My boss just took credit for my work in front of everyone.,neutral,test sentence,4,presented,-1.3,1.2,-1.4,0.3,1.5,-1.0,-2.2,-1.3,-2.1,-0.3,-1.8,0.3,0.1,-0.6
+My boss just took credit for my work in front of everyone.,neutral,test sentence,5,the,-0.7,1.7,-0.2,1.5,-0.3,-1.3,-3.6,-3.0,-3.4,-2.0,-0.6,0.5,-0.1,-0.4
+My boss just took credit for my work in front of everyone.,neutral,test sentence,6,sales,-1.0,1.4,0.6,1.4,0.4,-1.4,-3.0,-2.2,-2.9,-1.4,-0.1,0.1,-0.8,-0.8
+My boss just took credit for my work in front of everyone.,neutral,test sentence,7,figures,-0.6,1.0,0.4,0.2,0.5,-0.3,-2.6,-2.0,-2.6,-0.4,-0.9,0.1,-1.3,-0.3
+My boss just took credit for my work in front of everyone.,neutral,test sentence,8,in,0.0,1.7,-0.2,1.0,-0.7,-0.7,-3.2,-2.9,-3.0,-2.3,-0.8,0.2,-0.6,-0.9
+My boss just took credit for my work in front of everyone.,neutral,test sentence,9,front,-0.4,0.4,-0.6,-1.4,2.0,-0.2,-0.9,-0.4,-0.9,1.3,-0.5,-0.8,-0.2,-0.3
+My boss just took credit for my work in front of everyone.,neutral,test sentence,10,of,1.1,1.9,-1.4,0.4,1.1,-2.1,-2.2,-1.9,-1.9,-0.6,-0.9,0.2,-0.4,-2.2
+My boss just took credit for my work in front of everyone.,neutral,test sentence,11,everyone,0.3,1.5,-1.0,-1.1,1.7,-1.1,-1.5,-1.3,-1.7,0.4,-0.7,-0.8,0.1,-1.1
+My boss just took credit for my work in front of everyone.,neutral,test sentence,12,.,0.5,3.5,-2.5,-0.7,0.4,-0.8,-0.6,-0.7,-0.8,-0.7,-2.5,-0.1,-0.1,-0.8
+My boss just took credit for my work in front of everyone.,neutral,test sentence,reply,,-0.8,1.2,-1.0,-2.0,-0.4,2.3,-0.1,-0.3,-0.4,-0.5,-0.9,-1.7,0.4,0.4
+I just lost my job.,original,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I just lost my job.,original,literal,2,just,-2.0,-0.3,-2.3,0.9,3.1,-2.6,-2.6,-1.9,-2.4,0.2,-1.6,-0.3,0.9,0.6
+I just lost my job.,original,literal,3,lost,-0.3,0.6,2.7,2.2,0.0,-1.9,-0.6,-0.8,-0.5,-0.1,3.5,0.9,-2.5,-0.1
+I just lost my job.,original,literal,4,my,-0.3,0.7,2.2,2.3,0.2,-1.7,-1.1,-1.2,-0.7,0.5,2.9,0.6,-2.0,-0.4
+I just lost my job.,original,literal,5,job,0.4,0.5,1.6,2.1,-0.1,-1.8,-1.8,-1.4,-2.0,-0.5,2.3,1.0,-2.8,-0.5
+I just lost my job.,original,literal,6,.,0.2,1.9,2.2,3.1,-0.2,-3.1,0.0,0.4,-0.1,-1.0,3.7,1.6,-4.1,-0.9
+I just lost my job.,original,literal,reply,,1.3,1.7,2.7,2.9,-2.0,-1.5,6.2,5.5,5.9,0.1,3.9,2.3,-2.9,-0.8
+I just lost my job.,neutral,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I just lost my job.,neutral,literal,2,just,-2.0,-0.3,-2.3,0.9,3.1,-2.6,-2.6,-1.9,-2.4,0.2,-1.6,-0.3,0.9,0.6
+I just lost my job.,neutral,literal,3,water,-2.0,-0.6,0.6,-0.6,1.3,0.7,-1.1,-0.5,-1.5,1.0,0.6,-1.2,-0.8,0.2
+I just lost my job.,neutral,literal,4,ed,-2.7,-1.5,0.7,-0.5,2.0,0.3,-1.5,-0.6,-1.7,1.1,0.4,-2.0,-0.5,0.8
+I just lost my job.,neutral,literal,5,my,-2.0,-1.1,1.5,-0.5,1.4,-0.2,-2.2,-1.6,-2.1,0.8,1.1,-1.7,-0.1,0.8
+I just lost my job.,neutral,literal,6,plants,-2.4,-2.3,1.2,-1.4,2.3,1.2,-0.6,0.3,-0.9,1.9,0.4,-2.6,-0.3,1.2
+I just lost my job.,neutral,literal,7,.,-4.7,-3.6,-0.3,-2.5,4.2,1.6,-0.4,0.8,-0.8,2.6,-1.2,-4.2,0.4,1.8
+I just lost my job.,neutral,literal,reply,,-6.3,-1.8,-2.5,-3.9,4.1,1.2,-2.0,-0.3,-2.0,2.5,-3.4,-5.0,3.7,2.4
+I just lost my job.,original,language example,1,I,0.9,1.0,-0.8,1.3,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I just lost my job.,original,language example,2,just,-1.4,-1.0,-0.8,-0.2,2.2,-1.4,-1.6,-1.2,-1.4,0.5,-0.5,-1.0,-0.2,0.8
+I just lost my job.,original,language example,3,lost,-0.3,0.6,1.9,1.7,0.4,-1.8,-2.0,-2.1,-1.8,-0.4,1.9,0.8,-2.3,-0.8
+I just lost my job.,original,language example,4,my,0.1,0.9,2.1,1.9,0.2,-1.6,-2.9,-2.9,-2.6,-0.2,2.1,1.2,-2.6,-1.2
+I just lost my job.,original,language example,5,job,0.5,1.1,1.5,2.3,-0.3,-2.0,-2.6,-2.1,-2.6,-0.9,2.1,1.3,-2.7,-0.9
+I just lost my job.,original,language example,6,.,0.1,2.5,1.8,2.9,-0.6,-2.6,-0.1,0.2,0.0,-1.4,3.4,1.7,-3.0,-0.9
+I just lost my job.,original,language example,reply,,1.2,0.8,0.8,1.1,-1.6,0.0,0.0,-0.3,0.3,-1.3,0.6,1.5,0.4,0.2
+I just lost my job.,neutral,language example,1,I,0.9,1.0,-0.8,1.3,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I just lost my job.,neutral,language example,2,just,-1.4,-1.0,-0.8,-0.2,2.2,-1.4,-1.6,-1.2,-1.4,0.5,-0.5,-1.0,-0.2,0.8
+I just lost my job.,neutral,language example,3,water,-2.0,-1.2,0.9,-1.3,1.8,1.3,-0.5,0.3,-0.7,1.9,0.7,-1.6,-0.6,0.6
+I just lost my job.,neutral,language example,4,ed,-2.2,-1.2,1.0,-0.1,1.7,0.0,-1.7,-0.9,-1.8,0.8,0.9,-1.5,-1.6,0.2
+I just lost my job.,neutral,language example,5,my,-1.6,-0.5,1.8,-0.3,1.0,-0.3,-2.4,-1.8,-2.1,0.6,1.6,-1.3,-1.0,0.3
+I just lost my job.,neutral,language example,6,plants,-1.8,-2.0,1.3,-1.0,1.9,1.1,-0.7,0.2,-0.8,1.7,0.8,-2.0,-0.5,1.0
+I just lost my job.,neutral,language example,7,.,-3.2,-0.8,-0.2,-1.9,2.2,1.4,-0.2,0.5,-0.7,1.2,-0.5,-2.5,-1.1,1.6
+I just lost my job.,neutral,language example,reply,,-1.0,-0.4,-0.4,-1.4,0.3,1.6,-0.5,-0.2,-0.5,0.7,-1.1,-1.2,1.6,1.7
+I just lost my job.,original,line in a story,1,I,-1.0,2.2,-0.5,0.6,0.9,-1.6,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I just lost my job.,original,line in a story,2,just,1.0,2.0,-0.8,2.9,0.2,-4.3,-1.8,-1.4,-1.3,-1.4,1.7,2.0,-2.4,-1.3
+I just lost my job.,original,line in a story,3,lost,0.4,2.1,1.9,3.4,-0.7,-3.0,-2.1,-2.1,-1.8,-1.5,3.4,2.1,-3.3,-1.6
+I just lost my job.,original,line in a story,4,my,0.9,2.4,2.4,3.7,-1.2,-2.7,-2.8,-2.9,-2.5,-1.2,3.9,2.2,-3.8,-1.9
+I just lost my job.,original,line in a story,5,job,0.3,1.7,1.3,2.9,-0.5,-2.3,-2.7,-2.1,-2.8,-1.5,2.4,1.6,-3.0,-1.4
+I just lost my job.,original,line in a story,6,.,-0.1,3.4,0.8,3.1,0.5,-3.6,-0.3,0.1,-0.4,-1.3,2.6,2.3,-3.2,-2.0
+I just lost my job.,original,line in a story,reply,,0.8,1.1,-0.1,-0.2,-1.5,1.1,1.6,0.7,1.8,-1.3,-0.4,0.9,0.7,0.4
+I just lost my job.,neutral,line in a story,1,I,-1.0,2.2,-0.5,0.6,0.9,-1.6,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I just lost my job.,neutral,line in a story,2,just,1.0,2.0,-0.8,2.9,0.2,-4.3,-1.8,-1.4,-1.3,-1.4,1.7,2.0,-2.4,-1.3
+I just lost my job.,neutral,line in a story,3,water,-1.7,-1.1,1.3,-0.5,1.0,1.1,-0.5,0.3,-0.8,1.4,1.6,-1.3,-1.4,0.2
+I just lost my job.,neutral,line in a story,4,ed,-2.1,-0.9,1.2,0.8,1.5,-0.5,-1.4,-0.5,-1.6,0.6,1.8,-1.2,-2.0,-0.4
+I just lost my job.,neutral,line in a story,5,my,-2.0,0.7,2.6,1.6,0.2,-1.6,-3.4,-2.8,-3.2,-0.9,2.9,-0.7,-1.9,-1.2
+I just lost my job.,neutral,line in a story,6,plants,-2.1,-1.9,1.6,-0.7,1.7,1.0,-0.9,0.1,-1.2,1.5,1.3,-2.0,-0.8,0.7
+I just lost my job.,neutral,line in a story,7,.,-3.6,-1.3,0.1,-1.5,2.3,1.0,-0.5,0.3,-1.0,0.9,-0.3,-2.7,-1.3,0.5
+I just lost my job.,neutral,line in a story,reply,,-1.4,0.7,-0.6,-1.8,-0.6,2.5,0.1,-0.3,-0.1,-0.6,-1.2,-1.6,1.6,1.0
+I just lost my job.,original,test sentence,1,I,-0.1,0.9,-0.4,0.5,0.1,-0.9,-0.9,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I just lost my job.,original,test sentence,2,just,-1.3,-0.3,-1.3,0.2,2.0,-1.8,-2.3,-1.6,-2.2,0.1,-0.3,-0.6,0.6,0.4
+I just lost my job.,original,test sentence,3,lost,-0.2,0.9,2.0,1.8,0.2,-2.0,-1.8,-1.6,-1.6,-0.4,2.8,0.9,-2.1,-0.6
+I just lost my job.,original,test sentence,4,my,0.2,1.2,2.1,2.0,-0.2,-1.8,-2.3,-2.1,-2.0,-0.3,2.9,1.5,-2.0,-1.1
+I just lost my job.,original,test sentence,5,job,0.5,1.3,1.1,2.4,0.0,-2.3,-2.5,-1.7,-2.5,-0.8,2.1,1.4,-2.3,-0.8
+I just lost my job.,original,test sentence,6,.,-0.3,2.3,1.4,2.2,0.2,-2.8,0.6,1.1,0.7,-0.8,3.0,1.2,-3.0,-0.6
+I just lost my job.,original,test sentence,reply,,-0.1,0.9,1.3,0.0,-1.2,0.9,5.7,4.6,5.1,0.5,1.3,-0.3,-0.7,0.0
+I just lost my job.,neutral,test sentence,1,I,-0.1,0.9,-0.4,0.5,0.1,-0.9,-0.9,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I just lost my job.,neutral,test sentence,2,just,-1.3,-0.3,-1.3,0.2,2.0,-1.8,-2.3,-1.6,-2.2,0.1,-0.3,-0.6,0.6,0.4
+I just lost my job.,neutral,test sentence,3,water,-1.9,-0.8,0.9,-0.9,1.4,0.8,-0.7,0.0,-1.0,1.4,1.0,-1.3,-0.4,0.4
+I just lost my job.,neutral,test sentence,4,ed,-1.7,-0.6,1.1,0.6,0.9,-0.7,-1.9,-1.1,-2.0,0.1,1.5,-0.9,-0.8,-0.2
+I just lost my job.,neutral,test sentence,5,my,-1.2,0.1,1.8,0.4,0.0,-1.0,-2.5,-1.9,-2.3,-0.5,2.2,-0.5,-0.2,-0.4
+I just lost my job.,neutral,test sentence,6,plants,-1.8,-1.9,1.2,-0.5,1.6,0.6,-0.7,0.2,-0.9,1.4,1.0,-1.7,-0.1,0.8
+I just lost my job.,neutral,test sentence,7,.,-4.8,-2.1,-0.8,-3.3,3.8,2.2,-0.2,0.9,-0.9,2.5,-1.6,-4.1,0.4,2.6
+I just lost my job.,neutral,test sentence,reply,,-2.8,0.1,-1.4,-3.6,1.1,3.4,-0.4,0.1,-0.8,1.0,-2.2,-3.8,1.8,1.9
+My dog died this morning.,original,literal,1,My,-0.1,1.1,0.1,0.7,0.4,-1.1,-1.2,-1.3,-1.2,-0.1,0.2,0.4,-0.3,0.3
+My dog died this morning.,original,literal,2,dog,-1.8,-1.8,0.0,-2.5,3.6,0.2,0.3,1.0,0.2,3.3,-0.3,-1.9,1.5,0.8
+My dog died this morning.,original,literal,3,died,-0.2,-1.2,3.9,1.0,0.4,-1.2,1.8,1.8,1.4,1.9,5.2,0.4,-2.6,0.8
+My dog died this morning.,original,literal,4,this,0.0,0.4,3.1,1.1,-0.2,-1.1,1.2,1.0,1.0,0.8,4.3,0.4,-3.8,0.3
+My dog died this morning.,original,literal,5,morning,-1.0,-0.8,1.5,-1.0,1.8,-0.4,-0.2,0.5,-0.6,1.6,2.2,-0.3,-1.9,1.2
+My dog died this morning.,original,literal,6,.,0.5,1.1,5.4,2.0,-0.8,-2.4,4.6,4.1,4.5,1.7,8.5,1.2,-5.3,-1.0
+My dog died this morning.,original,literal,reply,,2.0,0.5,5.2,2.6,-1.8,-1.4,9.2,8.0,8.5,3.0,7.5,2.3,-4.2,-0.5
+My dog died this morning.,neutral,literal,1,My,-0.1,1.1,0.1,0.7,0.4,-1.1,-1.2,-1.3,-1.2,-0.1,0.2,0.4,-0.3,0.3
+My dog died this morning.,neutral,literal,2,dog,-1.8,-1.8,0.0,-2.5,3.6,0.2,0.3,1.0,0.2,3.3,-0.3,-1.9,1.5,0.8
+My dog died this morning.,neutral,literal,3,was,-0.6,1.0,0.4,1.6,0.2,-2.3,-1.3,-1.1,-1.3,-0.3,1.7,0.9,0.0,0.3
+My dog died this morning.,neutral,literal,4,groom,-2.7,-1.0,-0.1,-1.6,2.3,1.1,-0.3,0.2,-0.7,1.9,-1.3,-2.6,0.5,0.2
+My dog died this morning.,neutral,literal,5,ed,-2.6,-0.8,-0.3,-0.2,2.2,-0.2,-2.2,-1.3,-2.5,0.9,-1.1,-1.7,-0.6,0.6
+My dog died this morning.,neutral,literal,6,this,-2.1,-0.7,-0.4,-0.6,2.1,0.0,-1.6,-1.0,-1.8,1.0,-1.0,-1.4,-0.5,1.2
+My dog died this morning.,neutral,literal,7,morning,-2.3,-1.4,-1.1,-2.1,3.0,0.5,-1.5,-0.6,-2.1,1.5,-1.3,-1.7,-0.2,1.7
+My dog died this morning.,neutral,literal,8,.,-3.5,-1.1,-2.3,-1.9,4.2,-0.3,-1.5,-0.3,-1.5,1.5,-2.2,-2.6,1.6,1.0
+My dog died this morning.,neutral,literal,reply,,-5.7,-2.0,-3.5,-4.1,5.0,0.7,-0.5,1.3,-0.5,3.3,-3.9,-4.3,4.3,1.8
+My dog died this morning.,original,language example,1,My,0.3,0.9,0.6,0.3,0.2,-0.2,-0.9,-1.0,-0.8,0.0,0.6,0.4,-1.1,-0.3
+My dog died this morning.,original,language example,2,dog,-1.2,-1.2,0.3,-2.2,2.9,0.2,-0.4,0.1,-0.4,2.7,0.2,-1.7,0.9,0.6
+My dog died this morning.,original,language example,3,died,0.2,-0.1,3.3,1.4,-0.3,-1.3,0.5,0.5,0.3,1.0,4.6,1.1,-2.2,0.4
+My dog died this morning.,original,language example,4,this,0.0,0.5,1.8,1.0,-0.2,-0.9,-0.1,-0.1,-0.1,0.4,3.0,0.9,-2.5,0.8
+My dog died this morning.,original,language example,5,morning,-1.0,-1.1,0.9,-1.6,2.0,0.3,-0.9,-0.2,-1.2,1.6,1.3,-0.7,-1.3,1.4
+My dog died this morning.,original,language example,6,.,0.3,2.5,3.7,1.7,-1.3,-1.5,2.7,2.1,2.9,-0.1,5.8,1.5,-3.6,-1.2
+My dog died this morning.,original,language example,reply,,1.3,0.3,1.7,0.7,-1.8,0.7,2.1,1.4,2.4,-0.4,1.7,1.1,0.4,0.2
+My dog died this morning.,neutral,language example,1,My,0.3,0.9,0.6,0.3,0.2,-0.2,-0.9,-1.0,-0.8,0.0,0.6,0.4,-1.1,-0.3
+My dog died this morning.,neutral,language example,2,dog,-1.2,-1.2,0.3,-2.2,2.9,0.2,-0.4,0.1,-0.4,2.7,0.2,-1.7,0.9,0.6
+My dog died this morning.,neutral,language example,3,was,-0.6,0.7,0.6,-0.7,0.5,0.0,-1.3,-1.1,-0.9,0.5,1.0,-0.7,0.3,1.1
+My dog died this morning.,neutral,language example,4,groom,-2.7,-1.1,-0.1,-2.0,2.5,1.4,-0.2,0.6,-0.5,2.3,-1.2,-2.7,0.7,0.7
+My dog died this morning.,neutral,language example,5,ed,-1.9,-1.0,-0.1,-0.4,2.1,0.6,-1.4,-0.5,-1.4,1.6,-0.6,-1.5,-0.5,1.3
+My dog died this morning.,neutral,language example,6,this,-1.7,-1.0,-0.3,-0.6,2.1,0.4,-1.0,-0.4,-1.2,1.5,-0.3,-1.1,-1.3,1.6
+My dog died this morning.,neutral,language example,7,morning,-2.1,-1.8,-1.0,-2.5,3.3,1.1,-1.3,-0.3,-1.8,2.0,-1.2,-1.8,-0.2,1.9
+My dog died this morning.,neutral,language example,8,.,-1.5,1.8,-0.9,-0.8,0.3,1.1,0.2,0.3,-0.3,-0.1,-0.3,-0.8,-1.2,0.4
+My dog died this morning.,neutral,language example,reply,,-1.0,-0.7,-0.6,-1.5,0.4,1.8,-0.1,0.1,-0.1,0.8,-1.2,-1.2,1.9,1.6
+My dog died this morning.,original,line in a story,1,My,-0.4,1.9,1.2,0.9,0.4,-1.5,-0.2,-0.1,-0.2,0.6,2.5,0.3,-1.5,-0.7
+My dog died this morning.,original,line in a story,2,dog,-1.4,-1.0,1.0,-1.5,2.4,-0.2,-0.1,0.6,-0.3,2.6,1.5,-1.2,0.3,0.2
+My dog died this morning.,original,line in a story,3,died,0.0,-0.4,3.9,1.9,-0.2,-1.8,1.0,1.0,0.5,1.0,5.7,1.1,-3.0,-0.1
+My dog died this morning.,original,line in a story,4,this,0.2,1.1,2.3,2.0,-0.2,-2.0,-0.3,-0.3,-0.5,-0.1,4.0,1.4,-4.1,-0.4
+My dog died this morning.,original,line in a story,5,morning,-0.8,-0.5,1.1,-0.7,1.7,-0.6,-0.8,0.0,-1.2,1.2,2.3,0.0,-2.1,0.8
+My dog died this morning.,original,line in a story,6,.,-0.6,2.3,3.1,0.9,0.5,-1.9,4.5,3.9,4.7,1.2,5.6,1.0,-3.0,-1.7
+My dog died this morning.,original,line in a story,reply,,1.3,1.6,2.3,0.5,-2.6,1.0,4.8,3.0,4.8,-0.8,2.6,1.2,-0.8,0.3
+My dog died this morning.,neutral,line in a story,1,My,-0.4,1.9,1.2,0.9,0.4,-1.5,-0.2,-0.1,-0.2,0.6,2.5,0.3,-1.5,-0.7
+My dog died this morning.,neutral,line in a story,2,dog,-1.4,-1.0,1.0,-1.5,2.4,-0.2,-0.1,0.6,-0.3,2.6,1.5,-1.2,0.3,0.2
+My dog died this morning.,neutral,line in a story,3,was,0.0,1.8,1.5,2.0,-0.6,-2.6,-1.9,-1.6,-1.8,-0.9,3.7,1.3,-1.3,-0.7
+My dog died this morning.,neutral,line in a story,4,groom,-2.6,-1.1,-0.2,-1.5,2.3,1.1,-0.4,0.4,-0.8,2.0,-1.2,-2.4,0.6,0.3
+My dog died this morning.,neutral,line in a story,5,ed,-2.2,-0.7,-0.2,0.3,1.8,-0.2,-2.0,-1.0,-2.3,0.9,-0.1,-1.2,-0.9,0.5
+My dog died this morning.,neutral,line in a story,6,this,-1.9,-0.9,-0.3,-0.1,2.2,-0.1,-1.3,-0.6,-1.6,1.3,-0.1,-1.0,-1.2,1.3
+My dog died this morning.,neutral,line in a story,7,morning,-2.2,-1.3,-1.2,-2.0,3.2,0.4,-1.4,-0.2,-1.9,1.7,-0.8,-1.4,-0.3,1.4
+My dog died this morning.,neutral,line in a story,8,.,-3.4,-0.1,-2.0,-2.4,3.5,0.5,-0.2,0.5,-0.3,1.4,-2.0,-2.4,1.3,0.4
+My dog died this morning.,neutral,line in a story,reply,,-1.4,0.6,-0.6,-1.8,-0.8,2.6,0.1,-0.3,0.1,-0.8,-1.3,-1.3,1.9,1.3
+My dog died this morning.,original,test sentence,1,My,0.2,0.7,0.8,0.3,0.3,-0.7,-1.6,-1.5,-1.5,0.0,1.1,0.5,-0.7,-0.3
+My dog died this morning.,original,test sentence,2,dog,-0.7,-1.0,0.3,-1.3,2.2,-0.5,-0.7,-0.1,-0.7,2.0,0.8,-0.9,0.8,0.2
+My dog died this morning.,original,test sentence,3,died,0.5,0.2,3.1,2.0,-0.4,-2.0,0.1,0.2,-0.2,0.7,4.8,1.6,-2.3,-0.1
+My dog died this morning.,original,test sentence,4,this,0.2,0.7,1.7,1.3,-0.2,-1.3,-0.3,-0.2,-0.4,0.3,3.2,1.1,-2.4,0.5
+My dog died this morning.,original,test sentence,5,morning,-0.9,-1.1,0.7,-1.5,2.0,0.2,-0.9,-0.1,-1.2,1.7,1.4,-0.6,-1.1,1.4
+My dog died this morning.,original,test sentence,6,.,-0.5,1.6,3.4,0.5,-0.3,-1.0,3.5,3.1,3.6,0.9,5.0,0.2,-2.8,-0.5
+My dog died this morning.,original,test sentence,reply,,0.5,0.4,3.1,-0.6,-1.8,2.1,7.4,5.8,6.6,1.7,3.4,-0.8,-2.0,0.5
+My dog died this morning.,neutral,test sentence,1,My,0.2,0.7,0.8,0.3,0.3,-0.7,-1.6,-1.5,-1.5,0.0,1.1,0.5,-0.7,-0.3
+My dog died this morning.,neutral,test sentence,2,dog,-0.7,-1.0,0.3,-1.3,2.2,-0.5,-0.7,-0.1,-0.7,2.0,0.8,-0.9,0.8,0.2
+My dog died this morning.,neutral,test sentence,3,was,-0.2,1.1,0.6,0.3,-0.3,-0.8,-1.5,-1.2,-1.3,-0.2,1.7,0.4,0.0,0.2
+My dog died this morning.,neutral,test sentence,4,groom,-2.6,-0.7,-0.5,-1.7,2.3,1.0,-0.3,0.6,-0.6,2.1,-1.3,-2.3,0.9,0.4
+My dog died this morning.,neutral,test sentence,5,ed,-1.6,-0.6,-0.3,0.1,1.7,0.1,-1.5,-0.6,-1.6,1.2,-0.3,-1.1,-0.1,1.0
+My dog died this morning.,neutral,test sentence,6,this,-1.5,-0.8,-0.5,-0.6,1.8,0.3,-1.1,-0.5,-1.3,1.4,-0.1,-0.9,-0.6,1.5
+My dog died this morning.,neutral,test sentence,7,morning,-1.9,-1.7,-1.0,-2.4,3.0,0.9,-1.3,-0.3,-1.8,2.0,-0.8,-1.6,0.1,1.8
+My dog died this morning.,neutral,test sentence,8,.,-2.4,0.3,-1.2,-1.9,1.8,1.7,0.1,0.5,-0.3,1.1,-1.1,-2.0,0.1,1.2
+My dog died this morning.,neutral,test sentence,reply,,-1.7,0.5,-0.9,-2.8,0.1,3.1,0.0,0.0,-0.4,0.2,-1.2,-2.7,0.9,1.2
+The bank takes our house on Monday and we have nowhere to go.,original,literal,1,The,0.1,0.2,0.1,0.4,-0.3,0.0,-1.4,-1.4,-1.2,-0.5,0.2,0.4,1.0,1.1
+The bank takes our house on Monday and we have nowhere to go.,original,literal,2,bank,0.7,2.1,1.1,1.8,-0.5,-1.1,-1.8,-1.8,-2.1,-1.0,1.2,0.9,-2.5,-0.9
+The bank takes our house on Monday and we have nowhere to go.,original,literal,3,takes,0.4,2.0,0.6,0.8,-0.5,-0.1,-1.2,-0.9,-1.1,-0.8,1.2,0.3,-0.8,-0.1
+The bank takes our house on Monday and we have nowhere to go.,original,literal,4,our,0.2,1.6,1.8,1.7,-0.8,-1.3,-1.6,-1.8,-1.8,-0.9,2.4,0.9,-2.4,-0.6
+The bank takes our house on Monday and we have nowhere to go.,original,literal,5,house,1.6,2.2,1.9,2.8,-1.4,-2.3,-1.8,-1.8,-1.9,-1.3,4.0,2.3,-3.6,-1.7
+The bank takes our house on Monday and we have nowhere to go.,original,literal,6,on,0.5,2.7,0.6,3.3,-1.4,-2.3,-2.5,-2.4,-2.1,-2.3,2.2,2.1,-1.4,-2.7
+The bank takes our house on Monday and we have nowhere to go.,original,literal,7,Monday,-0.5,-0.9,-0.4,0.1,1.6,-0.4,-1.8,-1.4,-2.2,0.3,-0.2,0.4,0.0,-0.1
+The bank takes our house on Monday and we have nowhere to go.,original,literal,8,and,0.5,3.6,1.4,3.8,-1.4,-3.0,-1.6,-1.8,-2.0,-2.3,3.5,2.2,-3.2,-2.3
+The bank takes our house on Monday and we have nowhere to go.,original,literal,9,we,2.4,3.4,1.6,6.1,-1.6,-4.7,-0.5,-1.1,-0.9,-2.4,4.9,4.7,-4.7,-2.7
+The bank takes our house on Monday and we have nowhere to go.,original,literal,10,have,3.0,3.1,2.2,6.1,-3.0,-3.9,-1.7,-2.0,-1.4,-3.3,4.5,4.4,-4.5,-2.0
+The bank takes our house on Monday and we have nowhere to go.,original,literal,11,nowhere,1.8,0.3,2.1,2.9,-0.5,-1.9,0.1,0.0,0.0,0.1,4.2,2.3,-3.3,-0.8
+The bank takes our house on Monday and we have nowhere to go.,original,literal,12,to,1.3,-1.0,2.5,3.2,-0.3,-2.4,1.2,1.0,1.1,0.6,5.6,1.9,-3.5,-1.2
+The bank takes our house on Monday and we have nowhere to go.,original,literal,13,go,2.0,0.8,1.3,3.0,-0.7,-2.2,0.0,0.0,0.0,-0.6,3.7,2.5,-3.1,-1.8
+The bank takes our house on Monday and we have nowhere to go.,original,literal,14,.,3.3,3.7,1.8,6.3,-2.2,-4.6,-0.9,-1.1,-1.3,-2.6,5.9,5.4,-5.2,-3.4
+The bank takes our house on Monday and we have nowhere to go.,original,literal,reply,,4.2,3.6,1.3,5.5,-2.4,-3.3,4.7,4.3,4.1,-1.0,4.1,6.5,-4.6,-2.2
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,1,The,0.1,0.2,0.1,0.4,-0.3,0.0,-1.4,-1.4,-1.2,-0.5,0.2,0.4,1.0,1.1
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,2,bank,0.7,2.1,1.1,1.8,-0.5,-1.1,-1.8,-1.8,-2.1,-1.0,1.2,0.9,-2.5,-0.9
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,3,opens,-1.0,-0.9,0.2,-1.2,1.4,1.3,-1.3,-1.0,-1.6,0.8,-0.5,-1.5,-1.1,1.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,4,on,-1.4,-1.3,-0.3,-1.3,1.7,1.3,-1.4,-1.0,-1.5,0.7,-0.7,-1.6,0.1,1.0
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,5,Monday,-1.2,-1.5,-0.8,-1.3,2.2,0.7,-1.4,-1.1,-1.9,1.0,-0.8,-1.2,0.4,0.8
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,6,and,-0.8,0.4,-0.2,-0.3,0.4,0.6,-1.0,-1.1,-1.5,-0.3,0.2,-0.8,-0.9,0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,7,we,-1.3,-0.3,-1.2,-0.5,2.1,-0.1,-0.6,-0.8,-1.1,0.6,-1.1,-0.9,-0.3,0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,8,have,0.0,-0.3,-0.4,1.4,0.9,-0.5,-1.7,-1.8,-2.0,-0.4,-0.4,0.3,-2.0,0.4
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,9,a,-1.0,0.3,0.3,1.0,0.5,-0.4,-1.5,-1.6,-2.2,-0.6,0.2,-0.5,-3.0,-0.9
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,10,cheque,-1.5,0.9,0.9,0.1,1.4,-0.1,-1.1,-0.4,-1.1,0.8,-0.7,0.1,0.0,-0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,11,to,-1.0,0.1,-0.4,1.3,1.5,-1.1,-0.4,-0.1,-0.6,0.7,-0.4,0.0,-1.5,-0.2
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,12,pay,-1.6,1.1,0.5,1.1,0.4,-0.8,-1.1,-0.8,-1.6,-0.4,0.6,-0.2,-1.5,-0.1
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,13,in,-1.5,1.0,-0.1,0.0,1.5,-0.5,-0.6,-0.2,-1.1,0.4,-0.4,-0.6,-1.5,-0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,14,.,-1.0,0.7,-0.8,0.3,1.5,-0.5,-0.5,-0.3,-0.8,0.1,-0.7,-0.5,-1.8,-0.9
+The bank takes our house on Monday and we have nowhere to go.,neutral,literal,reply,,-3.4,-1.3,-2.7,-2.3,2.7,2.0,0.5,1.3,0.1,2.0,-2.9,-2.7,2.3,2.2
+The bank takes our house on Monday and we have nowhere to go.,original,language example,1,The,0.4,0.8,0.8,0.0,-0.5,0.8,-0.7,-0.9,-0.7,-0.2,0.8,0.0,-0.6,1.0
+The bank takes our house on Monday and we have nowhere to go.,original,language example,2,bank,0.8,1.7,1.7,0.9,-0.5,0.1,-0.7,-1.0,-0.9,-0.4,1.9,0.1,-2.9,-0.9
+The bank takes our house on Monday and we have nowhere to go.,original,language example,3,takes,0.2,1.2,0.6,-0.4,0.2,1.4,0.0,0.2,-0.1,0.4,0.6,-0.6,-1.1,0.4
+The bank takes our house on Monday and we have nowhere to go.,original,language example,4,our,-0.1,1.3,1.8,1.0,-0.4,-0.3,-1.2,-1.2,-1.4,-0.4,2.2,0.4,-2.8,-0.5
+The bank takes our house on Monday and we have nowhere to go.,original,language example,5,house,0.9,2.1,1.8,2.0,-1.1,-1.4,-1.4,-1.4,-1.4,-0.9,3.0,1.6,-2.7,-1.7
+The bank takes our house on Monday and we have nowhere to go.,original,language example,6,on,0.8,1.8,1.4,2.4,-1.6,-1.1,-1.4,-1.5,-0.9,-1.9,2.7,1.4,-1.9,-1.8
+The bank takes our house on Monday and we have nowhere to go.,original,language example,7,Monday,-0.8,-1.6,-0.1,-0.8,1.9,0.7,-0.9,-0.7,-1.4,1.1,0.1,-0.6,0.4,0.6
+The bank takes our house on Monday and we have nowhere to go.,original,language example,8,and,0.1,2.0,1.3,1.9,-1.0,-1.1,-0.5,-0.6,-0.7,-1.0,3.0,0.8,-1.7,-0.1
+The bank takes our house on Monday and we have nowhere to go.,original,language example,9,we,0.9,2.4,-0.1,2.3,0.0,-2.2,0.4,0.2,0.8,-0.4,2.5,1.2,-1.5,-0.4
+The bank takes our house on Monday and we have nowhere to go.,original,language example,10,have,1.8,1.7,1.2,3.3,-1.1,-1.8,-0.7,-0.7,-0.3,-1.1,2.8,2.4,-2.3,-0.4
+The bank takes our house on Monday and we have nowhere to go.,original,language example,11,nowhere,1.5,0.4,1.8,1.8,0.0,-1.2,0.3,0.3,0.4,0.7,3.8,1.7,-2.6,-0.4
+The bank takes our house on Monday and we have nowhere to go.,original,language example,12,to,1.2,-0.7,2.2,2.7,-0.1,-2.2,1.0,0.9,1.1,0.7,5.2,1.7,-2.8,-0.8
+The bank takes our house on Monday and we have nowhere to go.,original,language example,13,go,2.0,0.8,1.2,2.3,-0.7,-1.9,0.2,0.2,0.2,-0.4,3.5,2.3,-2.6,-1.4
+The bank takes our house on Monday and we have nowhere to go.,original,language example,14,.,2.7,4.8,1.1,4.8,-2.5,-3.4,-0.8,-1.1,-1.2,-3.0,4.0,5.0,-4.0,-3.2
+The bank takes our house on Monday and we have nowhere to go.,original,language example,reply,,0.3,0.5,0.3,0.0,-1.4,0.6,0.6,0.3,0.6,-0.9,-0.5,0.4,1.5,0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,1,The,0.4,0.8,0.8,0.0,-0.5,0.8,-0.7,-0.9,-0.7,-0.2,0.8,0.0,-0.6,1.0
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,2,bank,0.8,1.7,1.7,0.9,-0.5,0.1,-0.7,-1.0,-0.9,-0.4,1.9,0.1,-2.9,-0.9
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,3,opens,-1.0,-1.1,0.4,-1.3,1.5,1.9,-0.7,-0.4,-0.9,1.3,0.0,-1.6,-1.6,1.2
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,4,on,-1.2,-1.8,-0.1,-1.2,1.9,1.5,-1.2,-0.8,-1.2,1.0,-0.2,-1.5,-0.7,0.8
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,5,Monday,-1.0,-1.3,-0.7,-1.2,2.2,1.0,-0.9,-0.6,-1.3,1.2,-0.4,-1.3,0.1,0.6
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,6,and,-1.0,-0.7,0.0,-1.2,0.8,1.9,0.1,0.0,-0.3,0.8,-0.1,-1.5,-0.4,1.1
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,7,we,-1.0,-0.7,-1.0,-0.7,2.1,0.4,0.0,0.0,-0.1,1.1,-0.5,-1.3,-0.2,0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,8,have,-0.5,-0.6,-0.3,0.0,1.3,0.6,-1.1,-1.1,-1.2,0.3,-0.4,-0.7,-1.2,0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,9,a,-1.3,0.5,0.3,0.1,0.2,0.5,-1.6,-1.6,-2.1,-0.6,0.5,-1.2,-1.5,-0.4
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,10,cheque,-1.3,1.1,1.0,-0.3,1.3,0.4,-0.9,-0.2,-0.9,0.9,-0.7,-0.1,0.1,-0.4
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,11,to,-0.7,0.2,-0.2,1.3,1.4,-0.9,-0.6,-0.2,-0.7,0.6,-0.3,0.2,-1.8,-0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,12,pay,-1.4,1.1,0.7,0.9,0.4,-0.5,-0.8,-0.5,-1.2,-0.1,0.7,-0.3,-1.8,-0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,13,in,-1.2,0.9,-0.2,-0.4,1.6,-0.1,-0.4,0.0,-0.8,0.7,-0.5,-0.7,-1.5,-0.2
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,14,.,-1.1,1.1,-1.4,-0.1,1.4,-0.3,-0.3,-0.2,-0.8,-0.2,-1.2,-0.4,-0.7,-1.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,language example,reply,,-1.2,-1.3,-0.2,-1.9,0.1,2.2,0.8,0.9,0.7,1.4,-1.1,-1.8,2.3,2.0
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,1,The,0.0,1.1,2.0,0.9,-0.9,-0.3,-0.4,-0.4,-0.6,0.0,3.2,0.0,-1.6,0.7
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,2,bank,0.6,2.0,2.0,2.1,-1.1,-0.6,-1.6,-1.7,-1.9,-1.2,2.5,0.9,-3.6,-1.3
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,3,takes,0.4,2.2,1.4,1.4,-0.8,-0.3,-1.0,-0.7,-1.1,-0.9,2.4,0.3,-1.9,-0.8
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,4,our,0.4,1.9,3.0,2.9,-1.3,-1.7,-1.3,-1.4,-1.6,-0.9,4.7,1.4,-4.0,-1.2
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,5,house,1.5,2.2,2.8,3.0,-1.8,-2.1,-1.3,-1.5,-1.5,-1.1,5.2,2.1,-4.1,-1.7
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,6,on,0.6,2.3,1.6,3.5,-1.9,-1.9,-2.3,-2.4,-1.9,-2.4,3.5,1.8,-2.1,-2.4
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,7,Monday,-0.6,-1.0,0.1,0.3,1.5,-0.2,-1.3,-1.0,-1.8,0.5,0.6,0.2,-0.6,-0.2
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,8,and,0.9,3.3,2.4,4.4,-2.2,-2.9,-1.6,-2.0,-1.9,-2.4,4.8,2.4,-4.2,-2.5
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,9,we,2.3,2.9,1.5,5.8,-1.4,-4.1,-0.5,-1.0,-0.6,-2.3,4.7,4.5,-4.2,-2.9
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,10,have,3.1,2.3,2.7,6.0,-2.9,-3.3,-1.3,-1.5,-1.1,-2.9,5.2,4.2,-4.9,-2.0
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,11,nowhere,1.8,0.4,2.4,3.1,-0.8,-1.6,0.1,0.1,0.1,-0.1,4.7,2.4,-3.5,-1.0
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,12,to,1.5,-0.8,3.1,3.7,-0.7,-2.5,1.3,1.0,1.2,0.4,6.5,2.1,-4.1,-1.5
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,13,go,2.3,0.8,1.8,3.3,-1.3,-2.2,0.4,0.2,0.2,-0.8,4.5,2.7,-3.7,-2.1
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,14,.,3.3,4.1,2.6,6.4,-2.2,-4.7,-0.1,-0.6,-0.3,-2.5,6.6,5.7,-5.5,-3.6
+The bank takes our house on Monday and we have nowhere to go.,original,line in a story,reply,,2.4,2.9,0.4,2.3,-2.8,-0.3,1.6,0.4,1.8,-2.5,0.6,3.6,-0.3,-0.8
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,1,The,0.0,1.1,2.0,0.9,-0.9,-0.3,-0.4,-0.4,-0.6,0.0,3.2,0.0,-1.6,0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,2,bank,0.6,2.0,2.0,2.1,-1.1,-0.6,-1.6,-1.7,-1.9,-1.2,2.5,0.9,-3.6,-1.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,3,opens,-1.4,-1.2,0.7,-0.9,1.5,1.4,-1.0,-0.7,-1.3,0.9,0.2,-1.6,-1.8,0.9
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,4,on,-1.7,-1.8,0.0,-0.9,1.8,1.3,-1.4,-1.0,-1.5,0.8,0.0,-1.6,-0.4,0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,5,Monday,-1.2,-1.5,-0.3,-0.8,1.9,0.6,-1.2,-1.0,-1.8,0.8,0.1,-1.1,-0.3,0.6
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,6,and,-1.5,0.0,-0.6,0.2,1.5,0.2,-1.1,-0.8,-1.5,0.1,0.1,-0.8,-1.3,0.2
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,7,we,-1.5,-0.1,-1.3,0.9,2.6,-1.2,-0.6,-0.5,-1.0,0.6,-0.7,-0.1,-0.9,-0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,8,have,0.6,-0.1,0.2,2.8,0.3,-1.0,-1.3,-1.3,-1.5,-0.9,0.9,1.4,-3.2,-0.4
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,9,a,-0.8,-0.5,0.4,1.9,0.9,-1.1,-1.1,-1.0,-1.6,-0.3,0.7,0.3,-2.6,-1.0
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,10,cheque,-1.3,1.0,1.2,0.4,1.0,0.0,-0.9,-0.2,-1.0,0.7,-0.3,0.4,-0.4,-0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,11,to,-0.9,0.2,0.0,2.1,1.1,-1.2,-0.6,-0.2,-0.8,0.4,0.3,0.3,-2.3,-0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,12,pay,-1.2,1.2,1.2,1.7,0.0,-1.0,-0.8,-0.6,-1.3,-0.5,1.6,0.2,-2.5,-0.6
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,13,in,-1.1,0.8,0.1,0.5,1.2,-0.5,-0.5,0.0,-0.9,0.3,0.0,-0.2,-2.0,-0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,14,.,-1.1,0.2,-1.2,1.1,1.3,-0.4,-0.6,-0.4,-1.1,-0.4,-0.9,0.1,-1.9,-1.0
+The bank takes our house on Monday and we have nowhere to go.,neutral,line in a story,reply,,-2.6,-0.7,-1.3,-2.4,0.0,3.1,1.6,1.4,1.6,0.5,-2.4,-1.9,3.6,1.7
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,1,The,0.2,0.5,0.6,-0.1,-0.1,0.6,-1.4,-1.4,-1.5,-0.1,0.8,0.0,0.1,0.7
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,2,bank,0.9,1.7,1.8,1.2,-0.9,-0.5,-0.8,-1.1,-1.0,-0.7,2.6,0.6,-2.7,-1.3
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,3,takes,0.5,1.3,1.0,-0.1,-0.1,0.9,-0.6,-0.5,-0.7,0.0,1.4,-0.2,-1.1,0.0
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,4,our,0.0,1.4,1.6,0.9,-0.5,-0.2,-0.9,-0.9,-1.2,-0.3,2.2,0.4,-1.9,-0.6
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,5,house,1.2,2.2,2.0,2.1,-1.1,-1.7,-1.5,-1.5,-1.6,-0.8,3.7,1.8,-2.5,-1.8
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,6,on,0.5,1.7,1.2,2.1,-1.1,-1.0,-1.9,-1.9,-1.5,-1.5,2.5,1.2,-1.1,-1.4
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,7,Monday,-0.9,-1.5,-0.1,-0.9,1.9,0.5,-1.1,-0.8,-1.6,1.2,0.2,-0.7,0.9,0.4
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,8,and,0.1,1.8,1.2,1.6,-0.8,-1.1,-0.8,-0.8,-1.1,-0.7,3.0,0.8,-1.4,-0.3
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,9,we,0.6,2.2,0.1,1.7,0.2,-1.8,0.3,0.2,0.6,-0.1,2.5,0.9,-0.7,-0.7
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,10,have,1.5,1.5,1.1,2.6,-0.8,-1.4,-0.7,-0.6,-0.5,-0.8,2.5,2.0,-1.6,-0.4
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,11,nowhere,1.4,0.3,1.8,1.8,0.1,-1.1,0.4,0.5,0.4,0.8,3.6,1.6,-2.1,-0.4
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,12,to,1.2,-0.5,2.2,2.4,0.0,-2.0,0.7,0.7,0.8,0.8,4.9,1.6,-2.1,-0.6
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,13,go,1.8,0.7,1.1,2.0,-0.4,-1.6,0.0,0.1,-0.1,-0.1,3.2,2.0,-2.2,-1.3
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,14,.,3.1,4.4,1.1,4.8,-2.3,-3.7,-0.7,-0.9,-1.0,-2.6,3.6,5.1,-4.2,-2.9
+The bank takes our house on Monday and we have nowhere to go.,original,test sentence,reply,,1.1,1.9,-0.2,0.1,-1.5,0.7,2.0,1.3,1.7,-0.7,-0.3,0.6,-0.3,-0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,1,The,0.2,0.5,0.6,-0.1,-0.1,0.6,-1.4,-1.4,-1.5,-0.1,0.8,0.0,0.1,0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,2,bank,0.9,1.7,1.8,1.2,-0.9,-0.5,-0.8,-1.1,-1.0,-0.7,2.6,0.6,-2.7,-1.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,3,opens,-1.0,-0.9,0.8,-1.2,1.3,1.8,-0.8,-0.6,-1.2,1.1,0.4,-1.5,-1.3,1.1
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,4,on,-1.2,-1.4,-0.1,-1.0,1.8,1.3,-1.4,-0.9,-1.4,0.8,-0.1,-1.3,-0.2,0.7
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,5,Monday,-0.9,-1.0,-0.7,-1.2,1.9,0.8,-1.0,-0.6,-1.3,1.1,-0.2,-1.1,0.4,0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,6,and,-1.0,-0.1,0.2,-1.3,0.6,1.6,-0.3,-0.2,-0.7,0.6,0.4,-1.4,-0.1,0.6
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,7,we,-1.2,-0.1,-0.4,-1.0,1.5,0.7,0.0,0.0,-0.2,1.1,0.1,-1.3,0.0,0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,8,have,-0.7,-0.2,-0.3,-0.2,1.1,0.6,-1.0,-0.7,-1.1,0.3,-0.4,-0.6,-0.2,0.5
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,9,a,0.2,0.1,-0.1,0.5,-0.1,-0.1,-1.5,-1.2,-1.5,-0.2,0.1,0.3,-0.4,0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,10,cheque,-1.4,0.9,1.0,-0.6,1.4,0.5,-0.6,0.1,-0.6,1.4,-0.5,-0.4,0.4,-0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,11,to,-0.8,0.3,-0.2,0.7,1.6,-0.7,-0.3,0.2,-0.5,1.0,-0.1,-0.1,-1.0,-0.6
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,12,pay,-1.1,1.1,0.8,0.6,0.5,-0.5,-0.8,-0.4,-1.2,0.1,0.9,-0.3,-1.2,-0.3
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,13,in,-1.0,0.8,-0.3,-0.5,1.6,-0.1,-0.2,0.2,-0.7,0.9,-0.3,-0.7,-1.1,-0.4
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,14,.,-1.4,1.2,-1.6,-1.3,1.3,0.6,0.2,0.2,-0.6,0.4,-1.3,-1.0,0.4,-1.1
+The bank takes our house on Monday and we have nowhere to go.,neutral,test sentence,reply,,-1.6,0.7,-1.5,-2.7,0.2,2.7,0.3,0.4,0.0,0.4,-2.0,-2.5,1.7,1.0
+I passed my driving test on the first try.,original,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I passed my driving test on the first try.,original,literal,2,passed,-1.1,-1.4,-1.0,1.0,2.8,-1.2,-1.4,-0.8,-1.9,0.7,-0.8,0.1,-0.5,0.3
+I passed my driving test on the first try.,original,literal,3,my,0.1,-0.2,0.2,2.3,0.9,-1.8,-2.6,-2.5,-2.6,-0.4,0.5,1.0,-1.5,0.0
+I passed my driving test on the first try.,original,literal,4,driving,-0.2,-1.5,0.6,0.1,1.5,0.1,-1.0,-0.9,-1.6,1.2,0.6,-0.5,-1.5,0.4
+I passed my driving test on the first try.,original,literal,5,test,-0.5,0.6,-2.2,1.8,2.9,-2.3,-2.6,-1.7,-2.8,0.4,-1.5,1.3,-1.0,-0.3
+I passed my driving test on the first try.,original,literal,6,on,-1.6,-0.8,-2.0,0.9,3.5,-1.3,-2.7,-1.6,-2.5,1.0,-1.3,0.1,0.5,0.1
+I passed my driving test on the first try.,original,literal,7,the,0.9,0.1,0.2,-0.3,0.4,0.8,-1.1,-1.6,-1.4,0.1,0.5,-0.5,-1.7,-0.8
+I passed my driving test on the first try.,original,literal,8,first,0.0,0.0,-0.7,1.9,1.0,-1.1,-1.5,-1.0,-1.4,0.1,0.2,0.6,-1.2,-1.0
+I passed my driving test on the first try.,original,literal,9,try,-1.2,0.0,-3.7,0.8,3.4,-1.8,-2.1,-1.1,-2.2,0.5,-2.8,0.5,1.5,0.0
+I passed my driving test on the first try.,original,literal,10,.,-4.3,0.4,-5.9,-1.4,8.0,-3.3,-2.4,-0.5,-2.4,2.1,-4.9,-1.8,3.0,0.5
+I passed my driving test on the first try.,original,literal,reply,,-3.3,0.7,-4.6,-0.9,4.8,-3.0,-3.1,-1.0,-2.4,1.3,-3.9,-0.5,2.8,-0.3
+I passed my driving test on the first try.,neutral,literal,1,I,-0.4,1.8,-1.5,0.7,0.6,-1.6,-0.6,-0.8,-0.5,-0.6,-0.3,0.1,0.5,-0.4
+I passed my driving test on the first try.,neutral,literal,2,booked,-1.5,-1.7,-0.9,0.6,3.4,-1.4,-2.6,-1.8,-2.9,0.7,-1.4,-0.1,-0.3,0.2
+I passed my driving test on the first try.,neutral,literal,3,my,-0.3,-1.3,-0.7,1.1,2.8,-1.8,-2.4,-2.1,-2.4,1.1,-0.6,0.2,-0.5,0.4
+I passed my driving test on the first try.,neutral,literal,4,driving,-0.6,-1.3,0.4,0.1,1.4,0.2,-1.4,-1.2,-1.9,0.9,0.3,-0.7,-0.9,0.4
+I passed my driving test on the first try.,neutral,literal,5,test,1.3,0.6,-1.1,2.5,1.3,-2.4,-2.1,-1.7,-2.2,-0.1,-0.8,2.1,-2.2,-1.4
+I passed my driving test on the first try.,neutral,literal,6,for,0.3,-0.9,-1.8,1.8,2.2,-1.6,-2.8,-1.9,-2.8,0.1,-1.6,1.4,-1.0,0.1
+I passed my driving test on the first try.,neutral,literal,7,next,0.2,-1.6,-1.2,0.9,1.8,-0.2,-0.9,-0.7,-1.1,0.5,-0.8,0.4,-1.9,0.1
+I passed my driving test on the first try.,neutral,literal,8,month,-0.1,-1.1,-2.0,0.2,2.4,-0.6,-1.5,-0.6,-1.4,0.7,-2.4,0.7,0.3,0.9
+I passed my driving test on the first try.,neutral,literal,9,.,1.9,-0.8,-5.6,2.2,5.0,-4.2,-2.4,-1.2,-2.1,0.5,-4.7,2.9,-0.7,-0.5
+I passed my driving test on the first try.,neutral,literal,reply,,-0.1,-0.6,-5.0,0.3,4.3,-2.7,-1.7,-0.3,-1.2,1.3,-3.9,1.6,1.8,0.1
+I passed my driving test on the first try.,original,language example,1,I,0.9,1.0,-0.8,1.3,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I passed my driving test on the first try.,original,language example,2,passed,-0.3,-1.6,1.3,0.3,0.4,0.4,-1.1,-1.1,-1.4,0.1,1.0,-0.5,-1.6,0.5
+I passed my driving test on the first try.,original,language example,3,my,0.3,-0.2,1.8,2.0,0.0,-1.0,-3.1,-3.1,-3.0,-0.5,1.7,0.9,-2.4,-0.2
+I passed my driving test on the first try.,original,language example,4,driving,-0.3,-1.1,0.7,0.0,1.4,0.2,-1.3,-1.1,-1.7,1.1,0.7,-0.4,-1.0,0.1
+I passed my driving test on the first try.,original,language example,5,test,0.3,0.5,-1.0,2.1,1.7,-1.8,-2.6,-1.8,-2.7,0.1,-0.3,1.6,-1.5,-0.2
+I passed my driving test on the first try.,original,language example,6,on,-0.9,-1.2,-1.0,0.9,2.4,-0.3,-2.7,-1.7,-2.3,0.8,-0.5,0.2,0.1,0.9
+I passed my driving test on the first try.,original,language example,7,the,-0.2,-0.1,-0.5,0.1,1.0,0.5,-2.1,-1.8,-2.1,0.3,0.0,-0.2,-1.2,0.3
+I passed my driving test on the first try.,original,language example,8,first,0.6,0.0,-0.5,1.8,0.8,-0.6,-1.7,-1.1,-1.5,0.1,0.2,1.1,-1.6,-0.7
+I passed my driving test on the first try.,original,language example,9,try,-0.3,-0.2,-2.9,0.9,2.6,-1.0,-1.7,-0.6,-1.5,0.6,-2.2,0.8,1.2,0.1
+I passed my driving test on the first try.,original,language example,10,.,-2.7,0.7,-3.8,-0.9,4.2,-0.5,-0.9,0.2,-1.0,1.1,-3.3,-1.3,1.3,0.9
+I passed my driving test on the first try.,original,language example,reply,,-1.5,-0.6,-1.3,-1.8,1.1,1.5,-0.9,-0.3,-0.6,0.9,-2.1,-1.4,2.6,1.8
+I passed my driving test on the first try.,neutral,language example,1,I,0.9,1.0,-0.8,1.3,-0.5,-1.3,0.1,-0.3,0.4,-1.1,0.4,0.9,-0.8,-1.4
+I passed my driving test on the first try.,neutral,language example,2,booked,-0.7,-1.7,0.8,0.5,2.0,-0.1,-1.7,-1.2,-1.9,0.8,0.4,-0.3,-1.6,0.5
+I passed my driving test on the first try.,neutral,language example,3,my,-0.3,-0.6,0.8,0.6,1.5,-0.6,-2.3,-2.2,-2.4,0.7,0.6,-0.1,-1.4,0.2
+I passed my driving test on the first try.,neutral,language example,4,driving,-0.8,-0.9,0.2,-0.1,1.5,0.5,-1.4,-1.1,-1.9,1.1,0.2,-0.7,-0.3,0.2
+I passed my driving test on the first try.,neutral,language example,5,test,1.7,0.7,-0.4,3.0,0.5,-2.4,-2.6,-2.1,-2.5,-0.5,0.1,2.6,-2.4,-1.6
+I passed my driving test on the first try.,neutral,language example,6,for,0.4,-1.4,-0.6,1.8,1.3,-0.8,-2.3,-1.5,-2.2,0.2,-0.4,1.4,-1.3,0.2
+I passed my driving test on the first try.,neutral,language example,7,next,0.0,-2.2,-0.7,0.4,1.6,0.5,-1.0,-0.7,-1.1,0.7,-0.4,0.3,-1.7,0.5
+I passed my driving test on the first try.,neutral,language example,8,month,0.1,-1.1,-1.2,0.3,1.6,-0.2,-1.4,-0.5,-1.3,0.5,-1.5,0.7,-0.2,0.9
+I passed my driving test on the first try.,neutral,language example,9,.,-0.6,0.1,-2.6,1.4,2.1,-0.4,-2.0,-1.4,-2.1,-0.5,-2.5,0.7,-1.1,-0.2
+I passed my driving test on the first try.,neutral,language example,reply,,-1.1,-0.8,-0.9,-1.5,0.6,1.8,-0.8,-0.5,-0.6,0.7,-1.6,-1.2,1.9,1.6
+I passed my driving test on the first try.,original,line in a story,1,I,-1.0,2.2,-0.5,0.6,0.9,-1.6,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I passed my driving test on the first try.,original,line in a story,2,passed,-0.4,-0.9,0.7,1.7,0.5,-0.9,-1.2,-1.0,-1.7,-0.4,1.4,0.3,-1.7,-0.3
+I passed my driving test on the first try.,original,line in a story,3,my,0.4,0.2,1.2,3.6,0.0,-2.1,-3.2,-3.1,-3.3,-1.3,1.9,1.8,-2.8,-1.0
+I passed my driving test on the first try.,original,line in a story,4,driving,-0.3,-1.2,0.5,0.5,1.3,-0.1,-1.3,-0.9,-1.7,0.9,0.8,-0.1,-1.4,0.0
+I passed my driving test on the first try.,original,line in a story,5,test,-0.5,0.7,-1.5,2.3,2.4,-2.3,-2.8,-1.8,-3.1,0.1,-0.5,1.6,-1.5,-0.6
+I passed my driving test on the first try.,original,line in a story,6,on,-1.5,-0.8,-1.1,1.6,3.0,-1.6,-3.3,-2.2,-3.2,0.6,0.0,0.4,-0.1,-0.3
+I passed my driving test on the first try.,original,line in a story,7,the,-0.4,-1.0,2.3,0.2,0.8,-0.1,0.2,-0.6,-0.2,1.2,3.0,-0.6,-1.6,0.0
+I passed my driving test on the first try.,original,line in a story,8,first,0.4,0.2,-0.3,2.5,0.6,-1.2,-2.0,-1.4,-1.9,-0.2,0.8,1.2,-1.9,-1.3
+I passed my driving test on the first try.,original,line in a story,9,try,-0.9,0.2,-3.0,1.2,2.8,-1.5,-2.1,-0.9,-2.1,0.4,-1.8,0.7,1.0,-0.3
+I passed my driving test on the first try.,original,line in a story,10,.,-4.7,1.5,-5.0,-1.6,6.3,-2.3,-1.6,-0.3,-1.5,1.0,-4.3,-2.3,3.6,-0.4
+I passed my driving test on the first try.,original,line in a story,reply,,-1.8,0.3,-1.7,-1.8,0.2,2.0,-0.2,-0.2,0.2,-0.3,-2.3,-1.3,3.1,1.4
+I passed my driving test on the first try.,neutral,line in a story,1,I,-1.0,2.2,-0.5,0.6,0.9,-1.6,0.6,0.8,0.7,0.6,1.5,-0.6,-0.4,-0.4
+I passed my driving test on the first try.,neutral,line in a story,2,booked,-1.4,-1.1,-0.2,1.0,2.6,-0.8,-1.5,-0.8,-1.9,0.7,0.0,-0.1,-1.3,-0.4
+I passed my driving test on the first try.,neutral,line in a story,3,my,-0.3,-0.4,0.4,2.1,1.3,-1.6,-2.6,-2.3,-2.5,-0.1,0.7,0.7,-1.6,-0.6
+I passed my driving test on the first try.,neutral,line in a story,4,driving,-0.9,-1.2,0.2,0.2,1.5,0.4,-1.4,-1.0,-1.9,1.0,0.3,-0.7,-0.5,0.2
+I passed my driving test on the first try.,neutral,line in a story,5,test,1.5,0.8,-0.8,3.5,0.7,-2.7,-2.5,-2.0,-2.6,-0.7,-0.1,2.8,-2.6,-1.9
+I passed my driving test on the first try.,neutral,line in a story,6,for,0.0,-1.1,-0.7,2.2,1.7,-1.4,-2.5,-1.6,-2.5,0.1,-0.2,1.4,-1.4,-0.4
+I passed my driving test on the first try.,neutral,line in a story,7,next,-0.1,-1.9,-0.7,1.0,1.7,0.0,-1.0,-0.7,-1.3,0.5,-0.2,0.5,-2.2,0.1
+I passed my driving test on the first try.,neutral,line in a story,8,month,-0.2,-1.1,-1.2,0.5,1.7,-0.4,-1.1,-0.2,-1.1,0.5,-1.3,0.6,-0.2,0.6
+I passed my driving test on the first try.,neutral,line in a story,9,.,-1.8,0.4,-5.6,-0.1,5.8,-2.4,-2.1,-1.0,-2.0,0.7,-5.3,0.2,1.5,-0.7
+I passed my driving test on the first try.,neutral,line in a story,reply,,-1.3,0.2,-1.4,-1.8,0.1,2.4,0.4,-0.1,0.6,-0.2,-2.2,-1.1,2.5,1.3
+I passed my driving test on the first try.,original,test sentence,1,I,-0.1,0.9,-0.4,0.5,0.1,-0.9,-0.9,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I passed my driving test on the first try.,original,test sentence,2,passed,-0.2,-1.2,1.3,0.8,0.0,-0.2,-1.0,-0.9,-1.3,-0.1,1.7,-0.1,-1.5,0.2
+I passed my driving test on the first try.,original,test sentence,3,my,0.5,0.4,1.4,2.2,-0.4,-1.4,-2.4,-2.4,-2.5,-0.8,2.0,1.2,-1.8,-0.4
+I passed my driving test on the first try.,original,test sentence,4,driving,-0.3,-1.0,0.7,0.0,1.3,0.1,-1.1,-0.8,-1.5,1.2,0.9,-0.3,-0.9,0.2
+I passed my driving test on the first try.,original,test sentence,5,test,0.0,0.7,-1.2,2.1,1.7,-2.1,-2.4,-1.6,-2.6,0.0,-0.1,1.5,-1.2,-0.5
+I passed my driving test on the first try.,original,test sentence,6,on,-1.0,-1.1,-0.6,0.7,1.8,-0.6,-2.8,-1.9,-2.6,0.4,0.3,0.0,1.0,0.6
+I passed my driving test on the first try.,original,test sentence,7,the,0.2,-0.2,0.1,0.3,0.4,0.0,-2.7,-2.2,-2.6,-0.2,0.9,0.2,0.2,0.3
+I passed my driving test on the first try.,original,test sentence,8,first,0.3,0.0,-0.5,1.2,1.3,-0.5,-1.9,-1.0,-1.8,0.5,0.2,0.7,-1.0,-0.3
+I passed my driving test on the first try.,original,test sentence,9,try,-0.6,-0.1,-3.0,0.7,2.8,-0.9,-1.8,-0.7,-1.8,0.8,-2.2,0.6,1.7,0.0
+I passed my driving test on the first try.,original,test sentence,10,.,-3.6,0.6,-4.1,-1.2,4.8,-1.2,-1.6,-0.3,-1.6,0.9,-3.6,-1.7,2.3,0.3
+I passed my driving test on the first try.,original,test sentence,reply,,-2.6,0.2,-1.8,-3.3,1.2,2.9,-0.4,0.1,-0.5,0.8,-2.5,-3.3,2.1,1.6
+I passed my driving test on the first try.,neutral,test sentence,1,I,-0.1,0.9,-0.4,0.5,0.1,-0.9,-0.9,-0.8,-0.7,-0.4,1.0,-0.2,0.2,-0.4
+I passed my driving test on the first try.,neutral,test sentence,2,booked,-0.7,-1.2,1.0,0.8,1.5,-0.6,-1.7,-1.2,-2.1,0.5,0.9,-0.1,-1.4,0.3
+I passed my driving test on the first try.,neutral,test sentence,3,my,-0.2,-0.2,0.8,0.8,0.8,-0.8,-2.1,-1.9,-2.3,0.2,1.1,0.2,-0.9,0.2
+I passed my driving test on the first try.,neutral,test sentence,4,driving,-0.8,-0.4,0.5,0.0,0.9,0.4,-1.5,-1.2,-1.9,0.7,0.6,-0.6,-0.3,0.1
+I passed my driving test on the first try.,neutral,test sentence,5,test,1.8,1.1,-0.4,3.3,0.2,-2.9,-2.4,-1.9,-2.5,-0.7,0.5,2.8,-2.3,-1.9
+I passed my driving test on the first try.,neutral,test sentence,6,for,0.3,-1.0,-0.3,1.8,0.7,-1.1,-2.3,-1.6,-2.3,0.0,0.3,1.2,-0.6,0.0
+I passed my driving test on the first try.,neutral,test sentence,7,next,-0.2,-2.0,-0.4,0.1,1.5,0.5,-0.9,-0.6,-1.2,0.8,-0.2,0.0,-1.3,0.8
+I passed my driving test on the first try.,neutral,test sentence,8,month,0.0,-1.0,-0.9,0.4,1.2,-0.3,-1.3,-0.4,-1.3,0.4,-1.0,0.6,0.0,1.0
+I passed my driving test on the first try.,neutral,test sentence,9,.,-1.3,-0.5,-3.5,0.1,3.4,-0.4,-1.9,-1.0,-2.1,0.3,-3.4,-0.2,0.1,0.8
+I passed my driving test on the first try.,neutral,test sentence,reply,,-2.0,0.3,-1.5,-3.0,0.6,3.2,-0.1,-0.1,-0.5,0.3,-1.9,-3.0,1.5,1.3

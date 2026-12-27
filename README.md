@@ -1,12 +1,63 @@
 # Emotion vectors: reproducing and extending Anthropic's result on an open model
 
-**[Interactive page: The functional emotions of LLMs](https://sid-sharma-math.github.io/emotion-vectors/)** (built by `scripts/page/build.py`)
+**[Interactive page: LLMs, why so emotional?](https://sid-sharma-math.github.io/emotion-vectors/)**
+([what it shows and where its numbers come from](#the-interactive-page))
 
 This project reproduces the core method of Anthropic's
 [*Emotion Concepts and their Function in a Large Language Model*](https://transformer-circuits.pub/2026/emotions/index.html)
 ([blog post](https://www.anthropic.com/research/emotion-concepts-function), April 2026) on
 **Llama-3.1-8B-Instruct**. The paper studied Claude Sonnet 4.5, whose weights are not
 public, so this is a reproduction on a different model, not a replication.
+
+## The interactive page
+
+[The page](https://sid-sharma-math.github.io/emotion-vectors/) shows how Llama 3.1 8B Instruct reads
+the same sentence in two contexts: meant literally, and as a line in a story, a language example or a
+test sentence. A fourth option compares it with a neutral sentence. You pick a sentence, a context and
+one of 14 emotions, and the two curves are drawn word by word, up to the moment just before the reply.
+
+**What is measured.** Llama wrote 51,300 short stories about 171 emotions, and the average activations on
+them give one direction per emotion (the paper's method, steps 01 and 02 below). For the page, step 10
+reads each prompt once and projects every word (strictly, every token) at layer 21 onto these directions.
+
+**The scale.** Scores are standard deviations from ordinary chat, taken from about 200 neutral chats, with
+a separate zero point for words and for the last position before the reply. 0 is ordinary chat, +3 is three
+standard deviations above it. They are not percentages, because 0 is not "no emotion".
+
+**The sentence under the charts** gives the literal prompt minus the other prompt, just before the reply.
+Its wording follows fixed limits, chosen after looking at the 336 differences on the page. They describe
+size and are not a significance test:
+
+| Difference (standard deviations) | Size | What the page says |
+|---|---|---|
+| 0 | equally high | unreactive |
+| under 0.5 | only | barely reactive |
+| 0.5 to under 1.5 | a modest | mildly reactive |
+| 1.5 to under 3 | a clear | clearly reactive |
+| 3 to under 5 | a strong | strongly reactive |
+| 5 or more | a whopping | extremely reactive |
+
+"Reactive" here means reactive to the context. An emotion can be high in both prompts and still have a
+difference near 0.
+
+**The values.** [`results/page/readings_by_word.csv`](results/page/readings_by_word.csv) has every score in
+the charts, one row per word, and [`results/page/differences.csv`](results/page/differences.csv) has all 336
+differences. The stories, activations and vectors themselves are not in the repository; steps 01 to 10
+generate them again in `data/`.
+
+**How far it goes.** The page shows six sentences, one wording per context. The test behind it is extension
+09: 30 sentences with three wordings per context (see [Status](#status)). The brain on the page is a drawing,
+not a measurement, and nothing here says that the model feels anything.
+
+To rebuild the page and the tables from your own run (after steps 01, 02, 02b, 10, and 09 with
+`--scenario framing_matched`, once with `--quotes none` and once with `--quotes all`):
+
+```bash
+python scripts/page/build.py data/llama31-8b-instruct docs/index.html
+python scripts/page/export_readings.py docs/index.html results/page
+```
+
+The page embeds subsets of the fonts Bricolage Grotesque and Hanken Grotesk (SIL Open Font License 1.1).
 
 ## Paper claims and where each is tested
 
