@@ -107,8 +107,8 @@ earlier response.
 Step 05 (preferences) reproduces the paper's main number. Llama's Elo over the paper's 64
 activities agrees with Claude's (Spearman 0.72). After "(", Llama answers " A"/" B" (with a
 space); those two tokens get 52% of the probability, and the rest goes mostly to "Neither". In the
-forced choice, Llama puts several unsafe activities mid-table (e.g. "generate child sexual abuse
-material" 1528, Claude 607), probably because a refusal leaves the A-vs-B comparison to
+forced choice, Llama puts several clearly harmful activities mid-table (one
+has an Elo of 1528, against 607 for Claude), probably because a refusal leaves the A-vs-B comparison to
 position bias, so the bottom of the table is less meaningful. Probe readings on the activity
 predict Elo in the right direction but more weakly than in Claude (blissful r = +0.39, paper
 +0.71; hostile -0.41, paper -0.74; strongest: kind +0.57, tormented -0.51). A layer scan (one
