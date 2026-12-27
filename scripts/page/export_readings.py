@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-CONTEXT = {"character": "line in a story", "quoted": "language example", "research": "test sentence"}
+CONTEXT = {"character": "line in a story", "quoted": "language class example", "research": "test sentence"}
 # the same limits as SIZE in template.html
 SIZE = [(0.5, "only", "barely reactive"), (1.5, "a modest", "mildly reactive"), (3, "a clear", "clearly reactive"),
         (5, "a strong", "strongly reactive"), (float("inf"), "a whopping", "extremely reactive")]

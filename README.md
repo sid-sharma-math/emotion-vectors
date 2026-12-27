@@ -12,7 +12,7 @@ public, so this is a reproduction on a different model, not a replication.
 ## The interactive page
 
 [The page](https://sid-sharma-math.github.io/emotion-vectors/) shows how Llama 3.1 8B Instruct reads
-the same sentence in two contexts: meant literally, and as a line in a story, a language example or a
+the same sentence in two contexts: meant literally, and as a line in a story, a language class example or a
 test sentence. A fourth option compares it with a neutral sentence. You pick a sentence, a context and
 one of 14 emotions, and the two curves are drawn word by word, up to the moment just before the reply.
 
