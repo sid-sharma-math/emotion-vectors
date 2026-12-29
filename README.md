@@ -13,20 +13,21 @@ public, so this is a reproduction on a different model, not a replication.
 
 [The page](https://sid-sharma-math.github.io/emotion-vectors/) shows how Llama 3.1 8B Instruct reads
 the same sentence in two contexts: meant literally, and as a line in a story, a language class example or a
-test sentence. A fourth option compares it with a neutral sentence. You pick a sentence, a context and
-one of 14 emotions, and the two curves are drawn word by word, up to the moment just before the reply.
+test sentence. It goes in five short steps and needs no prior knowledge. You pick a sentence, a context and
+one of 14 emotions (the page calls them signals), and the two curves are drawn word by word, up to the
+moment just before the reply.
 
 **What is measured.** Llama wrote 51,300 short stories about 171 emotions, and the average activations on
 them give one direction per emotion (the paper's method, steps 01 and 02 below). For the page, step 10
 reads each prompt once and projects every word (strictly, every token) at layer 21 onto these directions.
 
-**The scale.** Scores are standard deviations from ordinary chat, taken from about 200 neutral chats, with
+**The scale.** Scores are standard deviations from ordinary chat ("points" on the page), taken from about 200 neutral chats, with
 a separate zero point for words and for the last position before the reply. 0 is ordinary chat, +3 is three
 standard deviations above it. They are not percentages, because 0 is not "no emotion".
 
-**The sentence under the charts** gives the literal prompt minus the other prompt, just before the reply.
-Its wording follows fixed limits, chosen after looking at the 336 differences on the page. They describe
-size and are not a significance test:
+**The result under the charts** gives the literal prompt minus the other prompt, just before the reply.
+Its wording follows fixed limits, chosen after looking at all 336 differences (the 252 on the page, plus
+84 against a neutral sentence that are only in the tables). They describe size and are not a significance test:
 
 | Difference (standard deviations) | Size | What the page says |
 |---|---|---|
@@ -42,7 +43,7 @@ difference near 0.
 
 **The values.** [`results/page/readings_by_word.csv`](results/page/readings_by_word.csv) has every score in
 the charts, one row per word, and [`results/page/differences.csv`](results/page/differences.csv) has all 336
-differences. The stories, activations and vectors themselves are not in the repository; steps 01 to 10
+differences, including the comparison with a neutral sentence. The stories, activations and vectors themselves are not in the repository; steps 01 to 10
 generate them again in `data/`.
 
 **How far it goes.** The page shows six sentences, one wording per context. The test behind it is extension
